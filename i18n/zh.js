@@ -942,7 +942,10 @@ SIM_LANG("zh", {
   "Not set up yet: check the connection to the model first.": "尚未设置：请先检查与模型的连接。",
   "Engine, location and model are set on the assistant page.": "引擎、位置和模型在助手页面上设置。",
   "Checking the connection…": "正在检查连接…",
-  "Assistant ready": "助手已就绪"
+  "Assistant ready": "助手已就绪",
+  "Install as app": "安装为应用",
+  "Installed: SUSE Labs is now on your home screen": "已安装：SUSE Labs 现已在你的主屏幕上",
+  "In Safari: share button, then Add to Home Screen": "在 Safari 中：点击分享按钮，然后选择“添加到主屏幕”"
  },
  "intro": {
   "t": "展望：SUSE Labs 控制台",

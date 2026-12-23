@@ -942,7 +942,10 @@ SIM_LANG("nl", {
   "Not set up yet: check the connection to the model first.": "Nog niet ingesteld: controleer eerst de verbinding met het model.",
   "Engine, location and model are set on the assistant page.": "Engine, locatie en model stel je in op de assistentpagina.",
   "Checking the connection…": "Verbinding wordt gecontroleerd…",
-  "Assistant ready": "Assistent klaar"
+  "Assistant ready": "Assistent klaar",
+  "Install as app": "Als app installeren",
+  "Installed: SUSE Labs is now on your home screen": "Geïnstalleerd: SUSE Labs staat nu op je beginscherm",
+  "In Safari: share button, then Add to Home Screen": "In Safari: deelknop, dan ‘Zet op beginscherm’"
  },
  "intro": {
   "t": "Een vooruitblik: de SUSE Labs-console",

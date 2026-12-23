@@ -942,7 +942,10 @@ SIM_LANG("ja", {
   "Not set up yet: check the connection to the model first.": "まだ設定されていません：まずモデルへの接続を確認してください。",
   "Engine, location and model are set on the assistant page.": "エンジン、場所、モデルはアシスタントのページで設定します。",
   "Checking the connection…": "接続を確認しています…",
-  "Assistant ready": "アシスタントの準備ができました"
+  "Assistant ready": "アシスタントの準備ができました",
+  "Install as app": "アプリとしてインストール",
+  "Installed: SUSE Labs is now on your home screen": "インストールしました：SUSE Labs がホーム画面に追加されました",
+  "In Safari: share button, then Add to Home Screen": "Safari で：共有ボタンから「ホーム画面に追加」"
  },
  "intro": {
   "t": "ひと足先に：SUSE Labs コンソール",

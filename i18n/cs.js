@@ -937,7 +937,10 @@ SIM_LANG("cs", {
   "Not set up yet: check the connection to the model first.": "Zatím nenastaveno: nejprve zkontrolujte připojení k modelu.",
   "Engine, location and model are set on the assistant page.": "Engine, umístění a model nastavíte na stránce asistenta.",
   "Checking the connection…": "Kontroluje se připojení…",
-  "Assistant ready": "Asistent je připraven"
+  "Assistant ready": "Asistent je připraven",
+  "Install as app": "Nainstalovat jako aplikaci",
+  "Installed: SUSE Labs is now on your home screen": "Nainstalováno: SUSE Labs je teď na vaší ploše",
+  "In Safari: share button, then Add to Home Screen": "V Safari: tlačítko Sdílet a pak „Přidat na plochu“"
  },
  "intro": {
   "t": "Pohled dopředu: konzole SUSE Labs",
