@@ -945,8 +945,7 @@ SIM_LANG("zh", {
   "Assistant ready": "助手已就绪",
   "Install as app": "安装为应用",
   "Installed: SUSE Labs is now on your home screen": "已安装：SUSE Labs 现已在你的主屏幕上",
-  "In Safari: share button, then Add to Home Screen": "在 Safari 中：点击分享按钮，然后选择“添加到主屏幕”",
-  "Install as app (Android only)": "安装为应用（仅限 Android）"
+  "In Safari: share button, then Add to Home Screen": "在 Safari 中：点击分享按钮，然后选择“添加到主屏幕”"
  },
  "intro": {
   "t": "展望：SUSE Labs 控制台",

@@ -940,8 +940,7 @@ SIM_LANG("cs", {
   "Assistant ready": "Asistent je připraven",
   "Install as app": "Nainstalovat jako aplikaci",
   "Installed: SUSE Labs is now on your home screen": "Nainstalováno: SUSE Labs je teď na vaší ploše",
-  "In Safari: share button, then Add to Home Screen": "V Safari: tlačítko Sdílet a pak „Přidat na plochu“",
-  "Install as app (Android only)": "Nainstalovat jako aplikaci (jen Android)"
+  "In Safari: share button, then Add to Home Screen": "V Safari: tlačítko Sdílet a pak „Přidat na plochu“"
  },
  "intro": {
   "t": "Pohled dopředu: konzole SUSE Labs",
