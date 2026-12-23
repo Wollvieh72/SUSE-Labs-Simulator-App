@@ -446,6 +446,40 @@ body.dockside .top{gap:4px;padding:10px}body.dockside .top .langw>svg,body.docks
 @keyframes splLine{to{opacity:1}}
 .sp-technical .spl-g{animation-delay:1.15s}.sp-technical .spl-w{animation-delay:1.45s}
 .sp-technical .spl-labs{font:600 15px 'SUSE Mono',ui-monospace,monospace;letter-spacing:.5em;animation-delay:1.8s}
+/* opener variants */
+.spl-prods{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:min(340px,92vw);margin-top:6px}
+.spl-prods span{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;opacity:0;animation:splPop .4s calc(.9s + var(--i)*.12s) cubic-bezier(.3,1.6,.5,1) forwards}
+.spl-prods img{width:24px;height:24px;object-fit:contain}
+.spl-shine{position:relative;overflow:hidden;animation:splFocus .9s ease-out both}
+.spl-shine::after{content:'';position:absolute;inset:-20% auto -20% -40%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:splSweep 1s .9s ease-in-out both}
+.sp-serious.v3 .spl-g,.sp-serious.v3 .spl-w{animation:none}
+@keyframes splFocus{from{opacity:0;transform:scale(.92);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes splSweep{from{left:-40%}to{left:110%}}
+.spl-ring{width:34px;height:34px;transform:rotate(-90deg)}.spl-ring circle{fill:none;stroke:rgba(255,255,255,.15);stroke-width:3}
+.spl-ring .arc{stroke:#30BA78;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round;animation:splArc 1.8s .2s ease-in-out forwards}
+@keyframes splArc{to{stroke-dashoffset:0}}
+.spl-cup{position:relative;animation:splSlide .8s cubic-bezier(.2,1.3,.4,1) both}
+.spl-gk2,.spl-gk3{width:min(140px,36vw);display:block}
+.spl-cup i{position:absolute;top:8%;left:28%;width:8px;height:22px;border-radius:8px;background:rgba(255,255,255,.55);opacity:0;animation:splSteam 1.6s .7s ease-out infinite}
+.spl-cup i:nth-of-type(2){left:34%;animation-delay:1s}.spl-cup i:nth-of-type(3){left:40%;animation-delay:1.3s}
+@keyframes splSlide{from{opacity:0;transform:translateX(-50vw) rotate(-10deg)}to{opacity:1;transform:none}}
+@keyframes splSteam{0%{opacity:0;transform:translateY(0) scaleY(.6)}30%{opacity:.8}100%{opacity:0;transform:translateY(-30px) scaleY(1.2)}}
+.sp-playful.v2 .spl-logo,.sp-playful.v3 .spl-logo{animation-delay:.6s}
+.spl-hello{position:relative;display:grid;place-items:center}
+.spl-gk3{animation:splWave 1.2s cubic-bezier(.3,1.5,.5,1) both;transform-origin:50% 90%}
+@keyframes splWave{0%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.05) rotate(6deg)}70%{transform:rotate(-5deg)}85%{transform:rotate(3deg)}100%{transform:none}}
+.spl-hello b{position:absolute;width:10px;height:10px;border-radius:3px;background:var(--c);opacity:0;animation:splBurst 1s .45s ease-out forwards}
+@keyframes splBurst{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-110px) rotate(180deg)}}
+.spl-bp{position:relative;padding:18px 22px;border:1px dashed rgba(159,217,189,.5)}
+.spl-bp span{position:absolute;font:11px 'SUSE Mono',ui-monospace,monospace;color:#9FD9BD;opacity:.8}.spl-bp .c1{top:-18px;left:0}.spl-bp .c2{bottom:-18px;right:0}
+.spl-line path{fill:transparent;stroke:#30BA78;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;animation:splDraw 1.4s ease-in-out forwards,splFill .5s 1.4s ease-out forwards}
+.spl-line .spl-w{stroke:#E6F4EE;animation-delay:.25s,1.55s;animation-name:splDraw,splFillW}
+@keyframes splDraw{to{stroke-dashoffset:0}}
+@keyframes splFill{to{fill:#30BA78}}@keyframes splFillW{to{fill:#FFFFFF}}
+.sp-technical.v2 .spl-labs{animation-delay:1.7s}
+.spl-pull{font:13px 'SUSE Mono',ui-monospace,monospace;color:#9FD9BD;margin-top:8px;min-width:min(280px,80vw)}
+.spl-pull .pf{color:#30BA78;white-space:pre}.spl-pull b{color:#fff;font-weight:600}
+.sp-technical.v3 .spl-g{animation-delay:0s}.sp-technical.v3 .spl-w{animation-delay:.3s}.sp-technical.v3 .spl-labs{animation-delay:.7s}
 /* less motion: just the finished picture */
 #splash.sp-calm *{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
 .soon.wip{color:#8A5A00;border-color:#B7791F;background:repeating-linear-gradient(135deg,rgba(234,179,8,.18) 0 6px,transparent 6px 12px)}
@@ -1697,12 +1731,27 @@ function splash(){try{const q=new URLSearchParams(location.search),app=matchMedi
   const season=q.get('season')==='1'||(q.get('season')!=='0'&&SEASON&&new Date()<=new Date(SEASON.until+'T23:59:59'));
   const logo=`<svg class="spl-logo" viewBox="0 0 270 90" aria-hidden="true"><path class="spl-g" d="${SPG}" fill="#30BA78"/><path class="spl-w" d="${SPW}" fill="#FFFFFF"/></svg>`;
   const o=document.createElement('div');o.id='splash';o.className='sp-'+look+(calm?' sp-calm':'')+(look==='playful'&&season?' sp-season':'');o.setAttribute('aria-hidden','true');o.setAttribute('translate','no');
-  o.innerHTML=look==='technical'?`<div class="spl-term">${[['boot','suse-labs console'],['load','9 languages'],['check','7 labs · 3 providers'],['ready','']].map((l,i)=>`<div style="--i:${i}"><span>$</span> ${l[0]} ${l[1]} <b>ok</b></div>`).join('')}</div>${logo}<div class="spl-labs">LABS</div>`
-   :look==='playful'&&season?`<img class="spl-card" src="${calm?SEASON.still:SEASON.anim}" alt=""><div class="spl-dots"><i></i><i></i><i></i></div>`
-   :look==='playful'?`<img class="spl-gk" src="assets/geeko-jump.png" alt="">${logo}<div class="spl-labs">Labs</div><div class="spl-dots"><i></i><i></i><i></i></div>`
-   :`${logo}<div class="spl-labs">Labs</div><div class="spl-bar"><i></i></div>`;
+  /* several openers per look; each start picks one other than the last (?v=1..3 picks one for a test) */
+  const NV=3,vk='suse-labs-sim-splv-'+look,last=+store.get(vk)||0;let v=+q.get('v');
+  if(!(v>=1&&v<=NV)){const c=[1,2,3].filter(n=>n!==last);v=c[Math.floor(Math.random()*c.length)]}store.set(vk,String(v));
+  const dots='<div class="spl-dots"><i></i><i></i><i></i></div>',labs=t=>`<div class="spl-labs">${t}</div>`;
+  const logoLine=`<svg class="spl-logo spl-line" viewBox="0 0 270 90" aria-hidden="true"><path class="spl-g" d="${SPG}" pathLength="1"/><path class="spl-w" d="${SPW}" pathLength="1"/></svg>`;
+  const PRODS=['rancher-icon.svg','harvester-icon.svg','suse-mlm.svg','rke2-icon.svg','k3s-icon.svg','suse-edge.svg','suse-ai.svg'];
+  const M={
+   serious:[()=>`${logo}${labs('Labs')}<div class="spl-bar"><i></i></div>`,
+     ()=>`${logo}${labs('Labs')}<div class="spl-prods">${PRODS.map((f,i)=>`<span style="--i:${i}"><img src="assets/${f}" alt=""></span>`).join('')}</div>`,
+     ()=>`<div class="spl-shine">${logo}</div>${labs('Labs')}<svg class="spl-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle class="arc" cx="20" cy="20" r="16" pathLength="1"/></svg>`],
+   playful:[()=>`<img class="spl-gk" src="assets/geeko-jump.png" alt="">${logo}${labs('Labs')}${dots}`,
+     ()=>`<div class="spl-cup"><img class="spl-gk2" src="assets/geeko-coffee.png" alt=""><i></i><i></i><i></i></div>${logo}${labs('Labs')}${dots}`,
+     ()=>`<div class="spl-hello"><img class="spl-gk3" src="assets/geeko-wave.png" alt="">${Array.from({length:12},(_,i)=>`<b style="--a:${i*30}deg;--c:${['#30BA78','#FE7C3F','#2453FF','#FFCB2E'][i%4]}"></b>`).join('')}</div>${logo}${labs('Labs')}`],
+   technical:[()=>`<div class="spl-term">${[['boot','suse-labs console'],['load','9 languages'],['check','7 labs · 3 providers'],['ready','']].map((l,i)=>`<div style="--i:${i}"><span>$</span> ${l[0]} ${l[1]} <b>ok</b></div>`).join('')}</div>${logo}<div class="spl-labs">LABS</div>`,
+     ()=>`<div class="spl-bp"><span class="c1">x 0 · y 0</span>${logoLine}<span class="c2">270 × 90</span></div><div class="spl-labs">LABS</div>`,
+     ()=>`${logo}<div class="spl-labs">LABS</div><div class="spl-pull"><div>pulling lab images</div><div class="pb">[<span class="pf"></span>] <b class="pc">0%</b></div></div>`]};
+  o.innerHTML=look==='playful'&&season?`<img class="spl-card" src="${calm?SEASON.still:SEASON.anim}" alt="">${dots}`:M[look][v-1]();
+  o.classList.add('v'+v);
+  if(look==='technical'&&v===3&&!calm){const pf=o.querySelector('.pf'),pc=o.querySelector('.pc');let n=0;const t=setInterval(()=>{n=Math.min(100,n+2+Math.round(Math.random()*3));pf.textContent='#'.repeat(Math.round(n/5)).padEnd(20,'.');pc.textContent=n+'%';if(n>=100)clearInterval(t)},60)}
   document.body.append(o);let done=false;const end=()=>{if(done)return;done=true;o.classList.add('out');setTimeout(()=>o.remove(),350)};
-  o.addEventListener('pointerdown',end);addEventListener('keydown',end,{once:true});setTimeout(end,calm?(look==='playful'&&season?1600:700):look==='technical'?2700:look==='playful'&&season?3400:2100)}catch(e){}}
+  o.addEventListener('pointerdown',end);addEventListener('keydown',end,{once:true});setTimeout(end,calm?(look==='playful'&&season?1600:700):look==='playful'&&season?3400:look==='technical'?(v===1?2700:2500):look==='serious'&&v===2?2400:2200)}catch(e){}}
 function start(data){swInit();const fr=!(data&&data.labs);S=fr?fresh():data;{const sl=store.get('suse-labs-sim-look');if(fr&&['serious','playful','technical'].includes(sl))S.look=sl}S.look=S.look||'serious';S.modal=null;document.documentElement.lang=docLang(LANG);
   document.querySelector('.top').insertAdjacentHTML('beforeend',`<span class="langw">${GLOBE}${langBtn()}</span>${modeBtn()}${chatBtn()}${aboutBtn()}`);render();trTree(document.body);buddyInit();splash();if(!store.get('suse-labs-sim-intro'))showIntro();
   hot?.snapshot(()=>({...S,modal:null}));
