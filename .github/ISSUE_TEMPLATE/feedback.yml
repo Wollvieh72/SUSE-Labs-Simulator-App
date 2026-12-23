@@ -1,0 +1,22 @@
+name: Feedback on the console
+description: Something is missing, unclear or should work differently.
+labels: [feedback]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Where in the simulator? The address after the "#" helps, e.g. "#lab-rancher".
+      placeholder: "#overview"
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you change?
+      description: What you expected, what you saw, and why it matters for your demos, workshops or PoCs.
+    validations:
+      required: true
+  - type: dropdown
+    id: look
+    attributes:
+      label: Look
+      options: [Serious, Playful, Technical, Does not matter]

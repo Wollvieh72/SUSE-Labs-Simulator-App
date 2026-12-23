@@ -1,0 +1,16 @@
+name: Bug
+description: The simulator shows an error, breaks the layout or does not react.
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: What you clicked, in which language, look and on which device or browser.
+    validations:
+      required: true
+  - type: textarea
+    id: seen
+    attributes:
+      label: What happened
+      description: A screenshot helps.

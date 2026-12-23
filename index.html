@@ -505,7 +505,7 @@ const bud=()=>S.budget||(S.budget={amt:300,warn:80});
 const budPct=()=>Math.round(S.month/bud().amt*100);
 const ORPH=[['EBS volume · 120 GiB','vol-0c41f2a9','aborted start · Rancher Rodeo',9.6],['Elastic IP','eipalloc-07d2b8e1','aborted start · Rancher Rodeo',3.6],['Snapshot without AMI · 80 GiB','snap-0a9e5c37','deleted AMI · MLM Lab',4.0]];
 const DOCS='https://github.com/Wollvieh72/SUSE-Labs-Frontend-Simulator/tree/main/docs';
-const FEEDBACK='https://github.com/Wollvieh72/SUSE-Labs-Frontend-Simulator/issues/new/choose';
+const FEEDBACK='https://github.com/Wollvieh72/SUSE-Labs-Simulator-App/issues/new/choose';
 const PLANNED={pledge:['Edge Rodeo','roadmap','The lab content exists at SUSE Technical Marketing and runs on one KVM host built by rodeo-cli. It is not in the AWS labs yet.'],pltelco:['Telco Cloud Rodeo','roadmap','The lab content exists at SUSE Technical Marketing and runs on one KVM host built by rodeo-cli. It is not in the AWS labs yet.'],plaif:['AI Factory Rodeo','roadmap','The track exists at SUSE Technical Marketing and runs on Instruqt. It is not in the AWS labs yet.'],chat:['Assistant','plan 5','The assistant does not exist yet: today the labs have no chat. It needs the console backend (plan 3) and a model: Ollama or Strata, later also a cloud model service.'],life:['Lifecycle','plan 4','Lab releases, the upstream check and the chapter status do not exist yet: today versions and track commits are pinned by hand in each lab repository.'],composer:['Custom labs','roadmap project 5','The construction kit does not exist yet: today there are only the three fixed labs (Rancher, Harvester, MLM). Bundles, recipes and the HA cluster builder show the idea.'],
  fleet:['Fleet','roadmap project 1','Workshops with many seats and a claim portal do not exist yet for these labs: today every lab starts one sandbox.'],
  scen:['Scenarios','roadmap project 6','The track builder does not exist yet: today no chapters can be added to a running lab. It also waits for the multi-host player in rodeo-cli (#434).'],
@@ -1551,7 +1551,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-23g',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-23h',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});

@@ -16,9 +16,13 @@ The simulator is an installable web app: with an icon on the home screen, withou
 
 Updates arrive by themselves: the app loads the newest version when it is online and keeps the last one for offline use.
 
+## Feedback
+
+Something missing, wrong or hard to understand? [Open an issue](https://github.com/Wollvieh72/SUSE-Labs-Simulator-App/issues/new/choose); there are templates for feedback, translations and bugs. Issues are public, so leave out anything internal.
+
 ## About this repository
 
-This repository holds only the published files of the simulator. Development, documentation and tests happen in a private repository; changes here are copied from there.
+This repository holds only the published files of the simulator. Development, documentation and tests happen in a private repository; changes here are copied from there, so pull requests are not merged directly.
 
 ## Legal
 
