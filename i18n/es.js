@@ -945,7 +945,8 @@ SIM_LANG("es", {
   "Assistant ready": "Asistente listo",
   "Install as app": "Instalar como app",
   "Installed: SUSE Labs is now on your home screen": "Instalada: SUSE Labs ya está en tu pantalla de inicio",
-  "In Safari: share button, then Add to Home Screen": "En Safari: botón Compartir y luego «Añadir a pantalla de inicio»"
+  "In Safari: share button, then Add to Home Screen": "En Safari: botón Compartir y luego «Añadir a pantalla de inicio»",
+  "Install as app (Android only)": "Instalar como app (solo Android)"
  },
  "intro": {
   "t": "Un adelanto: la consola de SUSE Labs",
