@@ -28,7 +28,7 @@ jobs:
       - name: Collect the site
         run: |
           mkdir _site
-          cp -r index.html thumb.png manifest.webmanifest sw.js assets i18n _site/
+          cp -r index.html features.js thumb.png manifest.webmanifest sw.js assets i18n _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v5
         with:

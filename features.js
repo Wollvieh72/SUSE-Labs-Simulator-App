@@ -1,0 +1,20 @@
+/* Status of the Hub's features, shown as tags in the simulator ("planned", "under construction", "new").
+   Changed with tools/release.py, not by hand; the process is in docs/releasing.md.
+   status: planned | construction | new | done   since: the Hub version in which the feature was finished */
+SIM_HUB({
+ "version": "0.1.0",
+ "date": "2026-12-23",
+ "features": {
+  "edge": {"name": "Edge Rodeo", "status": "planned"},
+  "telco": {"name": "Telco Cloud Rodeo", "status": "planned"},
+  "aif": {"name": "AI Factory Rodeo", "status": "planned"},
+  "composer": {"name": "Custom labs", "status": "planned"},
+  "scen": {"name": "Scenarios", "status": "planned"},
+  "life": {"name": "Lifecycle and interview", "status": "planned"},
+  "fleet": {"name": "Fleet", "status": "planned"},
+  "assistant": {"name": "Assistant", "status": "planned"},
+  "budget": {"name": "Budget alarm", "status": "planned"},
+  "cleanup": {"name": "Clean up the AWS account", "status": "planned"},
+  "container": {"name": "Container mode", "status": "planned"}
+ }
+});

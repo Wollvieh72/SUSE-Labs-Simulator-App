@@ -448,7 +448,14 @@ body.dockside .top{gap:4px;padding:10px}body.dockside .top .langw>svg,body.docks
 .sp-technical .spl-labs{font:600 15px 'SUSE Mono',ui-monospace,monospace;letter-spacing:.5em;animation-delay:1.8s}
 /* less motion: just the finished picture */
 #splash.sp-calm *{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
+.soon.wip{color:#8A5A00;border-color:#B7791F;background:repeating-linear-gradient(135deg,rgba(234,179,8,.18) 0 6px,transparent 6px 12px)}
+.soon.new{color:#fff;background:#1E8455;border-color:#1E8455}
+.planned.iswip{border-style:solid;background-image:repeating-linear-gradient(135deg,rgba(234,179,8,.14) 0 10px,transparent 10px 20px)}
+.planned.isnew{border:1.5px solid #30BA78;background:light-dark(#E8F7EF,#12301F);color:light-dark(#0C322C,#C8F0DA)}
+@media(prefers-color-scheme:dark){.soon.wip{color:#FBD38D}}
 </style>
+<script>let HUB=null;function SIM_HUB(d){HUB=d}</script>
+<script src="features.js"></script>
 <script>const SIM_L={};function SIM_LANG(l,d){SIM_L[l]=d}function SIM_PICK(k){const o={};for(const l in SIM_L)if(SIM_L[l][k])o[l]=SIM_L[l][k];return o}</script>
 <script src="i18n/en.js"></script>
 <script src="i18n/de.js"></script>
@@ -536,7 +543,8 @@ function switchLoc(v){if(v===S.loc||!regionOn(v))return;for(const id of allLabs(
 const imgOf=(id,c)=>{const L=labState(id);return c===S.loc?L.img:(L.imgAt||{})[c]};
 const regionNote=c=>{const id=(location.hash.match(/^#lab-(.+)/)||[])[1];if(!regionOn(c))return ' · not enabled';if(!id||!labState(id))return '';if(!typeOK(id,c))return ' · instance type n/a';const im=imgOf(id,c);return im&&Object.values(im).every(v=>v==='OK')?' · images ready':' · no images'};
 const regionSelect=()=>`<select class="in" data-c="loc">${[...new Set(REGIONS.map(r=>r[2]))].map(g=>`<optgroup label="${g}">${REGIONS.filter(r=>r[2]===g).map(r=>`<option value="${r[0]}"${S.loc===r[0]?' selected':''}${regionOn(r[0])?'':' disabled'}>${r[0]} · ${r[1]}${regionNote(r[0])}</option>`).join('')}</optgroup>`).join('')}</select>`;
-const soon='<span class="soon">planned</span>';
+const fst=id=>HUB?.features?.[id]?.status||'planned';
+const tag=id=>{const st=fst(id);return st==='done'?'':st==='new'?'<span class="soon new">new</span>':st==='construction'?'<span class="soon wip">under construction</span>':'<span class="soon">planned</span>'};
 const bud=()=>S.budget||(S.budget={amt:300,warn:80});
 const budPct=()=>Math.round(S.month/bud().amt*100);
 const ORPH=[['EBS volume · 120 GiB','vol-0c41f2a9','aborted start · Rancher Rodeo',9.6],['Elastic IP','eipalloc-07d2b8e1','aborted start · Rancher Rodeo',3.6],['Snapshot without AMI · 80 GiB','snap-0a9e5c37','deleted AMI · MLM Lab',4.0]];
@@ -546,7 +554,10 @@ const PLANNED={pledge:['Edge Rodeo','roadmap','The lab content exists at SUSE Te
  fleet:['Fleet','roadmap project 1','Workshops with many seats and a claim portal do not exist yet for these labs: today every lab starts one sandbox.'],
  scen:['Scenarios','roadmap project 6','The track builder does not exist yet: today no chapters can be added to a running lab. It also waits for the multi-host player in rodeo-cli (#434).'],
  container:['Container mode','roadmap project 2, installer','The installer and its container image do not exist yet; today the labs run from git checkouts on a Linux VM.']};
-const planned=k=>{const p=PLANNED[k];return `<div class="planned" role="note"><b>Planned · ${p[0]}</b> (${p[1]}). ${p[2]}</div>`};
+const PFEAT={pledge:'edge',pltelco:'telco',plaif:'aif',chat:'assistant'};
+const planned=k=>{const p=PLANNED[k],id=PFEAT[k]||k,st=fst(id),v=HUB?.features?.[id]?.since;
+  return st==='done'?'':st==='new'?`<div class="planned isnew" role="note"><b>New · ${p[0]}</b>${v?` <span class="mono">v${v}</span>`:''}</div>`
+   :`<div class="planned${st==='construction'?' iswip':''}" role="note"><b>${st==='construction'?'Under construction':'Planned'} · ${p[0]}</b> (${p[1]}). ${p[2]}</div>`};
 const PROV={AWS:['aws','AWS'],GCP:['gcp','Google Cloud'],Azure:['azure','Microsoft Azure'],KVM:['libvirt','Local KVM (libvirt)']};
 const pv=(k,deco)=>{const [f,n]=PROV[k];return `<span class="pv ${f}"><img src="assets/prov-${f}.${f==='libvirt'?'png':'svg'}" alt="${deco?'':n}"></span>`};
 const plogo=(l,cls='')=>`<span class="plogo ${cls}"><img src="assets/${l[0]}.svg" alt="${l[1]}"></span>`;
@@ -613,13 +624,13 @@ function side(){const r=location.hash.slice(1)||'overview';const cur=n=>r===n?' 
   $('side').innerHTML=`<div class="brand"><img src="assets/suse-logo-neg.svg" alt="SUSE"><b translate="no">Labs</b></div>
   <a href="#overview"${cur('overview')}>Overview</a><a href="#session"${cur('session')}>Session</a>
   <div class="lbl">Labs</div>
-  ${allLabs().map(id=>`<a href="#lab-${id}"${cur('lab-'+id)}>${ico(lab(id))}${esc(lab(id).name)}${LABS[id]?'':soon}<span class="dot" style="background:${dotFor(id)}"></span></a>`).join('')}
-  ${Object.keys(PLAB).map(k=>`<a href="#plan-${k}"${cur('plan-'+k)}><span class="ico li" aria-hidden="true">${PLAB[k].icon}</span>${esc(PLAB[k].name)}${soon}</a>`).join('')}
-  <a href="#composer"${cur('composer')}><span class="ico" aria-hidden="true">+</span>Custom lab${soon}</a>
+  ${allLabs().map(id=>`<a href="#lab-${id}"${cur('lab-'+id)}>${ico(lab(id))}${esc(lab(id).name)}${LABS[id]?'':tag('composer')}<span class="dot" style="background:${dotFor(id)}"></span></a>`).join('')}
+  ${Object.keys(PLAB).map(k=>`<a href="#plan-${k}"${cur('plan-'+k)}><span class="ico li" aria-hidden="true">${PLAB[k].icon}</span>${esc(PLAB[k].name)}${tag(k)}</a>`).join('')}
+  <a href="#composer"${cur('composer')}><span class="ico" aria-hidden="true">+</span>Custom lab${tag('composer')}</a>
   ${S.recipes.length?`<div class="lbl">My recipes</div>`+S.recipes.map((rc,i)=>`<a href="#composer" data-a="loadRecipe" data-i="${i}">${esc(rc.name)}</a>`).join(''):''}
   <div class="lbl">Operate</div>
-  <a href="#fleet"${cur('fleet')}>Fleet${soon}${S.fleet.st?'<span class="dot" style="background:#4ADE9A"></span>':''}</a>
-  <a href="#assistant"${cur('assistant')}>Assistant${soon}</a>
+  <a href="#fleet"${cur('fleet')}>Fleet${tag('fleet')}${S.fleet.st?'<span class="dot" style="background:#4ADE9A"></span>':''}</a>
+  <a href="#assistant"${cur('assistant')}>Assistant${tag('assistant')}</a>
   <a href="#jobs"${cur('jobs')}>Jobs${running_?`<span class="pill">${running_}</span>`:''}</a>
   <a href="#system"${cur('system')}>System</a>
   <div class="foot"><label for="look">Look</label><select id="look" data-c="look">${[['serious','Serious'],['playful','Playful'],['technical','Technical']].map(x=>`<option value="${x[0]}"${S.look===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><div style="height:10px"></div><label for="speed">Simulation speed</label><select id="speed" data-c="speed"><option value="1"${S.speed==1?' selected':''}>Real time</option><option value="60"${S.speed==60?' selected':''}>1 s = 1 min</option><option value="300"${S.speed==300?' selected':''}>1 s = 5 min</option></select><div style="margin-top:8px">Sample data, nothing real is started.</div><div style="margin-top:4px">API and security concept are prepared.</div><a href="#" class="about" data-a="intro">About this simulation</a><a href="#" class="about" data-a="tour">Guided tour</a><a href="#" class="about" data-a="reset">Reset simulation</a>${INST.ev||INST.ios?'<a href="#" class="about" data-a="install">Install as app</a>':INST.ext?`<a class="about" href="${APPURL}" target="_blank" rel="noopener">Install as app<span aria-hidden="true"> ↗</span></a>`:''}</div>`}
@@ -670,7 +681,7 @@ function vSession(){return header('Session')+`<div class="two">
    <p class="note">Device login: the code works from your phone too, nothing to install.</p>
    <div class="provs">${Object.keys(PROV).map(k=>`<div class="prov ${k==='AWS'?'':'later'}">${pv(k,1)}<div>${PROV[k][1]}<small>${k==='AWS'?'active':'planned · own login here'}</small></div></div>`).join('')}</div></section>
   <section class="card">${art('system')}<h2>This installation</h2><div class="kv"><span>Mode</span><span>${esc(MODES.find(m=>m[0]===S.mode)[1])}</span><span>Version</span><span class="mono">suse-labs 0.9.0</span><span>Labs</span><span>${allLabs().length}</span><span>Operator</span><span>one person per installation</span></div><a href="#system">System settings</a></section>
-  <section class="card"><h2>Budget alarm ${soon}</h2><div class="kv bkv"><label for="budamt">Monthly budget</label><span class="bin"><input class="in" id="budamt" type="number" min="10" step="10" inputmode="numeric" value="${bud().amt}" data-c="budAmt"><span>$</span></span>
+  <section class="card"><h2>Budget alarm ${tag('budget')}</h2><div class="kv bkv"><label for="budamt">Monthly budget</label><span class="bin"><input class="in" id="budamt" type="number" min="10" step="10" inputmode="numeric" value="${bud().amt}" data-c="budAmt"><span>$</span></span>
    <label for="budwarn">Warn at</label><span><select class="in" id="budwarn" data-c="budWarn">${[50,80,100].map(v=>`<option value="${v}"${bud().warn===v?' selected':''}>${v} %</option>`).join('')}</select></span>
    <span>Mail to</span><span>your SUSE address</span><span>Spent so far</span><span>${money(S.month)} · ${budPct()} % of the budget</span></div>
    <div class="prog bud${budPct()>=bud().warn?' wa':''}" aria-hidden="true"><i style="width:${Math.min(100,budPct())}%"></i></div>
@@ -678,7 +689,7 @@ function vSession(){return header('Session')+`<div class="two">
 
 /* ---------- lab page ---------- */
 function vLab(id){const L=lab(id),st=labState(id);if(!L)return '<p>Unknown lab.</p>';
-  const tabs=[['images','Images'],['sandbox','Sandbox'],['access','Access'],['infra','Infrastructure'],['cred','Credentials'],['scen','Scenarios'+soon],...(LC[id]?[['life','Lifecycle'+soon]]:[])];
+  const tabs=[['images','Images'],['sandbox','Sandbox'],['access','Access'],['infra','Infrastructure'],['cred','Credentials'],['scen','Scenarios'+tag('scen')],...(LC[id]?[['life','Lifecycle'+tag('life')]]:[])];
   const j=activeJob(id);
   return `<div class="note"><a href="#overview">Overview</a> / Labs / ${esc(L.name)}</div>`+header(esc(L.name))+(LABS[id]?'':planned('composer'))+needLogin()+
   `${X()?'<div class="tlab"><div>':''}${L.logo?plogo(L.logo):''}<div class="k">${esc(L.sub)} · ${S.provider} · ${S.loc}</div>${X()?'</div>'+art(id)+'</div>':''}${st.sb&&st.sb.loc&&st.sb.loc!==S.loc?`<div class="banner ba">The sandbox of this lab runs in ${st.sb.loc}. Switch the location back to see its images; the sandbox itself is managed here as usual.</div>`:''}
@@ -840,8 +851,8 @@ function ivResult(){const a=iv().a,p=a.product,n=ivNeed(a),B=IVB[p],ok=(b,ver)=>
   else{r.k='wa';r.t=IVNEW[a.where];r.s=!aws?'An image only works on its own provider. Your AMI cannot be used there.':!have.length?'There is no AMI for this lab in this region yet.':have.some(b=>n[2][b.id]==='exp')&&a.mat==='ga'?'Your AMI has it only as an experimental feature.':'The version in your AMI does not cover this.'}
   return r}
 function ivCard(){const I=iv(),Q=ivSteps();
-  if(!I.on)return `<section class="card ivbar"><div><h2>Interview${soon}</h2><span class="note">Finds out whether the AMIs of existing labs can still be used or whether one or more new ones have to be built.</span></div><button class="btn" data-a="ivOpen">Start the interview</button></section>`;
-  const top=x=>`<div class="row sp"><h2>Interview${soon}</h2><span class="stepn">${x}</span></div>`;
+  if(!I.on)return `<section class="card ivbar"><div><h2>Interview${tag('life')}</h2><span class="note">Finds out whether the AMIs of existing labs can still be used or whether one or more new ones have to be built.</span></div><button class="btn" data-a="ivOpen">Start the interview</button></section>`;
+  const top=x=>`<div class="row sp"><h2>Interview${tag('life')}</h2><span class="stepn">${x}</span></div>`;
   if(I.i<Q.length){const [t,,f]=IVQ[Q[I.i]];return `<section class="card" id="ivcard" aria-label="Interview">${top(`Question ${I.i+1} of ${Q.length}`)}${I.i?'':'<p class="note" style="margin:0">Finds out whether the AMIs of existing labs can still be used or whether one or more new ones have to be built.</p><p class="note" style="margin:0">A few questions about the purpose. You do not need to know any version numbers.</p>'}
    <div class="prog"><i style="width:${I.i/Q.length*100}%"></i></div><h3 style="font-size:17px">${t}</h3>
    <div class="opt iv">${f(I.a).map(o=>`<button aria-pressed="${I.a[Q[I.i]]===o[0]}" data-a="ivSet" data-k="${Q[I.i]}" data-v="${o[0]}"><strong>${o[1]}</strong>${o[2]?`<span>${o[2]}</span>`:''}</button>`).join('')}</div>
@@ -907,7 +918,7 @@ git diff --stat a6315d0 tmm/main -- tracks/ modules/ challenges.yml</pre>`:''}${
   <section class="card"><div class="row sp"><h2>Chapters in the lab player</h2>${chk.length>1?`<div class="seg" role="group" aria-label="Version">${chk.map(v=>`<button aria-pressed="${v===cv}" data-a="lcVer" data-id="${id}" data-v="${v}">${no(IVB[id].find(b=>b.id===v)?.v||v)}</button>`).join('')}</div>`:no(IVB[id][0].v)}</div>
    <div class="scroll"><table><thead><tr><th>Chapter</th><th>State</th></tr></thead><tbody>${C.ch[cv].map((c,i)=>`<tr><td><span class="mono">${i+1}</span> ${/^Chapter/.test(c[0])?c[0]:no(c[0])}</td><td><span class="tag ${CHS[c[1]][0]}">${CHS[c[1]][1]}</span>${c[2]?`<div class="k">${c[2]}</div>`:''}</td></tr>`).join('')}</tbody></table></div>
    <p class="note" style="margin:0">${C.chNote}</p></section>`}
-function lcOverview(){const ids=Object.keys(LC);return `<section class="card" aria-label="Lifecycle"><div class="row sp"><h2>Lifecycle${soon}</h2></div>${ids.map(id=>{const [u,m,q]=lcCount(id);return `<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--soft)"><span class="row" style="gap:10px;flex-wrap:nowrap">${ico(lab(id))}<span>${esc(lab(id).name)}</span></span><div class="row">${u?`<span class="tag wa">${u} update${u>1?'s':''}</span>`:''}${m?`<span class="tag ba">${m} support warning${m>1?'s':''}</span>`:''}${q?'<span class="tag ne">not checked</span>':''}${!u&&!m&&!q?'<span class="tag ok">up to date</span>':''}<a class="btn sm" style="display:grid;place-items:center;text-decoration:none" href="#lab-${id}" data-a="tab" data-t="life">Open</a></div></div>`}).join('')}</section>`}
+function lcOverview(){const ids=Object.keys(LC);return `<section class="card" aria-label="Lifecycle"><div class="row sp"><h2>Lifecycle${tag('life')}</h2></div>${ids.map(id=>{const [u,m,q]=lcCount(id);return `<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--soft)"><span class="row" style="gap:10px;flex-wrap:nowrap">${ico(lab(id))}<span>${esc(lab(id).name)}</span></span><div class="row">${u?`<span class="tag wa">${u} update${u>1?'s':''}</span>`:''}${m?`<span class="tag ba">${m} support warning${m>1?'s':''}</span>`:''}${q?'<span class="tag ne">not checked</span>':''}${!u&&!m&&!q?'<span class="tag ok">up to date</span>':''}<a class="btn sm" style="display:grid;place-items:center;text-decoration:none" href="#lab-${id}" data-a="tab" data-t="life">Open</a></div></div>`}).join('')}</section>`}
 
 /* ---------- assistant (plan 5): chat with a local model that answers through MCP tools ----------
    The answers are scripted samples in every language; the status answer is built from the simulation state. */
@@ -1231,10 +1242,10 @@ function vSystem(){const m=MODES.find(x=>x[0]===S.mode),chk=activeJob('system','
   <span class="note">Ollama and Strata run on the lab VM or on another computer. The console only checks that they answer and which version they report; you update them where they run.</span></section>
   <section class="card"><h2>Repositories</h2><div class="scroll deps"><table><thead><tr><th>Repository</th><th>Ref</th><th>Size</th>${found?'<th>State</th>':''}</tr></thead><tbody>
   ${REPOS.map(d=>`<tr><td>${d[1]}</td><td><span class="mono">${d[4]&&done(d[0])?d[4]:d[2]}</span>${d[4]?next(d[0],`<span class="mono">${d[4]}</span>`):''}</td><td>${d[3]}</td>${found?`<td>${d[4]?state(d[0]):'<span class="tag ok">ok</span>'}</td>`:''}</tr>`).join('')}</tbody></table></div><span class="note">Shallow clones; tracks will move to a cache.</span></section>
-  <section class="card">${art('network')}<h2>How the browser reaches this console</h2><div class="radio">${MODES.map(x=>`<label><input type="radio" name="mode" value="${x[0]}" data-c="mode"${S.mode===x[0]?' checked':''}> ${x[1]}${x[0]==='container'?soon:''}</label>`).join('')}</div>
+  <section class="card">${art('network')}<h2>How the browser reaches this console</h2><div class="radio">${MODES.map(x=>`<label><input type="radio" name="mode" value="${x[0]}" data-c="mode"${S.mode===x[0]?' checked':''}> ${x[1]}${x[0]==='container'?tag('container'):''}</label>`).join('')}</div>
   ${S.mode==='container'?planned('container'):''}<pre class="mono" style="margin:0;padding:12px;border-radius:8px;background:var(--soft);white-space:pre-wrap;font-size:12.5px">${esc(m[2])}</pre><span class="note">Login with a one-time link; the port stays on loopback. Access from other devices is not planned for now.</span>
   <h3>Protection</h3><div class="kv"><span>Listens on</span><span>127.0.0.1 only</span><span>Sign-in</span><span>one-time link with a token, printed when the console starts</span><span>Other websites</span><span>cannot send requests: origin check and CSRF token</span><span>Session</span><span>ends after 12 hours or when you log out</span></div></section>
-  <section class="card"><h2>Clean up the AWS account ${soon}</h2><p class="note" style="margin-top:0">Everything the labs create carries these tags. The console uses them to show costs per lab or customer, to clean up after a cancelled job and to find what an aborted run left behind.</p>
+  <section class="card"><h2>Clean up the AWS account ${tag('cleanup')}</h2><p class="note" style="margin-top:0">Everything the labs create carries these tags. The console uses them to show costs per lab or customer, to clean up after a cancelled job and to find what an aborted run left behind.</p>
    <div class="tagl" translate="no"><span>suse-labs:owner</span><span>suse-labs:lab</span><span>suse-labs:customer</span><span>suse-labs:expires</span><span>suse-labs:run</span></div>
    ${!S.orph?'<button class="btn" data-a="orphSearch">Search for orphaned resources</button>':S.orph.st==='search'?'<p><b>Searching…</b></p>':S.orph.items.length?`<div class="scroll deps"><table><thead><tr><th>Resource</th><th>Left over from</th><th>Cost per month</th></tr></thead><tbody>${S.orph.items.map(r=>`<tr><td>${r[0]}<div class="usub mono">${r[1]}</div></td><td>${r[2]}</td><td class="mono">${money(r[3])}</td></tr>`).join('')}</tbody></table></div>
    <div class="row sp"><b>${S.orph.items.length} resources, ${money(S.orph.items.reduce((a,r)=>a+r[3],0))} per month</b><button class="btn dan" data-a="orphAsk">Remove all</button></div>`:'<p class="uok">✓ Nothing left over. Every resource belongs to a running lab or a kept image.</p><button class="btn" data-a="orphSearch">Search again</button>'}
@@ -1622,7 +1633,7 @@ function showAbout(){const T=ABOUT[LANG]||ABOUT.en;let o=$('about');const first=
   o.innerHTML=`<div class="ibox" role="dialog" aria-modal="true" aria-labelledby="aboutt" translate="no">
    <div class="ihead"><img src="assets/suse-logo-neg.svg" alt="SUSE"><div class="ihr"><span class="langw">${GLOBE}${langBtn()}</span>${modeBtn()}</div></div>
    <div class="ibody"><h2 id="aboutt">${T.t}</h2>
-    <div class="kv"><span>${T.ver}</span><span>${APPVER?`<span class="mono">${APPVER}</span>`:T.verv}</span><span>${T.build}</span><span class="mono">${SIMBUILD}</span></div>
+    <div class="kv"><span>${T.ver}</span><span>${APPVER?`<span class="mono">${APPVER}</span>`:HUB?`<span class="mono">${HUB.version}</span> · ${HUB.date}`:T.verv}</span><span>${T.build}</span><span class="mono">${SIMBUILD}</span></div>
     <p class="abs">${T.vern}</p>
     <h3>${T.repos}</h3><div class="kv">${REPOS.map(r=>`<span class="mono">${r[1]}</span><span class="mono">${rv(r)}</span>`).join('')}</div>
     <h3>${T.what_h}</h3><p>${T.what}</p><h3>${T.prep_h}</h3><p>${T.prep}</p><p class="abs">${T.prepn} <a href="${DOCS}" target="_blank" rel="noopener">${T.prepl} ↗</a></p><h3>${T.based_h}</h3><p>${T.based}</p>

@@ -945,7 +945,11 @@ SIM_LANG("ja", {
   "Assistant ready": "アシスタントの準備ができました",
   "Install as app": "アプリとしてインストール",
   "Installed: SUSE Labs is now on your home screen": "インストールしました：SUSE Labs がホーム画面に追加されました",
-  "In Safari: share button, then Add to Home Screen": "Safari で：共有ボタンから「ホーム画面に追加」"
+  "In Safari: share button, then Add to Home Screen": "Safari で：共有ボタンから「ホーム画面に追加」",
+  "new": "新着",
+  "under construction": "作成中",
+  "Under construction": "作成中",
+  "New": "新機能"
  },
  "intro": {
   "t": "ひと足先に：SUSE Labs コンソール",

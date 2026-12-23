@@ -945,7 +945,11 @@ SIM_LANG("nl", {
   "Assistant ready": "Assistent klaar",
   "Install as app": "Als app installeren",
   "Installed: SUSE Labs is now on your home screen": "Geïnstalleerd: SUSE Labs staat nu op je beginscherm",
-  "In Safari: share button, then Add to Home Screen": "In Safari: deelknop, dan ‘Zet op beginscherm’"
+  "In Safari: share button, then Add to Home Screen": "In Safari: deelknop, dan ‘Zet op beginscherm’",
+  "new": "nieuw",
+  "under construction": "in aanbouw",
+  "Under construction": "In aanbouw",
+  "New": "Nieuw"
  },
  "intro": {
   "t": "Een vooruitblik: de SUSE Labs-console",

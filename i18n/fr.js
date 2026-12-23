@@ -945,7 +945,11 @@ SIM_LANG("fr", {
   "Assistant ready": "Assistant prêt",
   "Install as app": "Installer comme application",
   "Installed: SUSE Labs is now on your home screen": "Installée : SUSE Labs est maintenant sur votre écran d'accueil",
-  "In Safari: share button, then Add to Home Screen": "Dans Safari : bouton Partager, puis « Sur l'écran d'accueil »"
+  "In Safari: share button, then Add to Home Screen": "Dans Safari : bouton Partager, puis « Sur l'écran d'accueil »",
+  "new": "nouveau",
+  "under construction": "en construction",
+  "Under construction": "En construction",
+  "New": "Nouveau"
  },
  "intro": {
   "t": "Un regard vers l'avenir : la console SUSE Labs",
