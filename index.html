@@ -1683,7 +1683,7 @@ function splash(){try{const q=new URLSearchParams(location.search),app=matchMedi
    :`${logo}<div class="spl-labs">Labs</div><div class="spl-bar"><i></i></div>`;
   document.body.append(o);let done=false;const end=()=>{if(done)return;done=true;o.classList.add('out');setTimeout(()=>o.remove(),350)};
   o.addEventListener('pointerdown',end);addEventListener('keydown',end,{once:true});setTimeout(end,calm?700:look==='technical'?2700:2100)}catch(e){}}
-function start(data){swInit();S=data&&data.labs?data:fresh();S.look=S.look||(['playful','technical'].includes(store.get('suse-labs-sim-look'))?store.get('suse-labs-sim-look'):'serious');S.modal=null;document.documentElement.lang=docLang(LANG);
+function start(data){swInit();const fr=!(data&&data.labs);S=fr?fresh():data;{const sl=store.get('suse-labs-sim-look');if(fr&&['serious','playful','technical'].includes(sl))S.look=sl}S.look=S.look||'serious';S.modal=null;document.documentElement.lang=docLang(LANG);
   document.querySelector('.top').insertAdjacentHTML('beforeend',`<span class="langw">${GLOBE}${langBtn()}</span>${modeBtn()}${chatBtn()}${aboutBtn()}`);render();trTree(document.body);buddyInit();splash();if(!store.get('suse-labs-sim-intro'))showIntro();
   hot?.snapshot(()=>({...S,modal:null}));
   setInterval(()=>{if(TR.on)return;tick();const a=document.activeElement;const typing=a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a.type!=='radio'&&a.type!=='checkbox';
