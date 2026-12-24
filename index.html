@@ -32,7 +32,7 @@ button,select,input{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100%}
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100%}
 nav.side{background:var(--nav);color:var(--navt);padding:20px 14px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
 .logo{width:40px;height:40px;border-radius:10px;background:var(--navs);display:grid;place-items:center;font:700 15px var(--ff);color:#30BA78;flex:none}
@@ -157,7 +157,7 @@ nav.side .about{display:block;margin-top:8px;font-size:12.5px;color:#9FD8BD;text
 .ifoot{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 22px 16px;border-top:1px solid var(--line)}.ifoot small{color:var(--mute)}
 @media(max-width:600px){.ifoot{flex-direction:column;align-items:stretch}.ibody h2{font-size:19px}}
 /* playful buddy */
-#buddy{position:fixed;left:262px;bottom:0;z-index:55;display:none;pointer-events:none}
+#buddy{position:fixed;left:290px;bottom:0;z-index:55;display:none;pointer-events:none}
 body.playful #buddy{display:block}body.playful:has(#intro) #buddy,body.playful:has(.bw.max) #buddy{display:none}
 #buddy .gk{width:92px;height:auto;display:block;transform:translateY(80%);transition:transform .6s cubic-bezier(.3,1.5,.5,1);cursor:pointer;pointer-events:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
 #buddy.up .gk{transform:translateY(6%)}#buddy .gk:hover{transform:translateY(0) rotate(-4deg)}
@@ -226,6 +226,14 @@ body.playful #buddy{display:block}body.playful:has(#intro) #buddy,body.playful:h
 .story{padding:16px 16px 12px;gap:14px;font-size:16px;line-height:1.5}.story h3{font-size:20px}.chal .ch{font-size:12.5px}.story figcaption{font-size:13px}.stp{padding:2px 0 2px 12px;gap:10px}.stp .sh{font-size:13px}.code{flex-direction:column;align-items:stretch;gap:10px;padding:10px 12px}.code code{flex:none;font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.code .cb{gap:8px}.sb{min-height:44px;padding:8px 16px;font-size:14px}.sb.open{padding:8px 16px;font-size:14px;color:#0C322C}.tip{font-size:14px}.pvfoot{padding:10px 16px}.chal .pvchk{min-height:44px;padding:8px 22px;font-size:15px}
 .term{padding:14px;font-size:13px;overflow:auto}.ui{padding:16px}.ui h4{font-size:16px}.ui .r{font-size:15px;padding:12px 14px}.ui .r .st{font-size:12.5px}}
 .cmpbar{display:none}@media(max-width:600px){.cmpbar{display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;bottom:0;z-index:12;margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(12,31,27,.14)}.cmpbar b{display:block;font-size:20px;line-height:1.2}.cmpbar small{font-size:13px;font-weight:400}.cmpbar .btn{min-width:150px}.playful .cmpbar{padding-left:84px}.technical .cmpbar{border-top-width:2px;box-shadow:none}}
+nav.side a .soon{margin-left:-4px;padding-left:6px;padding-right:6px;flex:none}
+.sci{display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid var(--soft)}.sci:last-of-type{border-bottom:0}.sci details{flex:1;min-width:0}.sci>.btn,.sci>.tag{flex:none;margin-top:8px}.sci summary,.scg summary{display:flex;align-items:center;gap:10px;min-height:48px;font-size:14.5px;cursor:pointer;list-style:none;flex-wrap:nowrap}.sci summary::-webkit-details-marker,.scg summary::-webkit-details-marker{display:none}.sci summary::before{content:'';flex:none;width:7px;height:7px;margin:0 4px 0 2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}.sci details[open]>summary::before{transform:rotate(45deg)}.sci b{font-weight:600}
+@media(max-width:600px){.sci:has(>details[open]){flex-wrap:wrap}.sci:has(>details[open])>details{flex-basis:100%}.sci:has(>details[open])>.btn,.sci:has(>details[open])>.tag{margin:0 0 14px 23px}}
+.scb{display:grid;gap:10px;padding:0 0 14px 23px}.scb p{margin:0;font-size:14px;line-height:1.5}.scb a{overflow-wrap:anywhere}.scgs{display:grid;gap:12px}.scg{padding-top:8px;padding-bottom:8px}.scg>details>summary{min-height:52px}.scg h2{margin:0;flex:1;min-width:0}.scg>details>summary::after{content:'';flex:none;width:9px;height:9px;margin:0 4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.scg>details[open]>summary::after{transform:rotate(-135deg)}
+.side .sgb{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;border:0;background:transparent;font-family:inherit;text-align:left;cursor:pointer;border-radius:8px}.sgb .k{color:inherit;flex:1}.sgb::after{content:'';width:7px;height:7px;margin-right:4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}.sgb[aria-expanded=true]::after{transform:rotate(45deg)}
+.plt{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;border:1.5px solid currentColor;font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap}.plt svg{flex:none}.plt.yes{background:#1B7A4E;border-color:#1B7A4E;color:#fff}.plt.draft{border-style:dashed;color:light-dark(#1B6B46,#7FE0B4)}.plt.inst{color:light-dark(#8A5A00,#FBD38D)}.plt.no{color:var(--mute);border-color:var(--line)}.technical .plt{border-radius:0}.plrow{margin:10px 0 2px}
+.sci summary b{flex:1;min-width:0}.plt.sm{flex:none}@media(max-width:600px){.plt.sm{padding:4px}.plt.sm>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.cnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.pli{position:relative;display:grid;flex:none}.pld{position:absolute;right:-5px;bottom:-5px;width:14px;height:14px;border-radius:50%;display:grid;place-items:center;background:#30BA78;color:#0C322C;box-shadow:0 0 0 2px var(--nav)}.pld svg{width:9px;height:9px}.pld.draft{background:var(--nav);color:#90EBCD;box-shadow:0 0 0 1.5px #90EBCD}
 .pvcta{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:10px}.pvcta p{margin:0}.pvcta .btn{margin-top:4px}
 .hostn>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:inherit;cursor:pointer;list-style:none}.hostn>summary::after{content:'';width:9px;height:9px;margin-right:4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.hostn[open]>summary::after{transform:rotate(-135deg)}.hostn>summary::-webkit-details-marker{display:none}.hostn[open]>*+*{margin-top:12px!important}
 @media (prefers-reduced-motion:reduce){.bw.opening,.bw.maxing,.chal .pvchk.go,.cur{animation:none}}
@@ -558,7 +566,38 @@ const LABS={
 };
 const BUILD={host:[['launch builder',3],['register SCC',2],['lab-in-a-box',5],['create VMs',6],['install SMLM',8],['channel sync',14],['clients',4],['clean up',2],['snapshot',4]],
   def:[['launch builder',3],['packages',6],['Ansible roles',10],['images and charts',8],['clean up',2],['snapshot',4]]};
-const SCEN=[['Zero trust with SUSE Security',['rancher']],['Observability: find the noisy pod',['rancher']],['Live-migrate a VM',['harvester']],['Patch 40 servers in one go',['mlm']],['Liberate a RHEL or CentOS instance',['mlm'],'SUSE Multi-Linux Support'],['Content lifecycle: dev to prod',['mlm']]];
+/* small scenarios: [title, labs, logo text, repository of SUSE Technical Marketing, folder, material (m manifests, g guide, d description, 0 idea), GPU (1 needed, 2 recommended), what it is about].
+   The material exists where a repository is named; a track for the player does not. The page "Scenarios" lists all, each lab shows its own. */
+const SCEN=[
+ ["Zero trust with SUSE Security",["rancher"],0,0,0,0,0,"Learn the normal traffic of an app, then block everything else."],
+ ["Observability: find the noisy pod",["rancher"],0,0,0,0,0,"Follow metrics and topology to the pod that slows down the others."],
+ ["Run Kubernetes jobs with Fleet",["rancher"],0,"fleet-job-deployment-examples",0,"m",0,"Jobs cannot be changed after they start. Two ways to update them from Git anyway."],
+ ["Protect an insecure web app",["rancher"],0,"insecure-app",0,"m",0,"Deploy a deliberately insecure photo app and allow only the expected traffic with SUSE Security."],
+ ["Set up Liz, the assistant in Rancher",["rancher"],0,"rancher-ai-liz",0,"g",0,"Install the agent and the UI extension, then connect a model."],
+ ["Live-migrate a VM",["harvester"],0,0,0,0,0,"Move a running VM to another node without downtime."],
+ ["Manage Harvester with Terraform",["harvester"],0,"harvester-terraform",0,"m",0,"Describe image, network and VM as code and create them with one command."],
+ ["Roll out a VM with Fleet",["harvester"],0,"suse-virt-fleet-demo",0,"m",0,"A VM lives in Git and appears on every cluster with the label of its tenant."],
+ ["Patch 40 servers in one go",["mlm"],0,0,0,0,0,"Group the clients, plan a maintenance window and follow the result."],
+ ["Liberate a RHEL or CentOS instance",["mlm"],"SUSE Multi-Linux Support",0,0,0,0,"Switch the update source of a running server without reinstalling it."],
+ ["Content lifecycle: dev to prod",["mlm"],0,0,0,0,0,"Freeze a set of patches, test it, then release it for production."],
+ ["Build an edge image with K3s and a Helm chart",["edge"],0,"EIB-demos","k3s-snode-helm","g",0,"One image file that boots into a finished single-node cluster with an app."],
+ ["Highly available K3s with MetalLB",["edge"],0,"EIB-demos","k3s-3node-metallb","g",0,"Three nodes start from one image and form a cluster with a shared address."],
+ ["Image for a management cluster",["edge"],0,"EIB-demos","mgmt-single-node","g",0,"Rancher and its add-ons on one node; more variants for three nodes are in the same repository."],
+ ["Edge image for Arm devices",["edge"],0,"EIB-demos","arm-k3s-single","m",0,"K3s on a small Arm board, built with Edge Image Builder."],
+ ["Roll out clusters in two regions with Cluster API and Fleet",["telco"],0,"MWC-2025-demos",0,"d",0,"Cluster classes as templates, a new cluster per commit, an upgrade for all clusters of one type."],
+ ["A chatbot that remembers",["aif"],0,"suse-ai-factory-demos","simple-chatbot-rag","g",2,"The chatbot keeps facts across chats with an MCP memory tool."],
+ ["Chatbot with vLLM and Milvus",["aif"],0,"suse-ai-factory-demos","simple-chatbot-rag-vllm-milvus","g",1,"The faster variant of the chatbot, with a separate vector database."],
+ ["NVIDIA RAG on one GPU",["aif"],0,"suse-ai-factory-demos","nvidia-rag-minimal","g",1,"A complete pipeline from NVIDIA building blocks, sized for one GPU with 24 GB."],
+ ["Upgrade the AI helpdesk",["aif"],0,"saif-blueprints",0,"m",0,"Deploy version 1.0 of a blueprint and upgrade the running workload to 1.1."],
+ ["Watch Podman containers with eBPF",["linux"],0,"podman-ebpf-demo",0,"g",0,"See live which containers talk to each other. Runs on SLES 15 SP7 or newer."]];
+const SCM={m:'manifests',g:'guide',d:'description only',0:'idea'};
+const scUrl=s=>`https://github.com/SUSE-Technical-Marketing/${s[3]}${s[4]?`/tree/${s[3]==='harvester-terraform'?'master':'main'}/`+s[4]:''}`;
+const scBody=s=>`<p>${esc(s[7])}</p><div class="row" style="gap:6px"><span class="tag ne">${SCM[s[5]]}</span>${s[6]?`<span class="tag wa">${s[6]===1?'needs a GPU':'GPU recommended'}</span>`:''}${s[3]?`<a class="mono k" translate="no" href="${scUrl(s)}" target="_blank" rel="noopener">${s[3]}${s[4]?'/'+s[4]:''}</a>`:''}</div>${s[2]?plogo(['suse-mls',s[2]]):''}`;
+const scItem=(s,side='')=>`<div class="sci"><details><summary><b>${esc(s[0])}</b>${plTag('no',1)}</summary><div class="scb">${scBody(s)}</div></details>${side}</div>`;
+const SCG=['rancher','harvester','mlm','edge','telco','aif','linux'];
+function vScen(){const G=id=>PLAB[id]?[PLAB[id].name,`<span class="ico li" aria-hidden="true">${PLAB[id].icon}</span>`,'#plan-'+id]:LABS[id]?[LABS[id].name,ico(LABS[id]),'#lab-'+id]:['SUSE Linux','<span class="ico im" aria-hidden="true"><img src="assets/os-suse.svg" alt=""></span>','#composer'];
+  return header('Scenarios')+planned('scen')+`<p class="note">Small exercises that extend a lab. Some are ideas, others build on public demos of SUSE Technical Marketing; none has a track for the player yet.</p>
+  <div class="scgs">${SCG.map((id,i)=>{const l=SCEN.filter(s=>s[1].includes(id)),g=G(id);return `<section class="card scg"><details${i?'':' open'}><summary>${g[1]}<h2>${esc(g[0])}</h2><span class="k">${l.length===1?'1 scenario':l.length+' scenarios'}</span></summary>${l.map(s=>scItem(s)).join('')}<p style="margin:12px 0 0"><a href="${g[2]}">${id==='linux'?'Build a custom lab for it':'Open the lab'}</a></p></details></section>`}).join('')}</div>`}
 const BUNDLES=[
   ['k8s','K8s only','K3s or RKE2'],['prime','Rancher Prime','+ Observability, Storage'],['suite','Rancher Suite','+ SUSE Security'],['ai','AI Factory','SUSE AI, GPU later'],
   ['edge','Edge · Telco','via rodeo-cli'],['harv','Harvester only','1 to 3 nodes'],['mlm','MLM','server + clients'],['mlmp','MLM with proxy','proxy on Kubernetes'],
@@ -596,6 +635,13 @@ const fresh=()=>({clock:0,speed:60,month:184.6,login:372,sso:null,provider:'AWS'
 
 const $=id=>document.getElementById(id);
 const playerPort=L=>+(L.uis.find(u=>u[0]==='Lab player')?.[1].match(/:(\d+)\//)?.[1]||443);
+/* is there a track for the lab player? yes | draft | inst (track runs on Instruqt only) | no. A lab or scenario that is not listed has none */
+const PLAY={rancher:'yes',harvester:'yes',mlm:'yes',edge:'draft',telco:'draft',aif:'inst'},plOf=id=>PLAY[id]||'no';
+const PLT={yes:'With lab player',draft:'Lab player: draft',inst:'Track for Instruqt only',no:'Without lab player'};
+const PLI=k=>`<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.500 2.800v10.400L13 8z" fill="${k==='yes'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/>${k==='no'?'<path d="M2 14 14 2" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/>':''}</svg>`;
+const plTag=(k,small)=>`<span class="plt ${k}${small?' sm':''}">${PLI(k)}<span>${PLT[k]}</span></span>`;
+/* small sign on the icon in the menu */
+const plDot=id=>{const k=plOf(id);return k==='yes'||k==='draft'?`<span class="pld ${k}" aria-hidden="true">${PLI(k)}</span>`:''},plVh=id=>`<span class="vh"> · <span>${PLT[plOf(id)]}</span></span>`;
 const ico=(L,st='')=>L.icon?`<span class="ico im" aria-hidden="true" style="${st}"><img src="assets/${L.icon}.svg" alt=""></span>`:`<span class="ico" aria-hidden="true" style="${st}">${esc(L.ini)}</span>`;
 const REGIONS=[ // code, name, group, opt-in (list as of Dec 2026; the real console asks AWS: ec2 describe-regions --all-regions)
  ['eu-central-1','Frankfurt','Europe',0],['eu-central-2','Zurich','Europe',1],['eu-west-1','Ireland','Europe',0],['eu-west-2','London','Europe',0],['eu-west-3','Paris','Europe',0],['eu-north-1','Stockholm','Europe',0],['eu-south-1','Milan','Europe',1],['eu-south-2','Spain','Europe',1],
@@ -689,15 +735,19 @@ function tick(){const dt=S.speed/60;S.clock+=dt;if(S.login>0)S.login=Math.max(0,
 }
 
 /* ---------- side menu ---------- */
+/* the group of planned labs folds; it stays open while one of them is shown */
+const sgOpen=r=>store.get('suse-labs-sim-planned')!=='0'||r.startsWith('plan-');
 function side(){const r=location.hash.slice(1)||'overview';const cur=n=>r===n?' aria-current="page"':'';
   const dotFor=id=>{const L=labState(id);if(L.sb?.st==='running')return '#4ADE9A';if(activeJob(id))return '#FBBF24';return '#5F7A70'};
   const running_=S.jobs.filter(j=>j.st==='running').length;
   $('side').innerHTML=`<div class="brand"><img src="assets/suse-logo-neg.svg" alt="SUSE"><b translate="no">Labs</b></div>
   <a href="#overview"${cur('overview')}>Overview</a><a href="#session"${cur('session')}>Session</a>
   <div class="lbl">Labs</div>
-  ${allLabs().map(id=>`<a href="#lab-${id}"${cur('lab-'+id)}>${ico(lab(id))}${esc(lab(id).name)}${LABS[id]?'':tag('composer')}<span class="dot" style="background:${dotFor(id)}"></span></a>`).join('')}
-  ${Object.keys(PLAB).map(k=>`<a href="#plan-${k}"${cur('plan-'+k)}><span class="ico li" aria-hidden="true">${PLAB[k].icon}</span>${esc(PLAB[k].name)}${tag(k)}</a>`).join('')}
+  ${allLabs().map(id=>`<a href="#lab-${id}"${cur('lab-'+id)}><span class="pli" title="${PLT[plOf(id)]}">${ico(lab(id))}${plDot(id)}</span>${LABS[id]?esc(lab(id).name):`<span class="cnm">${esc(lab(id).name)}</span>`}${plVh(id)}${LABS[id]?'':tag('composer')}<span class="dot" style="background:${dotFor(id)}"></span></a>`).join('')}
+  <button class="lbl sgb" data-a="sgrp" aria-expanded="${sgOpen(r)}"><span>Planned labs</span><span class="k">${Object.keys(PLAB).length}</span></button>
+  ${sgOpen(r)?Object.keys(PLAB).map(k=>`<a href="#plan-${k}"${cur('plan-'+k)}><span class="pli" title="${PLT[plOf(k)]}"><span class="ico li" aria-hidden="true">${PLAB[k].icon}</span>${plDot(k)}</span>${esc(PLAB[k].name)}${plVh(k)}${tag(k)}</a>`).join(''):''}
   <a href="#composer"${cur('composer')}><span class="ico" aria-hidden="true">+</span>Custom lab${tag('composer')}</a>
+  <a href="#scenarios"${cur('scenarios')}><span class="ico li" aria-hidden="true">${LI('<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>')}</span>Scenarios${tag('scen')}</a>
   ${S.recipes.length?`<div class="lbl">My recipes</div>`+S.recipes.map((rc,i)=>`<a href="#composer" data-a="loadRecipe" data-i="${i}">${esc(rc.name)}</a>`).join(''):''}
   <div class="lbl">Operate</div>
   <a href="#fleet"${cur('fleet')}>Fleet${tag('fleet')}${S.fleet.st?'<span class="dot" style="background:#4ADE9A"></span>':''}</a>
@@ -738,8 +788,8 @@ function labCard(id){const L=lab(id),st=labState(id),j=activeJob(id),sb=st.sb;
     ${sb.perm?'':`<div class="prog"><i style="width:${Math.max(0,sb.left/(sb.ttl*60)*100)}%"></i></div>`}<span class="k">Health green · ${money(L.rate)} / h</span>`;
   else if(j)body=`<div class="row sp"><span>${esc(j.steps[Math.min(j.i,j.steps.length-1)][0])}</span><span class="stepn">step ${Math.min(j.i+1,j.steps.length)} / ${j.steps.length}</span></div><div class="prog w"><i style="width:${(j.i+j.t/j.steps[Math.min(j.i,j.steps.length-1)][1])/j.steps.length*100}%"></i></div><span class="k">Started ${dur(S.clock-j.start)} ago</span>`;
   else body=`<span class="k">${Object.values(st.img).every(v=>v==='OK')?'Images ready in '+S.loc:'Images need a build'} · about ${money(L.rate)} / h when running</span>`;
-  return `<article class="card${sb?.st==='running'?' hi':''}">${art(id)}<div class="row sp"><div class="row" style="gap:10px;flex-wrap:nowrap">${ico(L,L.icon?'':'background:var(--soft);color:var(--acc)')}<div><h2>${esc(L.name)}</h2><span class="k">${esc(L.sub)}</span></div></div>${tag}</div>${body}
-  <div class="row" style="margin-top:auto"><a class="btn pri" style="flex:1;display:grid;place-items:center;text-decoration:none" href="#lab-${id}" data-a="tab" data-t="${sb?'sandbox':j?'images':'sandbox'}">${sb?.st==='running'?'Manage':j?'Show progress':'Open'}</a>${sb?.st==='running'?`<a class="btn" style="flex:1;display:grid;place-items:center;text-decoration:none" href="#lab-${id}" data-a="pvOpen" data-id="${id}">Lab player</a>`:''}</div></article>`}
+  return `<article class="card${sb?.st==='running'?' hi':''}">${art(id)}<div class="row sp"><div class="row" style="gap:10px;flex-wrap:nowrap">${ico(L,L.icon?'':'background:var(--soft);color:var(--acc)')}<div><h2>${esc(L.name)}</h2><span class="k">${esc(L.sub)}</span></div></div>${tag}</div><div>${plTag(plOf(id))}</div>${body}
+  <div class="row" style="margin-top:auto"><a class="btn pri" style="flex:1;display:grid;place-items:center;text-decoration:none" href="#lab-${id}" data-a="tab" data-t="${sb?'sandbox':j?'images':'sandbox'}">${sb?.st==='running'?'Manage':j?'Show progress':'Open'}</a>${sb?.st==='running'&&plOf(id)==='yes'?`<a class="btn" style="flex:1;display:grid;place-items:center;text-decoration:none" href="#lab-${id}" data-a="pvOpen" data-id="${id}">Lab player</a>`:''}</div></article>`}
 function jobsTable(list){return `<div class="scroll"><table class="mc mj"><thead><tr><th>Job</th><th>Lab</th><th>Duration</th><th>State</th></tr></thead><tbody>${list.map(j=>`<tr><td><button class="lnk" data-a="openJob" data-id="${j.id}">${esc(j.title)}</button></td><td>${esc(lab(j.lab).name)}</td><td class="mono">${dur((j.end??S.clock)-j.start)}</td><td><span class="tag ${j.st==='running'?'wa':j.st==='done'?'ok':'ba'}">${j.st==='running'?'Running':j.st==='done'?'Done':'Cancelled'}</span></td></tr>`).join('')}</tbody></table></div>`}
 
 /* ---------- session ---------- */
@@ -763,7 +813,7 @@ function vLab(id){const L=lab(id),st=labState(id);if(!L)return '<p>Unknown lab.<
   const tabs=[['images','Images'],['sandbox','Sandbox'],['access','Access'],['infra','Infrastructure'],['cred','Credentials'],['scen','Scenarios'+tag('scen')],...(LC[id]?[['life','Lifecycle'+tag('life')]]:[])];
   const j=activeJob(id);
   return `<div class="note"><a href="#overview">Overview</a> / Labs / ${esc(L.name)}</div>`+header(esc(L.name))+(LABS[id]?'':planned('composer'))+needLogin()+
-  `${X()?'<div class="tlab"><div>':''}${L.logo?plogo(L.logo):''}<div class="k">${esc(L.sub)} · ${S.provider} · ${S.loc}</div>${X()?'</div>'+art(id)+'</div>':''}${st.sb&&st.sb.loc&&st.sb.loc!==S.loc?`<div class="banner ba">The sandbox of this lab runs in ${st.sb.loc}. Switch the location back to see its images; the sandbox itself is managed here as usual.</div>`:''}
+  `${X()?'<div class="tlab"><div>':''}${L.logo?plogo(L.logo):''}<div class="k">${esc(L.sub)} · ${S.provider} · ${S.loc}</div><div class="plrow">${plTag(plOf(id))}</div>${X()?'</div>'+art(id)+'</div>':''}${st.sb&&st.sb.loc&&st.sb.loc!==S.loc?`<div class="banner ba">The sandbox of this lab runs in ${st.sb.loc}. Switch the location back to see its images; the sandbox itself is managed here as usual.</div>`:''}
   <div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${S.tab===t[0]}" data-a="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>`+
   ({images:tImages,sandbox:tSandbox,access:tAccess,infra:tInfra,cred:tCred,scen:tScen,life:tLife}[S.tab]||tImages)(id,L,st,j)}
 function tImages(id,L,st,j){const anyB=S.jobs.find(x=>x.lab===id&&x.kind==='build'&&x.st==='running');const b=anyB&&(anyB.loc||S.loc)===S.loc?anyB:null;
@@ -782,13 +832,18 @@ function tSandbox(id,L,st,j){const sb=st.sb;const imgOK=Object.values(st.img).ev
    ${sb.perm?'':`<div class="prog"><i style="width:${Math.max(0,sb.left/(sb.ttl*60)*100)}%"></i></div>`}
    <div class="kv"><span>Cost</span><span>${money(L.rate)} / h</span><span>Instances</span><span>${L.inst.length}</span><span>Chapters added</span><span>${st.scen.length?esc(st.scen.join(', ')):'track of the lab'}</span></div>
    <div class="row">${sb.perm?'':'<button class="btn pri" data-a="extend" data-id="'+id+'">Extend 2 h</button>'}<button class="btn" data-a="health" data-id="${id}"${j?' disabled':''}>Health check</button><button class="btn dan" data-a="askDestroy" data-id="${id}">Remove sandbox</button></div></section>
-   <section class="card">${P()?geeko('thumbs','<h2>Health checks</h2><span class="note">All green, have fun!</span>'):'<h2>Health checks</h2>'}${(id==='rancher'?['SSH on 3 instances','Rancher API','downstream clusters','SUSE Observability','Harbor','lab player']:['SSH','nested VMs','services','DNS','certificates','lab player']).map(c=>`<div class="row sp"><span>${c}</span><span class="tag ok">green</span></div>`).join('')}</section></div>`;
+   <section class="card">${P()?geeko('thumbs','<h2>Health checks</h2><span class="note">All green, have fun!</span>'):'<h2>Health checks</h2>'}${(id==='rancher'?['SSH on 3 instances','Rancher API','downstream clusters','SUSE Observability','Harbor','lab player']:['SSH','nested VMs','services','DNS','certificates',...(plOf(id)==='yes'?['lab player']:[])]).map(c=>`<div class="row sp"><span>${c}</span><span class="tag ok">green</span></div>`).join('')}</section></div>`;
   return `<div class="two"><section class="card"><h2>Start a sandbox</h2>${imgOK?'':'<div class="banner wa">An image is not ready. Build it under Images first.</div>'}
    <div class="radio"><label><input type="radio" name="life" value="temp" data-c="life"${S.comp.life!=='perm'?' checked':''}> Temporary · dead-man switch after <select class="in" id="ttl" data-c="ttl" style="min-height:36px">${[2,4,6,8,12,24].map(h=>`<option${(S.ttl||6)==h?' selected':''}>${h}</option>`).join('')}</select> h</label>
    <label><input type="radio" name="life" value="perm" data-c="life"${S.comp.life==='perm'?' checked':''}> Permanent, no dead-man switch · about ${money(L.rate*24)} per day</label></div>
    <button class="btn pri" data-a="start" data-id="${id}"${imgOK&&loggedIn()&&!j?'':' disabled'}>Start sandbox</button><p class="note">Starts from the images in ${S.loc}, then re-homing and a health check.</p></section>
    <section class="card"><h2>What you get</h2>${L.inst.map(i=>`<div class="row sp"><span>${i[0]}</span><span class="mono">${i[1]}</span></div>`).join('')}<span class="k">about ${money(L.rate)} / h</span></section></div>`}
-function tAccess(id,L,st){const run=st.sb?.st==='running';const ip=run?'203.0.113.'+(20+Object.keys(LABS).indexOf(id)):'<ip>';const os=S.os||'windows';
+function tAccessCustom(id,L,st){const run=st.sb?.st==='running',c='ssh lab@'+(run?'203.0.113.20':'<ip>');
+  return `${run?'':'<div class="banner ne">No sandbox running: links work once it is started.</div>'}<div class="two"><section class="card"><h2>Open the lab</h2>
+  <div class="row sp"><span>Terminal</span><span class="mono" style="font-size:13px">${esc(c)}</span></div>
+  <div class="row"><button class="btn pri" data-a="copy" data-v="${esc(c)}"${run?'':' disabled'}>Copy command</button></div></section>
+  <section class="card nopl"><h2>Without lab player</h2><p style="margin:0">A custom lab has no track, so there are no chapters and checks. You work directly in the terminal and in the web interfaces of the products.</p><p class="note" style="margin:0">Later the track builder can add chapters.</p><a href="#scenarios">All scenarios</a></section></div>`}
+function tAccess(id,L,st){const run=st.sb?.st==='running';const ip=run?'203.0.113.'+(20+Object.keys(LABS).indexOf(id)):'<ip>';const os=S.os||'windows';if(plOf(id)==='no')return tAccessCustom(id,L,st);
   const hosts=L.uis.filter(u=>!u[1].startsWith('http')).map(u=>u[1].replace('<ip>',ip));
   const cmd=os==='windows'?`Add-Content -Path $env:windir\\System32\\drivers\\etc\\hosts -Value "${ip} ${hosts.join(' ')}"`:`echo "${ip} ${hosts.join(' ')}" | sudo tee -a /etc/hosts`;
   return `${run?'':'<div class="banner ne">No sandbox running: links work once it is started.</div>'}<div class="two"><section class="card"><h2>Open the lab</h2>
@@ -853,13 +908,13 @@ function schema(id,L,st){const j=activeJob(id),sb=st.sb,s=j?.kind==='destroy'?'r
    ${s==='none'?'<p class="note" style="margin:0">This is what a start creates.</p>':''}</section>`}
 function tInfra(id,L,st){const run=st.sb?.st==='running';
   return schema(id,L,st)+`<div class="two"><section class="card"><h2>Instances</h2><div class="scroll"><table class="mc mi"><thead><tr><th>Role</th><th>Instance type</th><th>Private IP</th><th>State</th></tr></thead><tbody>${L.inst.map(i=>`<tr><td>${i[0]}</td><td class="mono">${i[1]}</td><td class="mono">${i[2]}</td><td><span class="tag ${run?'ok':'ne'}">${run?'running':'none'}</span></td></tr>`).join('')}</tbody></table></div></section>
-  <section class="card"><h2>Network and costs</h2><div class="kv"><span>Security group</span><span>${L.open?'SSH, web and NodePorts open to everyone':'SSH and UIs from your IP only'}</span><span>Player port</span><span class="mono">${playerPort(L)}</span><span>Dead-man switch</span><span>shutdown → terminate + alarm</span><span>Tags</span><span class="mono">suse-labs:owner, :lab, :customer, :expires, :run</span><span>Cost</span><span>${money(L.rate)} / h · ${money(L.rate*24)} / day</span></div></section></div>`}
+  <section class="card"><h2>Network and costs</h2><div class="kv"><span>Security group</span><span>${L.open?'SSH, web and NodePorts open to everyone':'SSH and UIs from your IP only'}</span>${plOf(id)==='yes'?`<span>Player port</span><span class="mono">${playerPort(L)}</span>`:''}<span>Dead-man switch</span><span>shutdown → terminate + alarm</span><span>Tags</span><span class="mono">suse-labs:owner, :lab, :customer, :expires, :run</span><span>Cost</span><span>${money(L.rate)} / h · ${money(L.rate*24)} / day</span></div></section></div>`}
 function tCred(id,L,st){return `<section class="card"><h2>Credentials</h2><p class="note">Values are written to the lab's files with mode 600. The browser only ever sees set or missing.</p>
   ${L.creds.map(c=>`<div class="row sp" style="padding:10px 0;border-bottom:1px solid var(--soft)"><span>${esc(c)}</span><div class="row"><span class="tag ${st.cred[c]?'ok':'ba'}">${st.cred[c]?'set':'missing'}</span>
   ${S.credEdit===id+c?`<label class="row" style="gap:6px"><span class="sr" style="position:absolute;left:-9999px">${esc(c)}</span><input class="in" type="password" id="credval" autocomplete="off" style="width:200px"></label><button class="btn sm pri" data-a="credSave" data-id="${id}" data-c="${esc(c)}">Save</button>`:`<button class="btn sm" data-a="credEdit" data-id="${id}" data-c="${esc(c)}">${st.cred[c]?'Replace':'Set'}</button>`}</div></div>`).join('')}</section>`}
 function tScen(id,L,st){const run=st.sb?.st==='running';const fit=SCEN.filter(s=>s[1].includes(id)||(id.startsWith('custom')&&s[1].includes('rancher')));
   return planned('scen')+`<section class="card"><h2>Scenarios for this lab</h2><p class="note">Chapters to replay, added to a running lab without a new deployment.</p>
-  ${fit.length?fit.map(s=>`<div class="row sp" style="padding:10px 0;border-bottom:1px solid var(--soft)"><span>${esc(s[0])}${s[2]?`<br>${plogo(['suse-mls',s[2]])}`:''}</span>${st.scen.includes(s[0])?'<span class="tag ok">added</span>':`<button class="btn sm" data-a="addScen" data-id="${id}" data-v="${esc(s[0])}"${run?'':' disabled'}>Add to lab</button>`}</div>`).join(''):'<p class="note">No scenario fits this lab yet.</p>'}
+  ${fit.length?fit.map(s=>scItem(s,st.scen.includes(s[0])?'<span class="tag ok">added</span>':`<button class="btn sm" data-a="addScen" data-id="${id}" data-v="${esc(s[0])}" aria-label="Add to lab: ${esc(s[0])}"${run?'':' disabled'}>Add to lab</button>`)).join(''):'<p class="note">No scenario fits this lab yet.</p>'}<p style="margin:0"><a href="#scenarios">All scenarios</a></p>
   ${run?'':'<p class="note">Start the sandbox to add scenarios.</p>'}</section>`}
 
 /* ---------- interview (custom labs) ----------
@@ -1194,7 +1249,7 @@ const PLAB={
   vms:[['rancher','—','Rancher Prime 2.15 (rancher-2-15)'],['downstream','—','RKE2 1.35 · workloads (downstream-1-35)']]}};
 function vPlan(id){const L=PLAB[id];if(!L)return '<p>Unknown lab.</p>';const pp=playerPort(L.kind==='kvm'?LABS.harvester:LABS.rancher),url=`https://github.com/${L.repo}${L.path?'/tree/main/'+L.path:''}`;
   return `<div class="note"><a href="#overview">Overview</a> / Labs / ${esc(L.name)}</div>`+header(esc(L.name))+planned('pl'+id)+
-  `${plogo(L.logo)}<div class="k">${L.sub}</div>
+  `${plogo(L.logo)}<div class="k">${L.sub}</div><div class="plrow">${plTag(plOf(id))}</div>
   <div class="two"><section class="card"><h2>About this lab</h2><p style="margin:0">${L.story}</p>
    <div class="kv">${L.dur?`<span>Duration</span><span>${L.dur}</span>`:''}${L.aud?`<span>Audience</span><span>${L.aud}</span>`:''}
     <span>Status</span><span><span class="tag wa">${L.status[0]}</span> <span class="k">${L.status[1]}</span></span>
@@ -1204,8 +1259,9 @@ function vPlan(id){const L=PLAB[id];if(!L)return '<p>Unknown lab.</p>';const pp=
     <span>Player tabs</span><span translate="no">${L.tabs}</span></div>
    <h3 class="aidh">Versions</h3><div class="vchips">${L.ver.map(v=>`<span class="tag ne" translate="no">${v}</span>`).join('')}</div></section>
   <section class="card"><h2>Chapters</h2><ol class="chl" translate="no">${L.chap.map(c=>`<li><b>${esc(c[0])}</b><span class="k">${esc(c[1])}</span></li>`).join('')}</ol>${L.extra?`<p class="note" style="margin:0">${L.extra}</p>`:''}<p class="note" style="margin:0">Chapter titles and texts come from the track, which is in English.</p></section></div>
+  ${(sc=>sc.length?`<section class="card"><div class="row"><h2>Scenarios</h2>${tag('scen')}</div><p class="note" style="margin:0">Ideas for more chapters. The material comes from demos of SUSE Technical Marketing; there is no track for the player yet.</p>${sc.map(s=>scItem(s)).join('')}<p style="margin:0"><a href="#scenarios">All scenarios</a></p></section>`:'')(SCEN.filter(s=>s[1].includes(id)))}
   <section class="card"><h2>Lab environment</h2><div class="scroll"><table class="vmt mc mv"><thead><tr><th>VM</th><th>Address</th><th>Role</th></tr></thead><tbody>${L.vms.map(v=>`<tr><td class="mono" translate="no">${v[0]}</td><td class="mono" translate="no">${v[1]}</td><td translate="no">${v[2]}</td></tr>`).join('')}</tbody></table></div></section>
-  <section class="card pvcard"><div class="row sp"><h2>Lab player</h2>${P()?'<img class="perch" src="assets/geeko-laptop.png" alt="">':''}<span class="tag ne">preview · sample</span></div><div id="pvslot" data-id="${id}" data-ip="203.0.113.${40+Object.keys(PLAB).indexOf(id)}" data-port="${pp===443?'/':':'+pp+'/'}"></div></section>`}
+  ${plOf(id)==='inst'?'':`<section class="card pvcard"><div class="row sp"><h2>Lab player</h2>${P()?'<img class="perch" src="assets/geeko-laptop.png" alt="">':''}<span class="tag ne">preview · sample</span></div><div id="pvslot" data-id="${id}" data-ip="203.0.113.${40+Object.keys(PLAB).indexOf(id)}" data-port="${pp===443?'/':':'+pp+'/'}"></div></section>`}`}
 
 /* ---------- composer ---------- */
 const fam=b=>({k8s:'k8s',prime:'k8s',suite:'k8s',ai:'k8s',empty:'k8s',edge:'edge',harv:'harv',mlm:'mlm',mlmp:'mlm',sles:'sles',sap:'sap',ha:'ha'}[b]);
@@ -1255,7 +1311,7 @@ function vComposer(){const c=S.comp,f=fam(c.b),r=calc();
    <section class="card"><h2>What gets built</h2><div class="sch plan" role="group" aria-label="Lab diagram"><div class="sx-r">${sHost('KVM host',r.t[0],compBody(c,r.vm))}</div></div></section>
    <div class="cmpbar"><div><b>${money(r.rate)}<small> / h</small></b><span class="k">${r.fit?r.vm.length+' VMs':'Too big for one host'}</span></div><button class="btn pri" data-a="startCustom"${loggedIn()&&r.fit?'':' disabled'}>Start lab</button></div></div>
   <aside class="card" style="position:sticky;top:16px"><h2>${esc(compTitle())}</h2>
-   <div class="kv"><span>Where</span><span>${S.provider} · ${S.loc}</span><span>VMs</span><span>${r.vm.length}</span><span>Needs</span><span>${r.cpu} vCPU · ${r.mem} GiB</span><span>Host</span><span class="mono">${r.t[0]}</span><span>Start time</span><span>about ${r.startMin} min</span>${c.ver?`<span>Version</span><span translate="no">${esc(c.ver)}</span>`:''}</div>
+   <div class="kv"><span>Where</span><span>${S.provider} · ${S.loc}</span><span>VMs</span><span>${r.vm.length}</span><span>Needs</span><span>${r.cpu} vCPU · ${r.mem} GiB</span><span>Host</span><span class="mono">${r.t[0]}</span><span>Start time</span><span>about ${r.startMin} min</span><span>Lab player</span><span>${plTag('no')}</span>${c.ver?`<span>Version</span><span translate="no">${esc(c.ver)}</span>`:''}</div>
    ${r.fit?'':'<div class="banner ba">Too big for one host: remove blocks or nodes.</div>'}${P()&&r.fit&&r.cpu>=40?geeko('amazed','<b>Whoa, that is a big one.</b><br><span class="note">'+r.vm.length+' VMs on one host.</span>'):''}
    <div style="padding:14px;border-radius:10px;background:var(--soft)"><span class="k">Estimated cost</span><div class="big">${money(r.rate)}<small> / h</small></div><span class="k">${c.life==='perm'?'permanent ≈ '+money(r.rate*24)+' per day':'6 h ≈ '+money(r.rate*6)}</span></div>
    <div class="radio"><label><input type="radio" name="clife" value="temp" data-c="clife"${c.life!=='perm'?' checked':''}> Temporary, 6 h</label><label><input type="radio" name="clife" value="perm" data-c="clife"${c.life==='perm'?' checked':''}> Permanent</label></div>
@@ -1443,7 +1499,7 @@ function pvToggle(v){PV.max=v;PV.hold=false;PV.sy=0;pvView('story');if(PV.node){
 /* ---------- render ---------- */
 let down=false;
 function render(){const r=location.hash.slice(1)||'overview';document.body.classList.toggle('playful',S.look==='playful');document.body.classList.toggle('technical',X());side();
-  let v;if(r==='session')v=vSession();else if(r==='composer')v=vComposer();else if(r==='fleet')v=vFleet();else if(r==='jobs')v=vJobs();else if(r==='system')v=vSystem();else if(r==='assistant')v=vAssist();else if(r.startsWith('plan-'))v=vPlan(r.slice(5));else if(r.startsWith('lab-'))v=vLab(r.slice(4));else v=vOverview();
+  let v;if(r==='session')v=vSession();else if(r==='composer')v=vComposer();else if(r==='fleet')v=vFleet();else if(r==='jobs')v=vJobs();else if(r==='system')v=vSystem();else if(r==='assistant')v=vAssist();else if(r==='scenarios')v=vScen();else if(r.startsWith('plan-'))v=vPlan(r.slice(5));else if(r.startsWith('lab-'))v=vLab(r.slice(4));else v=vOverview();
   const ox=document.querySelector('.tabs')?.scrollLeft||0,tk=r+S.tab,keep=viewKeep();$('view').innerHTML=v;mcRoles();artPlace();viewBack(keep,render.tk===tk);const tb=document.querySelector('.tabs'),sel=tb?.querySelector('[aria-selected=true]');if(tb&&sel){if(tb.scrollWidth>tb.clientWidth)tb.scrollLeft=render.tk===tk?ox:Math.max(0,sel.offsetLeft-tb.offsetLeft-16);const more=()=>{tb.classList.toggle('ml',tb.scrollLeft>4);tb.classList.toggle('mr',tb.scrollLeft+tb.clientWidth<tb.scrollWidth-4)};more();tb.addEventListener('scroll',more,{passive:true})}render.tk=tk;pvPlace();modal();modeSync();dockRender();cAfter()}
 function mcRoles(){for(const t of document.querySelectorAll('#view .mc')){t.setAttribute('role','table');for(const [s,x] of [['thead,tbody','rowgroup'],['tr','row'],['th','columnheader'],['td','cell']])t.querySelectorAll(s).forEach(e=>e.setAttribute('role',x))}}
 const FOC='button,a,summary,input,select';
@@ -1451,7 +1507,7 @@ function viewKeep(){const V=$('view'),q=s=>[...V.querySelectorAll(s)],a=document
   return {d:q('details').map(e=>e.open),x:q('.scroll').map(e=>e.scrollLeft),p:q('.log').map(e=>{const p=e.querySelector('pre');return [e.dataset.j,p.scrollTop,p.scrollTop+p.clientHeight>=p.scrollHeight-8]}),f,ft:f<0?'':a.tagName+(a.dataset.a||'')}}
 function viewBack(k,same){const V=$('view'),q=s=>[...V.querySelectorAll(s)];
   q('.log').forEach((e,i)=>{const p=e.querySelector('pre'),o=k.p[i];p.scrollTop=same&&o&&o[0]===e.dataset.j&&!o[2]?o[1]:p.scrollHeight});
-  if(!same)return;q('details').forEach((e,i)=>{if(k.d[i])e.open=true});q('.scroll').forEach((e,i)=>{if(k.x[i])e.scrollLeft=k.x[i]});
+  if(!same)return;q('details').forEach((e,i)=>{if(k.d[i]!=null&&e.open!==k.d[i])e.open=k.d[i]});q('.scroll').forEach((e,i)=>{if(k.x[i])e.scrollLeft=k.x[i]});
   if(k.f>=0){const e=q(FOC).filter(e=>!e.closest('.pvapp'))[k.f];if(e&&e.tagName+(e.dataset.a||'')===k.ft)e.focus({preventScroll:true})}}
 function updStart(l){if(!l.length||labBusy()||activeJob('system'))return;job('system','update','Install updates',l.map(x=>[x[1],.08]),{items:l.map(x=>x[0])})}
 function modal(){const M=S.modal;if(!M){$('modal').innerHTML='';return}
@@ -1496,6 +1552,7 @@ const A={
   addScen:d=>{labState(d.id).scen.push(d.v);toast('Added to the lab player: '+d.v)},
   sso:()=>{S.sso='code'},ssoApprove:()=>{S.sso='waiting';S.ssoT=0},ssoCancel:()=>{S.sso=null},logout:()=>{S.login=0;toast('Logged out')},
   exit:()=>{farewell();return false},
+  sgrp:()=>{store.set('suse-labs-sim-planned',store.get('suse-labs-sim-planned')==='0'?'1':'0')},
   openJob:d=>{S.jobView=+d.id;if(location.hash!=='#jobs'){PV.log=true;location.hash='jobs';return false}setTimeout(logShow,0)},
   ivOpen:()=>{S.iv={on:1,i:0,a:{}}},ivSkip:()=>{iv().on=0},ivBack:()=>{const I=iv();I.i=Math.max(0,Math.min(I.i,ivSteps().length)-1)},
   ivSet:d=>{const I=iv();if(I.a[d.k]!==d.v){I.a[d.k]=d.v;const o=Object.keys(IVQ);for(const k of o.slice(o.indexOf(d.k)+1))delete I.a[k]}I.i++},
@@ -1684,7 +1741,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-24c',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-24f',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
