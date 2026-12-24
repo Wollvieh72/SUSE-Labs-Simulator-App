@@ -1,6 +1,6 @@
 // Service worker of the SUSE Labs console simulator: keeps all files for offline use.
 // VERSION and FILES are written by tools/build-sw.py; do not edit them by hand.
-const VERSION = 'f3a1cacacf1f';
+const VERSION = '8f126b2ee6ee';
 const FILES = [
  "./",
  "index.html",
@@ -37,10 +37,14 @@ const FILES = [
  "assets/footer-tail.webp",
  "assets/geeko-amazed.png",
  "assets/geeko-coffee.png",
+ "assets/geeko-hang.webp",
+ "assets/geeko-heart.webp",
  "assets/geeko-jump.png",
  "assets/geeko-laptop.png",
+ "assets/geeko-perch.webp",
  "assets/geeko-thinking.png",
  "assets/geeko-thumbs.png",
+ "assets/geeko-walk.webp",
  "assets/geeko-wave.png",
  "assets/gpu-amd.svg",
  "assets/gpu-apple.svg",
@@ -54,6 +58,10 @@ const FILES = [
  "assets/kubewarden-icon.svg",
  "assets/llm-ollama.svg",
  "assets/llm-strata.svg",
+ "assets/mascot-branch-asleep.svg",
+ "assets/mascot-branch-awake.svg",
+ "assets/mascot-rest-asleep.svg",
+ "assets/mascot-rest-awake.svg",
  "assets/os-centos.svg",
  "assets/os-suse.svg",
  "assets/os-ubuntu.svg",
