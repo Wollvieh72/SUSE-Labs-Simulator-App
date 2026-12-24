@@ -298,7 +298,7 @@ SIM_LANG("nl", {
   "Copy command": "Commando kopiëren",
   "Only needed without the lab player. The GUI never edits your hosts file itself.": "Alleen nodig zonder labspeler. De GUI past je hosts-bestand nooit zelf aan.",
   "preview · sample": "voorbeeld · demo",
-  "The chapter story on the left (text, pictures, buttons that run commands or open UIs), terminal and product UI on the right, all in one browser tab. In the real console the button opens the player of the running sandbox in a new tab.": "Links het hoofdstukverhaal (tekst, afbeeldingen, knoppen die commando's uitvoeren of UI's openen), rechts terminal en product-UI, alles in één browsertabblad. In de echte console opent de knop de speler van de draaiende sandbox in een nieuw tabblad.",
+  "Chapter story (text, pictures, buttons that run commands or open UIs), terminal and product UI in one browser tab: side by side on a computer, one at a time on a phone. In the real console the button opens the player of the running sandbox in a new tab.": "Hoofdstukverhaal (tekst, afbeeldingen, knoppen die commando's uitvoeren of UI's openen), terminal en product-UI in één browsertabblad: op een computer naast elkaar, op een telefoon één tegelijk. In de echte console opent de knop de speler van de draaiende sandbox in een nieuw tabblad.",
   "Downloaded the player CA (simulated)": "Speler-CA gedownload (gesimuleerd)",
   "Values are written to the lab's files with mode {n}. The browser only ever sees set or missing.": "De waarden worden met modus {n} in de bestanden van het lab gezet. De browser ziet alleen „ingesteld” of „ontbreekt”.",
   "set": "ingesteld",
@@ -380,7 +380,11 @@ SIM_LANG("nl", {
   "Operating system": "Besturingssysteem",
   "Maximize preview": "Voorbeeld maximaliseren",
   "Restore preview": "Voorbeeld verkleinen",
-  "Animated preview of the lab player: the chapter story on the left, terminal and product UI on the right": "Geanimeerd voorbeeld van de labspeler: links het hoofdstukverhaal, rechts terminal en product-UI",
+  "Run this command on the computer where you open the lab, not on the phone.": "Voer dit commando uit op de computer waarop je het lab opent, niet op de telefoon.",
+  "Guide": "Uitleg",
+  "Product UI": "Interface",
+  "View": "Weergave",
+  "Animated preview of the lab player: chapter story, terminal and product UI": "Geanimeerd voorbeeld van de labspeler: hoofdstukverhaal, terminal en product-UI",
   "Chapter {n} of {n}": "Hoofdstuk {n} van {n}",
   "Step {n}": "Stap {n}",
   "Run": "Uitvoeren",
@@ -1043,7 +1047,7 @@ SIM_LANG("nl", {
    ],
    [
     "Werken in de labplayer",
-    "Links de hoofdstukken, rechts de terminal en de productinterface: het hele lab in één browsertab."
+    "Hoofdstukken, terminal en productinterface: het hele lab in één browsertab. Op de computer naast elkaar, op de telefoon wissel je van weergave."
    ],
    [
     "Taken lopen door",

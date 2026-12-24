@@ -298,7 +298,7 @@ SIM_LANG("de", {
   "Copy command": "Befehl kopieren",
   "Only needed without the lab player. The GUI never edits your hosts file itself.": "Nur ohne Lab-Player nötig. Die GUI ändert deine hosts-Datei nie selbst.",
   "preview · sample": "Vorschau · Beispiel",
-  "The chapter story on the left (text, pictures, buttons that run commands or open UIs), terminal and product UI on the right, all in one browser tab. In the real console the button opens the player of the running sandbox in a new tab.": "Links die Kapitel-Story (Text, Bilder, Buttons, die Befehle ausführen oder UIs öffnen), rechts Terminal und Produkt-UI, alles in einem Browser-Tab. In der echten Konsole öffnet der Button den Player der laufenden Sandbox in einem neuen Tab.",
+  "Chapter story (text, pictures, buttons that run commands or open UIs), terminal and product UI in one browser tab: side by side on a computer, one at a time on a phone. In the real console the button opens the player of the running sandbox in a new tab.": "Kapitel-Story (Text, Bilder, Buttons, die Befehle ausführen oder UIs öffnen), Terminal und Produkt-UI in einem Browser-Tab: am Rechner nebeneinander, am Handy einzeln. In der echten Konsole öffnet der Button den Player der laufenden Sandbox in einem neuen Tab.",
   "Downloaded the player CA (simulated)": "Player-CA heruntergeladen (simuliert)",
   "Values are written to the lab's files with mode {n}. The browser only ever sees set or missing.": "Die Werte landen mit Modus {n} in den Dateien des Labs. Der Browser sieht immer nur „gesetzt“ oder „fehlt“.",
   "set": "gesetzt",
@@ -380,7 +380,11 @@ SIM_LANG("de", {
   "Operating system": "Betriebssystem",
   "Maximize preview": "Vorschau maximieren",
   "Restore preview": "Vorschau verkleinern",
-  "Animated preview of the lab player: the chapter story on the left, terminal and product UI on the right": "Animierte Vorschau des Lab-Players: links die Kapitel-Story, rechts Terminal und Produkt-UI",
+  "Run this command on the computer where you open the lab, not on the phone.": "Führe diesen Befehl auf dem Rechner aus, an dem du das Lab öffnest, nicht am Handy.",
+  "Guide": "Anleitung",
+  "Product UI": "Oberfläche",
+  "View": "Ansicht",
+  "Animated preview of the lab player: chapter story, terminal and product UI": "Animierte Vorschau des Lab-Players: Kapitel-Story, Terminal und Produkt-UI",
   "Chapter {n} of {n}": "Kapitel {n} von {n}",
   "Step {n}": "Schritt {n}",
   "Run": "Ausführen",
@@ -1043,7 +1047,7 @@ SIM_LANG("de", {
    ],
    [
     "Im Lab-Player arbeiten",
-    "Links die Kapitel, rechts Terminal und Produktoberfläche: das ganze Lab in einem Browser-Tab."
+    "Kapitel, Terminal und Produktoberfläche: das ganze Lab in einem Browser-Tab. Am Rechner nebeneinander, am Handy wechselst du zwischen den Ansichten."
    ],
    [
     "Jobs laufen weiter",

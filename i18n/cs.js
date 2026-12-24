@@ -296,7 +296,7 @@ SIM_LANG("cs", {
   "Copy command": "Kopírovat příkaz",
   "Only needed without the lab player. The GUI never edits your hosts file itself.": "Potřebné jen bez lab playeru. GUI samo nikdy neupravuje váš soubor hosts.",
   "preview · sample": "náhled · ukázka",
-  "The chapter story on the left (text, pictures, buttons that run commands or open UIs), terminal and product UI on the right, all in one browser tab. In the real console the button opens the player of the running sandbox in a new tab.": "Vlevo příběh kapitoly (text, obrázky, tlačítka, která spouštějí příkazy nebo otevírají rozhraní), vpravo terminál a rozhraní produktu, vše v jedné kartě prohlížeče. Ve skutečné konzoli tlačítko otevře player běžícího sandboxu v nové kartě.",
+  "Chapter story (text, pictures, buttons that run commands or open UIs), terminal and product UI in one browser tab: side by side on a computer, one at a time on a phone. In the real console the button opens the player of the running sandbox in a new tab.": "Příběh kapitoly (text, obrázky, tlačítka, která spouštějí příkazy nebo otevírají rozhraní), terminál a rozhraní produktu v jedné kartě prohlížeče: na počítači vedle sebe, na telefonu po jednom. Ve skutečné konzoli tlačítko otevře player běžícího sandboxu v nové kartě.",
   "Downloaded the player CA (simulated)": "CA playeru stažena (simulace)",
   "Values are written to the lab's files with mode {n}. The browser only ever sees set or missing.": "Hodnoty se zapisují do souborů labu s oprávněním {n}. Prohlížeč vidí vždy jen „nastaveno“ nebo „chybí“.",
   "set": "nastaveno",
@@ -378,7 +378,11 @@ SIM_LANG("cs", {
   "Operating system": "Operační systém",
   "Maximize preview": "Maximalizovat náhled",
   "Restore preview": "Obnovit náhled",
-  "Animated preview of the lab player: the chapter story on the left, terminal and product UI on the right": "Animovaný náhled lab playeru: vlevo příběh kapitoly, vpravo terminál a rozhraní produktu",
+  "Run this command on the computer where you open the lab, not on the phone.": "Spusťte tento příkaz na počítači, na kterém lab otevíráte, ne na telefonu.",
+  "Guide": "Návod",
+  "Product UI": "Rozhraní",
+  "View": "Zobrazení",
+  "Animated preview of the lab player: chapter story, terminal and product UI": "Animovaný náhled lab playeru: příběh kapitoly, terminál a rozhraní produktu",
   "Chapter {n} of {n}": "Kapitola {n} z {n}",
   "Step {n}": "Krok {n}",
   "Run": "Spustit",
@@ -1038,7 +1042,7 @@ SIM_LANG("cs", {
    ],
    [
     "Pracovat v lab playeru",
-    "Vlevo kapitoly, vpravo terminál a rozhraní produktu: celý lab v jedné kartě prohlížeče."
+    "Kapitoly, terminál a rozhraní produktu: celý lab v jedné kartě prohlížeče. Na počítači vedle sebe, na telefonu přepínáte mezi zobrazeními."
    ],
    [
     "Úlohy běží dál",

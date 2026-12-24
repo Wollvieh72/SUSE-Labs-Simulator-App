@@ -98,7 +98,7 @@ SIM_LANG("en", {
    ],
    [
     "Work in the lab player",
-    "Chapters on the left, terminal and product interface on the right: the whole lab in one browser tab."
+    "Chapters, terminal and product interface: the whole lab in one browser tab. Side by side on a computer; on a phone you switch between the views."
    ],
    [
     "Jobs keep running",

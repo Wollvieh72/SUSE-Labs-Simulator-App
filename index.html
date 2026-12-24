@@ -213,7 +213,15 @@ body.playful #buddy{display:block}body.playful:has(#intro) #buddy,body.playful:h
 .ui .r small{color:#5B6B66}.ui .r .st{grid-row:1/3;grid-column:2;align-self:center;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#DDF4E8;color:#1F7A4D}
 .ui .r .st.wa{background:#FFF1D6;color:#8A5A00}
 .pvnote{font-size:12.5px;color:var(--mute);margin:8px 0 0}
-@media(max-width:600px){.pvapp{grid-template-columns:32% 68%;height:440px}.bw.max{inset:0;border-radius:0}.story{padding:8px 7px 4px;gap:6px;font-size:10.5px;line-height:1.35}.story h3{font-size:12px}.chal .ch{font-size:9.5px;letter-spacing:.02em}.chal .ch span:last-child{display:none}.story figure{padding:5px}.story figcaption{font-size:10px}.stp{padding-left:7px;gap:4px}.stp .sh{font-size:10px}.code{padding:4px 4px 4px 6px;gap:4px}.code code{font-size:10px}.code .cb .sb:not(.run){display:none}.sb{font-size:10px;padding:3px 6px}.sb.open{font-size:10.5px;padding:5px 8px}.tip{font-size:10.5px;padding:6px 7px;gap:6px}.tip img{width:30px}.pvfoot{padding:6px 9px}.chal .pvchk{padding:5px 10px;font-size:11px}.wtabs{padding:4px 4px 0;gap:0}.wtabs b{padding:5px 7px;font-size:10.5px;overflow:hidden;text-overflow:ellipsis;max-width:60%}.term{padding:8px;font-size:9.5px;line-height:1.5}.ui{padding:8px}.ui h4{font-size:11.5px}.ui h4 img{height:14px}.ui .r{grid-template-columns:1fr;padding:7px 8px;font-size:11px}.ui .r .st{grid-row:auto;grid-column:auto;justify-self:start;font-size:10px}.addr{font-size:11px}}
+.mtabs{display:none}
+/* phone: one view at a time (guide, terminal, product UI) in readable size; the embedded preview becomes a card (pvPhone) */
+@media(max-width:600px){.bw.max{inset:0;border:0;border-radius:0}.bwbar{padding:6px 6px 6px 12px}.bwbtn{width:44px;height:44px}.bwbtn svg{width:20px;height:20px}
+.mtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:none;background:#E7ECEA;border-bottom:1px solid #D5DDD9}.mtabs button{min-height:46px;padding:4px 6px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#41534D;font:500 14px/1.2 inherit;font-family:inherit;cursor:pointer}.mtabs button[aria-pressed=true]{background:#fff;color:#1B2A26;font-weight:600;border-bottom-color:#1F7A4D}
+.pvapp{display:flex;flex-direction:column}.chal,.work{flex:1;min-height:0;border:0}.wtabs,.bw .work,.bw[data-v=term] .chal,.bw[data-v=ui] .chal{display:none}.bw[data-v=term] .work,.bw[data-v=ui] .work{display:flex}.bw[data-v=term] .term,.bw[data-v=ui] .ui{display:block}.bw[data-v=term] .ui,.bw[data-v=ui] .term{display:none}
+.story{padding:16px 16px 12px;gap:14px;font-size:16px;line-height:1.5}.story h3{font-size:20px}.chal .ch{font-size:12.5px}.story figcaption{font-size:13px}.stp{padding:2px 0 2px 12px;gap:10px}.stp .sh{font-size:13px}.code{flex-direction:column;align-items:stretch;gap:10px;padding:10px 12px}.code code{flex:none;font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.code .cb{gap:8px}.sb{min-height:44px;padding:8px 16px;font-size:14px}.sb.open{padding:8px 16px;font-size:14px;color:#0C322C}.tip{font-size:14px}.pvfoot{padding:10px 16px}.chal .pvchk{min-height:44px;padding:8px 22px;font-size:15px}
+.term{padding:14px;font-size:13px;overflow:auto}.ui{padding:16px}.ui h4{font-size:16px}.ui .r{font-size:15px;padding:12px 14px}.ui .r .st{font-size:12.5px}}
+.pvcta{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:10px}.pvcta p{margin:0}.pvcta .btn{margin-top:4px}
+.hostn>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:inherit;cursor:pointer;list-style:none}.hostn>summary::after{content:'';width:9px;height:9px;margin-right:4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.hostn[open]>summary::after{transform:rotate(-135deg)}.hostn>summary::-webkit-details-marker{display:none}.hostn[open]>*+*{margin-top:12px!important}
 @media (prefers-reduced-motion:reduce){.bw.opening,.bw.maxing,.chal .pvchk.go,.cur{animation:none}}
 .plt{display:inline-flex;align-items:center;gap:6px}.plt .pv{width:18px;height:18px}
 .pv.pvw{width:44px;padding:2px 4px}
@@ -761,11 +769,11 @@ function tAccess(id,L,st){const run=st.sb?.st==='running';const ip=run?'203.0.11
   return `${run?'':'<div class="banner ne">No sandbox running: links work once it is started.</div>'}<div class="two"><section class="card"><h2>Open the lab</h2>
   ${L.uis.map(u=>`<div class="row sp"><span>${esc(u[0])}</span><span class="mono" style="font-size:13px">${esc(u[1].replace('<ip>',ip))}</span></div>`).join('')}
   <div class="row"><button class="btn pri" data-a="pvOpen">Open lab player</button><button class="btn" data-a="copy" data-v="https://${ip}${playerPort(L)===443?'':':'+playerPort(L)}/"${run?'':' disabled'}>Copy link</button><button class="btn" data-a="toast" data-v="Downloaded the player CA (simulated)">Player CA</button></div></section>
-  <section class="card"><h2>Names on this computer</h2><div class="seg" role="group" aria-label="Operating system">${['windows','macos','linux'].map(o=>`<button aria-pressed="${os===o}" data-a="os" data-v="${o}">${o==='macos'?'macOS':o[0].toUpperCase()+o.slice(1)}</button>`).join('')}</div>
+  <section class="card">${pvPhone()?'<details class="hostn"><summary><h2>Names on this computer</h2></summary><p class="note" style="margin:0">Run this command on the computer where you open the lab, not on the phone.</p>':'<h2>Names on this computer</h2>'}<div class="seg" role="group" aria-label="Operating system">${['windows','macos','linux'].map(o=>`<button aria-pressed="${os===o}" data-a="os" data-v="${o}">${o==='macos'?'macOS':o[0].toUpperCase()+o.slice(1)}</button>`).join('')}</div>
   <pre class="mono" style="margin:0;padding:12px;border-radius:8px;background:var(--soft);white-space:pre-wrap;font-size:12.5px">${esc(cmd)}</pre><button class="btn sm" data-a="copy" data-v="${esc(cmd)}">Copy command</button>
-  <p class="note">Only needed without the lab player. The GUI never edits your hosts file itself.</p></section></div>
+  <p class="note">Only needed without the lab player. The GUI never edits your hosts file itself.</p>${pvPhone()?'</details>':''}</section></div>
   <section class="card pvcard"><div class="row sp"><h2>Lab player</h2>${P()?'<img class="perch" src="assets/geeko-laptop.png" alt="">':''}<span class="tag ne">preview · sample</span></div>${IVB[id]?`<p class="note" style="margin:0"><span>Track tested with</span> <span translate="no">${IVB[id].filter(b=>IVTRACK[id][b.id]===1).map(b=>b.v).join(', ')}</span></p>`:''}<div id="pvslot" data-id="${esc(id)}" data-ip="${esc(run?ip:'203.0.113.'+(20+Math.max(0,Object.keys(LABS).indexOf(id))))}" data-port="${playerPort(L)===443?'/':':'+playerPort(L)+'/'}"></div>
-  <p class="pvnote">The chapter story on the left (text, pictures, buttons that run commands or open UIs), terminal and product UI on the right, all in one browser tab. In the real console the button opens the player of the running sandbox in a new tab.</p></section>`}
+  <p class="pvnote">Chapter story (text, pictures, buttons that run commands or open UIs), terminal and product UI in one browser tab: side by side on a computer, one at a time on a phone. In the real console the button opens the player of the running sandbox in a new tab.</p></section>`}
 /* ---------- lab diagrams ----------
    What runs where, as described in each lab's infra.yaml (the real console reads that file). */
 const sI=n=>`<span class="sx-i" aria-hidden="true">${n.startsWith('<')?n:im_(n)}</span>`;
@@ -1352,14 +1360,16 @@ const PVD={
   tip:'Everything here was built from the bundle you chose in the kit.',
   rows:[['node-1','control plane','Ready'],['apps','workloads','Deploying','Ready']]}};
 const pvd=id=>PVD[id]||PVD.custom;
-const PV={node:null,id:null,look:null,max:false,shown:false,anim:false,gen:0};
+const pvPhone=()=>!!self.matchMedia?.('(max-width:600px)')?.matches;
+const PV={view:'story',hold:false,node:null,id:null,look:null,max:false,shown:false,anim:false,gen:0};
 const pvSleep=ms=>new Promise(r=>setTimeout(r,ms));
 const ICO_MAX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
 const ICO_MIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M10 14l-7 7M14 10l7-7"/></svg>';
 const pvPrompt=()=>({edge:'student@kvm-host',telco:'root@mgmt',aif:'lab@downstream',mlm:'lab@smlm'}[PV.id]||'lab@manager')+':~$';
 function pvBuild(id){const D=pvd(id),n=document.createElement('div');n.className='bw';n.setAttribute('role','group');
-  n.setAttribute('aria-label','Animated preview of the lab player: the chapter story on the left, terminal and product UI on the right');
+  n.setAttribute('aria-label','Animated preview of the lab player: chapter story, terminal and product UI');
   n.innerHTML=`<div class="bwbar"><span class="bwdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="addr"></span><button class="bwbtn" data-a="pvMax" aria-label="Maximize preview"></button></div>
+  <div class="mtabs" role="group" aria-label="View">${[['story','Guide'],['term','Terminal'],['ui','Product UI']].map(x=>`<button data-a="pvTab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
   <div class="pvapp"><div class="chal"><div class="story">
    <div class="ch"><span>Chapter ${D.chap[0]} of ${D.chap[1]}</span><span>${esc((lab(id)||PLAB[id])?.name||'')}</span></div><div class="cbar"><i style="width:${D.chap[0]/D.chap[1]*100}%"></i></div>
    <h3>${esc(D.title)}</h3><p>${esc(D.intro)}</p>
@@ -1369,34 +1379,40 @@ function pvBuild(id){const D=pvd(id),n=document.createElement('div');n.className
    <div class="tip">${P()?'<img src="assets/geeko-thinking.png" alt="">':''}<span><b>Tip</b> ${esc(D.tip)}</span></div></div>
    <div class="pvfoot"><span class="dots">${D.steps.map(()=>'<i></i>').join('')}</span><button class="pvchk" tabindex="-1">Check</button></div></div>
    <div class="work"><div class="wtabs" aria-hidden="true"><b class="on">Terminal</b><b>${esc(D.ui[0])}</b></div><div class="term"></div>
-   <div class="ui"><h4><img src="assets/${D.ui[1]}.svg" alt="">${esc(D.ui[0])}</h4><div class="rows"></div></div></div></div>`;return n}
+   <div class="ui"><h4><img src="assets/${D.ui[1]}.svg" alt="">${esc(D.ui[0])}</h4><div class="rows"></div></div></div></div>`;
+  for(const e of ['pointerdown','wheel'])n.querySelector('.pvapp').addEventListener(e,()=>{PV.hold=true},{passive:true});const st=n.querySelector('.story');st.addEventListener('scroll',()=>{if(PV.hold&&st.isConnected&&st.offsetParent)PV.sy=st.scrollTop},{passive:true});pvView(PV.view,n);return n}
+/* phone only: which of the three views shows. The demo switches by itself until someone touches the player */
+function pvView(v,n=PV.node){PV.view=v;if(!n)return;n.dataset.v=v;n.querySelectorAll('.mtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='story')n.querySelector('.story').scrollTop=PV.sy||0}
+const pvAuto=v=>{if(!PV.hold)pvView(v)};
 function pvSet(n,k,done){n.querySelectorAll('.stp').forEach((s,i)=>{s.className='stp'+(i<k||done&&i===k?' done':i===k?' now':'')});
   n.querySelectorAll('.pvfoot .dots i').forEach((x,i)=>x.className=i<k||done&&i===k?'on':'')}
 function pvRows(n,D,fin){n.querySelector('.rows').innerHTML=D.rows.map(r=>{const s=fin&&r[3]?r[3]:r[2];const wa=['Provisioning','Migrating','Patching','Deploying','Registering','Starting'].includes(s);return `<div class="r"><b>${esc(r[0])}</b><small>${esc(r[1])}</small><span class="st${wa?' wa':''}">${esc(s)}</span></div>`}).join('')}
 function pvUI(n,on){n.querySelector('.work').classList.toggle('showui',on);const t=n.querySelectorAll('.wtabs b');t[0].classList.toggle('on',!on);t[1].classList.toggle('on',on)}
-function pvScroll(n,el){const st=n.querySelector('.story');const y=Math.max(0,el.offsetTop-st.offsetTop-12);PV.sy=y;st.scrollTo?st.scrollTo({top:y,behavior:'smooth'}):st.scrollTop=y}
+function pvScroll(n,el){if(PV.hold&&pvPhone())return;const st=n.querySelector('.story');const y=Math.max(0,el.offsetTop-st.offsetTop-12);PV.sy=y;st.scrollTo?st.scrollTo({top:y,behavior:'smooth'}):st.scrollTop=y}
 async function pvPress(b,ok){b.classList.add('hint');await pvSleep(900);if(!ok())return;b.classList.remove('hint');b.classList.add('pressed');await pvSleep(220);b.classList.remove('pressed')}
 function pvStatic(n,D){const t=n.querySelector('.term');t.innerHTML=D.steps.filter(s=>s[1]).map(s=>`<div><span class="pr">${pvPrompt()}</span> ${esc(s[1])}</div>${s[2].map(l=>`<div class="o">${esc(l)}</div>`).join('')}`).join('');pvSet(n,D.steps.length-1,true);pvRows(n,D,true);pvUI(n,true);n.querySelector('.pvchk').classList.add('go')}
 async function pvLoop(gen){const n=PV.node,D=pvd(PV.id),ok=()=>gen===PV.gen;const t=n.querySelector('.term'),chk=n.querySelector('.pvchk'),st=n.querySelector('.story');
   if(self.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){pvStatic(n,D);return}
-  while(ok()){t.innerHTML='';pvUI(n,false);pvRows(n,D,false);chk.classList.remove('go');pvSet(n,0);st.scrollTop=0;PV.sy=0;await pvSleep(2600);
-    for(let k=0;k<D.steps.length&&ok();k++){const s=D.steps[k],blk=n.querySelectorAll('.stp')[k];pvSet(n,k);pvScroll(n,blk);await pvSleep(900);if(!ok())return;
-      if(s[1]){await pvPress(blk.querySelector('.run'),ok);if(!ok())return;pvUI(n,false);
+  while(ok()){t.innerHTML='';pvUI(n,false);pvRows(n,D,false);chk.classList.remove('go');pvSet(n,0);pvAuto('story');if(!PV.hold||!pvPhone()){st.scrollTop=0;PV.sy=0}await pvSleep(2600);
+    for(let k=0;k<D.steps.length&&ok();k++){const s=D.steps[k],blk=n.querySelectorAll('.stp')[k];pvSet(n,k);pvAuto('story');pvScroll(n,blk);await pvSleep(900);if(!ok())return;
+      if(s[1]){await pvPress(blk.querySelector('.run'),ok);if(!ok())return;pvUI(n,false);pvAuto('term');
         const line=document.createElement('div');line.innerHTML=`<span class="pr">${pvPrompt()}</span> `;const cur=document.createElement('span');cur.className='cur';t.append(line);line.append(cur);
         for(const ch of s[1]){if(!ok())return;cur.before(ch);await pvSleep(22+Math.random()*30)}
         await pvSleep(300);cur.remove();for(const l of s[2]){const x=document.createElement('div');x.className='o';x.textContent=l;t.append(x);await pvSleep(80)}
         t.scrollTop=t.scrollHeight;pvSet(n,k,true);await pvSleep(1400)}
-      else{await pvPress(blk.querySelector('.open'),ok);if(!ok())return;pvUI(n,true);await pvSleep(2400);if(!ok())return;pvRows(n,D,true);pvSet(n,k,true);await pvSleep(600)}}
-    if(!ok())return;pvScroll(n,n.querySelector('.tip'));chk.classList.add('go');await pvSleep(4500)}}
+      else{await pvPress(blk.querySelector('.open'),ok);if(!ok())return;pvUI(n,true);pvAuto('ui');await pvSleep(2400);if(!ok())return;pvRows(n,D,true);pvSet(n,k,true);await pvSleep(600)}}
+    if(!ok())return;pvAuto('story');pvScroll(n,n.querySelector('.tip'));chk.classList.add('go');await pvSleep(4500)}}
 function pvPlace(){const slot=$('pvslot');
   if(!slot){if(PV.max){PV.max=false}$('pvback')?.remove();PV.shown=false;return}
+  if(pvPhone()&&!PV.max){PV.gen++;PV.node=null;PV.shown=false;$('pvback')?.remove();const D=pvd(slot.dataset.id);
+    slot.className='pvcta';slot.innerHTML=`<span class="k">Chapter ${D.chap[0]} of ${D.chap[1]}</span><b>${esc(D.title)}</b><p class="note">${esc(D.intro)}</p><button class="btn pri" data-a="pvMax">Open lab player</button>`;return}
   const id=slot.dataset.id;if(!PV.node||PV.id!==id||PV.look!==S.look){PV.gen++;PV.id=id;PV.look=S.look;PV.node=pvBuild(id);pvLoop(PV.gen)}
   const n=PV.node,first=!PV.shown;slot.replaceWith(n);PV.shown=true;const sto=n.querySelector('.story'),tm=n.querySelector('.term');if(sto)sto.scrollTop=PV.sy||0;if(tm)tm.scrollTop=tm.scrollHeight;
   n.querySelector('.addr').innerHTML=`<b>https://</b>${esc(slot.dataset.ip)}${esc(slot.dataset.port)}`;
   n.classList.toggle('max',PV.max);const b=n.querySelector('[data-a=pvMax]');b.innerHTML=PV.max?ICO_MIN:ICO_MAX;b.setAttribute('aria-label',PV.max?'Restore preview':'Maximize preview');
   if(PV.max&&!$('pvback')){const bk=document.createElement('div');bk.id='pvback';bk.dataset.a='pvMax';document.body.append(bk)}if(!PV.max)$('pvback')?.remove();
   if(first&&!PV.max){PV.anim=true;n.classList.remove('opening');void n.offsetWidth;n.classList.add('opening');setTimeout(()=>{n.classList.remove('opening');PV.anim=false},900)}}
-function pvToggle(v){PV.max=v;if(PV.node){PV.anim=true;PV.node.classList.add('maxing');setTimeout(()=>{PV.node?.classList.remove('maxing');PV.anim=false},350)}}
+function pvToggle(v){PV.max=v;PV.hold=false;PV.sy=0;pvView('story');if(PV.node){PV.anim=true;PV.node.classList.add('maxing');setTimeout(()=>{PV.node?.classList.remove('maxing');PV.anim=false},350)}}
 
 /* ---------- render ---------- */
 let down=false;
@@ -1414,7 +1430,7 @@ function updStart(l){if(!l.length||labBusy()||activeJob('system'))return;job('sy
 function modal(){const M=S.modal;if(!M){$('modal').innerHTML='';return}
   if($('mconfirm'))return;
   $('modal').innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card"><h2 id="mt">${esc(M.title)}</h2><p style="margin:0">${esc(M.text)}</p>${M.note?`<div class="banner wa">${esc(M.note)}</div>`:''}
-  <label class="note" for="mconfirm">Type <b class="mono">${esc(M.word)}</b> to confirm</label><input class="in" id="mconfirm" autocomplete="off">
+  <label class="note" for="mconfirm">Type <b class="mono">${esc(M.word)}</b> to confirm</label><input class="in" id="mconfirm" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
   <div class="row"><button class="btn" style="flex:1" data-a="mclose">Cancel</button><button class="btn ${M.danger?'dan':'pri'}" style="flex:1" id="mok" data-a="mok" disabled>${esc(M.ok)}</button></div></div></div>`;
   $('mconfirm').focus()}
 function ask(m){S.modal=m;$('modal').innerHTML='';modal()}
@@ -1434,6 +1450,7 @@ const A={
   about:()=>{showAbout();return false},aboutClose:()=>{closeAbout();return false},aboutIntro:()=>{closeAbout();showIntro();return false},
   introClose:()=>{closeIntro();return false},
   pvMax:()=>{pvToggle(!PV.max)},
+  pvTab:d=>{PV.hold=true;pvView(d.v)},
   pvOpen:d=>{S.tab='access';pvToggle(true);if(d.id&&location.hash!=='#lab-'+d.id){location.hash='lab-'+d.id;return false}},
   build:d=>{const L=lab(d.id);job(d.id,'build','Build image · '+d.r,d.id==='mlm'?BUILD.host:BUILD.def,{role:d.r});toast('Build started: '+L.name+' '+d.r)},
   cancel:d=>{const j=S.jobs.find(x=>x.id==d.id);if(!j)return;j.st='cancelled';j.end=S.clock;if(j.kind==='update')updApply(j,j.i);j.log.push(clockStr(S.clock)+'  ✗ cancelled, cleaning up');const L=labState(j.lab);if(j.kind==='start'||j.kind==='custom')L.sb=null;toast('Job cancelled')},
@@ -1519,7 +1536,7 @@ document.addEventListener('change',e=>{const el=e.target;const k=el.dataset.c;if
   if(C[k])C[k](el.value);else if(k==='prod'){S.comp.prod[el.dataset.k]=el.checked?1:0;if(el.dataset.k==='smlm'&&!el.checked)S.comp.prod.proxy=0}
   else if(['down','qd','trento','pause'].includes(k))S.comp[k]=el.checked;else if(k==='name')S.comp.name=el.value;else if(k==='dom')S.fleet.domain=el.value;else if(k==='chatSrc')CS().src=el.value;
   render()});
-document.addEventListener('input',e=>{if(e.target.id==='mconfirm')$('mok').disabled=e.target.value.trim()!==S.modal?.word;if(e.target.id==='seats')$('seatsv').textContent=e.target.value;if(e.target.id==='rname')S.comp.name=e.target.value});
+document.addEventListener('input',e=>{if(e.target.id==='mconfirm')$('mok').disabled=e.target.value.trim().toLowerCase()!==S.modal?.word.toLowerCase();if(e.target.id==='seats')$('seatsv').textContent=e.target.value;if(e.target.id==='rname')S.comp.name=e.target.value});
 document.addEventListener('keydown',e=>{if(PK.on&&$('pmenu')){pickKey(e);return}if(e.key==='Enter'&&e.target.id==='chatin'&&!e.isComposing){e.preventDefault();A.chatSend();render();return}if(LM.on){langKey(e);return}if(TR.on){tourKey(e);return}if(e.key==='Escape'&&$('about')){closeAbout()}else if(e.key==='Escape'&&$('intro')){closeIntro()}else if(e.key==='Escape'&&S.modal){S.modal=null;$('modal').innerHTML=''}else if(e.key==='Escape'&&PV.max){pvToggle(false);render()}});
 document.addEventListener('pointerdown',()=>down=true,true);document.addEventListener('pointerup',()=>setTimeout(()=>down=false,60),true);
 addEventListener('hashchange',()=>{S.ctl=false;$('app').classList.remove('open');const r=location.hash.slice(1);if(r.startsWith('lab-')&&S._last!==r)S.tab=S.tab||'images';S._last=r;window.scrollTo(0,0);render()});

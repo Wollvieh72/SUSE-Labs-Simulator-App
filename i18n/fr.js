@@ -298,7 +298,7 @@ SIM_LANG("fr", {
   "Copy command": "Copier la commande",
   "Only needed without the lab player. The GUI never edits your hosts file itself.": "Nécessaire uniquement sans le lecteur de lab. L'interface ne modifie jamais elle-même votre fichier hosts.",
   "preview · sample": "aperçu · exemple",
-  "The chapter story on the left (text, pictures, buttons that run commands or open UIs), terminal and product UI on the right, all in one browser tab. In the real console the button opens the player of the running sandbox in a new tab.": "À gauche, le récit du chapitre (texte, images, boutons qui exécutent des commandes ou ouvrent des interfaces) ; à droite, le terminal et l'interface du produit, le tout dans un seul onglet. Dans la vraie console, le bouton ouvre le lecteur de la sandbox en cours dans un nouvel onglet.",
+  "Chapter story (text, pictures, buttons that run commands or open UIs), terminal and product UI in one browser tab: side by side on a computer, one at a time on a phone. In the real console the button opens the player of the running sandbox in a new tab.": "Récit du chapitre (texte, images, boutons qui exécutent des commandes ou ouvrent des interfaces), terminal et interface du produit dans un seul onglet : côte à côte sur un ordinateur, l'un après l'autre sur un téléphone. Dans la vraie console, le bouton ouvre le lecteur de la sandbox en cours dans un nouvel onglet.",
   "Downloaded the player CA (simulated)": "CA du lecteur téléchargée (simulation)",
   "Values are written to the lab's files with mode {n}. The browser only ever sees set or missing.": "Les valeurs sont écrites dans les fichiers du lab avec le mode {n}. Le navigateur ne voit jamais que « défini » ou « manquant ».",
   "set": "défini",
@@ -380,7 +380,11 @@ SIM_LANG("fr", {
   "Operating system": "Système d'exploitation",
   "Maximize preview": "Agrandir l'aperçu",
   "Restore preview": "Réduire l'aperçu",
-  "Animated preview of the lab player: the chapter story on the left, terminal and product UI on the right": "Aperçu animé du lecteur de lab : à gauche le récit du chapitre, à droite le terminal et l'interface du produit",
+  "Run this command on the computer where you open the lab, not on the phone.": "Exécutez cette commande sur l'ordinateur où vous ouvrez le lab, pas sur le téléphone.",
+  "Guide": "Guide",
+  "Product UI": "Interface",
+  "View": "Vue",
+  "Animated preview of the lab player: chapter story, terminal and product UI": "Aperçu animé du lecteur de lab : récit du chapitre, terminal et interface du produit",
   "Chapter {n} of {n}": "Chapitre {n} sur {n}",
   "Step {n}": "Étape {n}",
   "Run": "Exécuter",
@@ -1043,7 +1047,7 @@ SIM_LANG("fr", {
    ],
    [
     "Travailler dans le lecteur de lab",
-    "Les chapitres à gauche, le terminal et l'interface du produit à droite : tout le lab dans un seul onglet."
+    "Chapitres, terminal et interface du produit : tout le lab dans un seul onglet. Côte à côte sur un ordinateur ; sur un téléphone, vous passez d'une vue à l'autre."
    ],
    [
     "Les tâches continuent",

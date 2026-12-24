@@ -298,7 +298,7 @@ SIM_LANG("ja", {
   "Copy command": "コマンドをコピー",
   "Only needed without the lab player. The GUI never edits your hosts file itself.": "ラボプレーヤーを使わない場合のみ必要です。GUI が hosts ファイルを書き換えることはありません。",
   "preview · sample": "プレビュー · サンプル",
-  "The chapter story on the left (text, pictures, buttons that run commands or open UIs), terminal and product UI on the right, all in one browser tab. In the real console the button opens the player of the running sandbox in a new tab.": "左側に章のストーリー（テキスト、画像、コマンドの実行や UI の表示を行うボタン）、右側にターミナルと製品 UI を配置し、すべてを 1 つのブラウザータブにまとめています。実際のコンソールでは、このボタンで実行中のサンドボックスのプレーヤーが新しいタブに開きます。",
+  "Chapter story (text, pictures, buttons that run commands or open UIs), terminal and product UI in one browser tab: side by side on a computer, one at a time on a phone. In the real console the button opens the player of the running sandbox in a new tab.": "章のストーリー（テキスト、画像、コマンドの実行や UI の表示を行うボタン）、ターミナル、製品 UI を 1 つのブラウザータブにまとめています。コンピューターでは並べて、スマートフォンでは 1 つずつ表示します。実際のコンソールでは、このボタンで実行中のサンドボックスのプレーヤーが新しいタブに開きます。",
   "Downloaded the player CA (simulated)": "プレーヤー CA をダウンロードしました（シミュレーション）",
   "Values are written to the lab's files with mode {n}. The browser only ever sees set or missing.": "値はモード {n} でラボのファイルに書き込まれます。ブラウザーに表示されるのは「設定済み」か「未設定」だけです。",
   "set": "設定済み",
@@ -380,7 +380,11 @@ SIM_LANG("ja", {
   "Operating system": "オペレーティングシステム",
   "Maximize preview": "プレビューを最大化",
   "Restore preview": "プレビューを元に戻す",
-  "Animated preview of the lab player: the chapter story on the left, terminal and product UI on the right": "ラボプレーヤーのアニメーションプレビュー：左に章のストーリー、右にターミナルと製品 UI",
+  "Run this command on the computer where you open the lab, not on the phone.": "このコマンドは、スマートフォンではなく、ラボを開くコンピューターで実行してください。",
+  "Guide": "ガイド",
+  "Product UI": "製品 UI",
+  "View": "表示",
+  "Animated preview of the lab player: chapter story, terminal and product UI": "ラボプレーヤーのアニメーションプレビュー：章のストーリー、ターミナル、製品 UI",
   "Chapter {n} of {n}": "第 {n} 章 / 全 {n} 章",
   "Step {n}": "ステップ {n}",
   "Run": "実行",
@@ -1043,7 +1047,7 @@ SIM_LANG("ja", {
    ],
    [
     "ラボプレーヤーで作業",
-    "左に章、右にターミナルと製品 UI。ラボ全体が 1 つのブラウザータブに収まります。"
+    "章、ターミナル、製品 UI。ラボ全体が 1 つのブラウザータブに収まります。コンピューターでは並べて表示し、スマートフォンでは表示を切り替えます。"
    ],
    [
     "ジョブは動き続けます",

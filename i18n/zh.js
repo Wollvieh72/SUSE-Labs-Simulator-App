@@ -298,7 +298,7 @@ SIM_LANG("zh", {
   "Copy command": "复制命令",
   "Only needed without the lab player. The GUI never edits your hosts file itself.": "仅在不使用实验室播放器时需要。GUI 不会自行修改你的 hosts 文件。",
   "preview · sample": "预览 · 示例",
-  "The chapter story on the left (text, pictures, buttons that run commands or open UIs), terminal and product UI on the right, all in one browser tab. In the real console the button opens the player of the running sandbox in a new tab.": "左侧是章节内容（文字、图片，以及运行命令或打开界面的按钮），右侧是终端和产品界面，全部在一个浏览器标签页中。在真实控制台中，此按钮会在新标签页打开运行中沙箱的播放器。",
+  "Chapter story (text, pictures, buttons that run commands or open UIs), terminal and product UI in one browser tab: side by side on a computer, one at a time on a phone. In the real console the button opens the player of the running sandbox in a new tab.": "章节内容（文字、图片，以及运行命令或打开界面的按钮）、终端和产品界面都在一个浏览器标签页中：在电脑上并排显示，在手机上逐个显示。在真实控制台中，此按钮会在新标签页打开运行中沙箱的播放器。",
   "Downloaded the player CA (simulated)": "已下载播放器 CA（模拟）",
   "Values are written to the lab's files with mode {n}. The browser only ever sees set or missing.": "这些值以权限 {n} 写入实验室文件。浏览器只会看到“已设置”或“缺失”。",
   "set": "已设置",
@@ -380,7 +380,11 @@ SIM_LANG("zh", {
   "Operating system": "操作系统",
   "Maximize preview": "最大化预览",
   "Restore preview": "还原预览",
-  "Animated preview of the lab player: the chapter story on the left, terminal and product UI on the right": "实验室播放器动画预览：左侧为章节内容，右侧为终端和产品界面",
+  "Run this command on the computer where you open the lab, not on the phone.": "请在打开实验室的电脑上运行此命令，而不是在手机上。",
+  "Guide": "指南",
+  "Product UI": "界面",
+  "View": "视图",
+  "Animated preview of the lab player: chapter story, terminal and product UI": "实验室播放器动画预览：章节内容、终端和产品界面",
   "Chapter {n} of {n}": "第 {n} 章，共 {n} 章",
   "Step {n}": "第 {n} 步",
   "Run": "运行",
@@ -1043,7 +1047,7 @@ SIM_LANG("zh", {
    ],
    [
     "在实验播放器中操作",
-    "左侧是章节，右侧是终端和产品界面：整个实验都在一个浏览器标签页中。"
+    "章节、终端和产品界面：整个实验都在一个浏览器标签页中。在电脑上并排显示，在手机上可切换视图。"
    ],
    [
     "任务持续运行",
