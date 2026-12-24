@@ -1,6 +1,6 @@
 // Service worker of the SUSE Labs console simulator: keeps all files for offline use.
 // VERSION and FILES are written by tools/build-sw.py; do not edit them by hand.
-const VERSION = '046fcb83f954';
+const VERSION = 'e16aa5b60ece';
 const FILES = [
  "./",
  "index.html",
@@ -116,8 +116,12 @@ const FILES = [
 const CACHE = 'suse-labs-sim-' + VERSION;
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // 'reload' goes past the browser's own cache, which may hold a file for ten minutes after a release.
+  // No skipWaiting: the new version waits until the user takes it (message 'take') or the app is closed.
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))));
 });
+
+self.addEventListener('message', e => { if (e.data === 'take') self.skipWaiting(); });
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
@@ -125,15 +129,16 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
+// only this version's cache: while a newer one waits, both exist
+const mine = r => caches.open(CACHE).then(c => c.match(r, {ignoreSearch: true}));
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   if (req.mode === 'navigate') {
-    // the page itself: network first, so an update shows up; the cache when offline
-    e.respondWith(fetch(req).then(r => {
-      const copy = r.clone(); caches.open(CACHE).then(c => c.put('./', copy)); return r;
-    }).catch(() => caches.match('./')));
+    // the page always comes from the same version as its scripts and texts; the page itself reports a newer one
+    e.respondWith(mine('./').then(hit => hit || fetch(req)));
     return;
   }
-  e.respondWith(caches.match(req, {ignoreSearch: true}).then(hit => hit || fetch(req)));
+  e.respondWith(mine(req).then(hit => hit || fetch(req)));
 });

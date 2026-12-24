@@ -225,6 +225,7 @@ body.playful #buddy{display:block}body.playful:has(#intro) #buddy,body.playful:h
 .pvapp{display:flex;flex-direction:column}.chal,.work{flex:1;min-height:0;border:0}.wtabs,.bw .work,.bw[data-v=term] .chal,.bw[data-v=ui] .chal{display:none}.bw[data-v=term] .work,.bw[data-v=ui] .work{display:flex}.bw[data-v=term] .term,.bw[data-v=ui] .ui{display:block}.bw[data-v=term] .ui,.bw[data-v=ui] .term{display:none}
 .story{padding:16px 16px 12px;gap:14px;font-size:16px;line-height:1.5}.story h3{font-size:20px}.chal .ch{font-size:12.5px}.story figcaption{font-size:13px}.stp{padding:2px 0 2px 12px;gap:10px}.stp .sh{font-size:13px}.code{flex-direction:column;align-items:stretch;gap:10px;padding:10px 12px}.code code{flex:none;font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.code .cb{gap:8px}.sb{min-height:44px;padding:8px 16px;font-size:14px}.sb.open{padding:8px 16px;font-size:14px;color:#0C322C}.tip{font-size:14px}.pvfoot{padding:10px 16px}.chal .pvchk{min-height:44px;padding:8px 22px;font-size:15px}
 .term{padding:14px;font-size:13px;overflow:auto}.ui{padding:16px}.ui h4{font-size:16px}.ui .r{font-size:15px;padding:12px 14px}.ui .r .st{font-size:12.5px}}
+#upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:460px;margin:0 auto;padding:12px 14px;border-radius:14px;background:#0C322C;color:#fff;border:1px solid #30BA78;box-shadow:0 10px 30px rgba(5,15,12,.4);font-size:15px}#upd span{flex:1 1 100%}#upd .btn{flex:1}#upd .btn{background:transparent;border:1px solid #90EBCD;color:#fff;box-shadow:none}#upd .btn.pri{background:#30BA78;border-color:#30BA78;color:#0C322C}.technical #upd{border-radius:0}
 .cmpbar{display:none}@media(max-width:600px){.cmpbar{display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;bottom:0;z-index:12;margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(12,31,27,.14)}.cmpbar b{display:block;font-size:20px;line-height:1.2}.cmpbar small{font-size:13px;font-weight:400}.cmpbar .btn{min-width:150px}.playful .cmpbar{padding-left:84px}.technical .cmpbar{border-top-width:2px;box-shadow:none}}
 nav.side a .soon{margin-left:-4px;padding-left:6px;padding-right:6px;flex:none}
 .sci{display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid var(--soft)}.sci:last-of-type{border-bottom:0}.sci details{flex:1;min-width:0}.sci>.btn,.sci>.tag{flex:none;margin-top:8px}.sci summary,.scg summary{display:flex;align-items:center;gap:10px;min-height:48px;font-size:14.5px;cursor:pointer;list-style:none;flex-wrap:nowrap}.sci summary::-webkit-details-marker,.scg summary::-webkit-details-marker{display:none}.sci summary::before{content:'';flex:none;width:7px;height:7px;margin:0 4px 0 2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}.sci details[open]>summary::before{transform:rotate(45deg)}.sci b{font-weight:600}
@@ -1741,7 +1742,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-24g',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-24h',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
@@ -1818,8 +1819,18 @@ addEventListener('resize',()=>{if(TR.on)tourPaint()});
 
 /* installable app (PWA): only as a top-level page over HTTPS or on localhost, not inside the Claude artifact frame */
 const INST={ev:null,ios:false,ext:false},APPURL='https://wollvieh72.github.io/SUSE-Labs-Simulator-App/';
+/* new version of the installed app: looked for at the start and whenever the app comes back to the front; it loads in the background, then a bar offers it */
+function updInit(){const sw=navigator.serviceWorker;let taken=false,last=Date.now();
+  sw.addEventListener('controllerchange',()=>{if(taken)location.reload()});
+  const bar=w=>{$('upd')?.remove();const o=document.createElement('div');o.id='upd';o.setAttribute('role','status');o.setAttribute('translate','no');
+    o.innerHTML=`<span>${esc(tr('A new version is available.'))}</span><button class="btn pri">${esc(tr('Load now'))}</button><button class="btn">${esc(tr('Later'))}</button>`;
+    const [go,no]=o.querySelectorAll('button');go.onclick=()=>{taken=true;go.disabled=true;w.postMessage('take')};no.onclick=()=>o.remove();document.body.append(o)};
+  sw.register('sw.js',{updateViaCache:'none'}).then(r=>{const seen=()=>{if(r.waiting&&sw.controller)bar(r.waiting)};
+    const watch=w=>w?.addEventListener('statechange',()=>{if(w.state==='installed')seen()});
+    seen();watch(r.installing);r.addEventListener('updatefound',()=>watch(r.installing));r.update().catch(()=>{});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>300000){last=Date.now();r.update().catch(()=>{})}})}).catch(()=>{})}
 function swInit(){try{const h=location.hostname,f=new URLSearchParams(location.search).has('sw');
-  if(!('serviceWorker' in navigator)||window.top!==window||!(f||(location.protocol==='https:'&&!/claude|anthropic/.test(h))||h==='localhost')){INST.ext=!/^(localhost|127\.0\.0\.1)$/.test(h)&&location.protocol!=='file:';return}navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if(!('serviceWorker' in navigator)||window.top!==window||!(f||(location.protocol==='https:'&&!/claude|anthropic/.test(h))||h==='localhost')){INST.ext=!/^(localhost|127\.0\.0\.1)$/.test(h)&&location.protocol!=='file:';return}updInit();
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   INST.ios=!standalone&&/iPhone|iPad|iPod/.test(navigator.userAgent);
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST.ev=e;side()});
