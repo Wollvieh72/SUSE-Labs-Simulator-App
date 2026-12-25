@@ -13,7 +13,7 @@ SIM_HUB({
   "life": {"name": "Lifecycle and interview", "status": "planned"},
   "fleet": {"name": "Fleet", "status": "construction"},
   "logins": {"name": "Logins and credentials", "status": "planned"},
-  "assistant": {"name": "Assistant", "status": "planned"},
+  "assistant": {"name": "Assistant", "status": "construction"},
   "budget": {"name": "Budget alarm", "status": "planned"},
   "cleanup": {"name": "Clean up the AWS account", "status": "planned"},
   "container": {"name": "Container mode", "status": "planned"}

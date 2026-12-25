@@ -273,7 +273,7 @@ nav.side a .soon{margin-left:-4px;padding-left:6px;padding-right:6px;flex:none}
 .cqs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .cq{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:18px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;text-align:left;min-height:36px}.cq:hover{border-color:var(--acc)}.cq:disabled{opacity:.5;cursor:default}
 .chin{flex-wrap:nowrap}.chin .in{flex:1 1 auto;min-width:0}
-.ct code{font-size:.92em}
+.ct code{font-size:.92em}.live .ct{white-space:pre-wrap}
 .ivbar{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .flink{border:0;background:none;color:#9FD8BD;text-decoration:underline;font-size:13px;padding:0;min-height:32px;display:block;cursor:pointer}
 .ibtn{display:flex;gap:10px;flex:none}@media(max-width:600px){.ibtn .btn{flex:1}}
@@ -501,7 +501,7 @@ body.dockside .top{gap:4px;padding:10px}body.dockside .top .langw>svg,body.docks
 /* less motion: just the finished picture */
 #splash.sp-calm *{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
 .soon.wip{color:#8A5A00;border-color:#B7791F;background:repeating-linear-gradient(135deg,rgba(234,179,8,.18) 0 6px,transparent 6px 12px)}
-.soon.new{color:#fff;background:#1E8455;border-color:#1E8455}
+.side .soon.wip{color:#FBD38D}.soon.new{color:#fff;background:#1E8455;border-color:#1E8455}
 .planned.iswip{border-style:solid;background-image:repeating-linear-gradient(135deg,rgba(234,179,8,.14) 0 10px,transparent 10px 20px)}
 .planned.isnew{border:1.5px solid #30BA78;background:light-dark(#E8F7EF,#12301F);color:light-dark(#0C322C,#C8F0DA)}
 @media(prefers-color-scheme:dark){.soon.wip{color:#FBD38D}}
@@ -681,7 +681,7 @@ const budPct=()=>Math.round(S.month/bud().amt*100);
 const ORPH=[['EBS volume · 120 GiB','vol-0c41f2a9','aborted start · Rancher Rodeo',9.6],['Elastic IP','eipalloc-07d2b8e1','aborted start · Rancher Rodeo',3.6],['Snapshot without AMI · 80 GiB','snap-0a9e5c37','deleted AMI · MLM Lab',4.0]];
 const DOCS='https://github.com/Wollvieh72/SUSE-Labs-Frontend-Simulator/tree/main/docs';
 const FEEDBACK='https://github.com/Wollvieh72/SUSE-Labs-Simulator-App/issues/new/choose';
-const PLANNED={pledge:['Edge Rodeo','roadmap','The lab content exists at SUSE Technical Marketing and runs on one KVM host built by rodeo-cli. It is not in the AWS labs yet.'],pltelco:['Telco Cloud Rodeo','roadmap','The lab content exists at SUSE Technical Marketing and runs on one KVM host built by rodeo-cli. It is not in the AWS labs yet.'],plaif:['AI Factory Rodeo','roadmap','The track exists at SUSE Technical Marketing and runs on Instruqt. It is not in the AWS labs yet.'],chat:['Assistant','plan 5','The assistant does not exist yet: today the labs have no chat. It needs the console backend (plan 3) and a model: Ollama or Strata, later also a cloud model service.'],life:['Lifecycle','plan 4','Lab releases, the upstream check and the chapter status do not exist yet: today versions and track commits are pinned by hand in each lab repository.'],composer:['Custom labs','roadmap project 5','The construction kit does not exist yet: today there are only the three fixed labs (Rancher, Harvester, MLM). Bundles, recipes and the HA cluster builder show the idea.'],
+const PLANNED={pledge:['Edge Rodeo','roadmap','The lab content exists at SUSE Technical Marketing and runs on one KVM host built by rodeo-cli. It is not in the AWS labs yet.'],pltelco:['Telco Cloud Rodeo','roadmap','The lab content exists at SUSE Technical Marketing and runs on one KVM host built by rodeo-cli. It is not in the AWS labs yet.'],plaif:['AI Factory Rodeo','roadmap','The track exists at SUSE Technical Marketing and runs on Instruqt. It is not in the AWS labs yet.'],chat:['Assistant','plan 5','The chat, its tools and the connection to Ollama and Strata are written and work with simulated labs. They have not been tried with a real model and real labs yet.'],life:['Lifecycle','plan 4','Lab releases, the upstream check and the chapter status do not exist yet: today versions and track commits are pinned by hand in each lab repository.'],composer:['Custom labs','roadmap project 5','The construction kit does not exist yet: today there are only the three fixed labs (Rancher, Harvester, MLM). Bundles, recipes and the HA cluster builder show the idea.'],
  fleet:['Fleet','roadmap project 1','Building and removing the seats is written and works with simulated labs. The claim portal needs a domain and comes later.'],
  scen:['Scenarios','roadmap project 6','The track builder does not exist yet: today no chapters can be added to a running lab. It also waits for the multi-host player in rodeo-cli (#434).'],
  logins:['Logins and credentials','plan 3','Today the labs only know the AWS login and ask for everything else in the terminal. Google Cloud, Microsoft Azure and local KVM are prepared here; labs for them follow later.'],
@@ -1190,7 +1190,7 @@ function lcOverview(){const ids=Object.keys(LC);return `<section class="card" ar
 /* ---------- assistant (plan 5): chat with a local model that answers through MCP tools ----------
    The answers are scripted samples in every language; the status answer is built from the simulation state. */
 const CS=()=>S.chat||(S.chat={msgs:[],eng:'ollama',where:'host',model:'gpt-oss:20b',seq:0,at:null,busy:false});
-const CQ=[['status','Which labs are running and what do they cost?'],['ovn','Can my Harvester AMI do Kube-OVN guest clusters on the overlay network?'],['lic','Why does the Rancher start ask for an Observability licence?'],['start','Start the MLM lab'],['liz','Can I use Liz in the Rancher lab?']];
+const CQ=[['status','Which labs are running and what do they cost?'],['ovn','Can my Harvester AMI do Kube-OVN guest clusters on the overlay network?'],['lic','Why does the Rancher start ask for an Observability licence?'],['start','Start the MLM lab'],['ext','Extend the Harvester lab by 2 hours'],['liz','Can I use Liz in the Rancher lab?']];
 const CANS=SIM_PICK('chat');
 const CEP={host:{ollama:'http://192.168.178.20:11434',strata:'http://192.168.178.20:8080'},vm:{ollama:'http://127.0.0.1:11434',strata:'http://127.0.0.1:8080'}};
 const cEP=C=>CEP[C.where][C.eng];
@@ -1245,9 +1245,9 @@ function hwCard(kvm){const C=CS(),H=HW(),busy=activeJob('system','hwchk'),r=hwRe
     <button class="btn pri" data-a="hwApply"${applied?' disabled':''}>${applied?'Recommendation applied':'Apply recommendation'}</button></div>`:''}</section>`}
 const CH={stick:true,top:0};
 const cFill=(t,o)=>t.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
-const CRX=[['liz',/\bliz\b/i],['ovn',/ovn|overlay|オーバーレイ/i],['lic',/licen|lizenz|licenc|许可|授權|授权|ライセンス|observab/i],['start',/\bstart|démarr|inici|arranc|spus|启动|啟動|起動/i],['status',/run|läuft|laufen|kost|teuer|cost|coût|cher|costo|cuest|draai|duur|běž|nákl|drah|运行|费用|贵|費用|執行|実行|料金|いくら/i]];
+const CRX=[['liz',/\bliz\b/i],['ext',/extend|verläng|ampl[ií]|prolong|verleng|prodl|延长|延長/i],['ovn',/ovn|overlay|オーバーレイ/i],['lic',/licen|lizenz|licenc|许可|授權|授权|ライセンス|observab/i],['start',/\bstart|démarr|inici|arranc|spus|启动|啟動|起動/i],['status',/run|läuft|laufen|kost|teuer|cost|coût|cher|costo|cuest|draai|duur|běž|nákl|drah|运行|费用|贵|費用|執行|実行|料金|いくら/i]];
 const cMatch=t=>(CRX.find(r=>r[1].test(t))||['x'])[0];
-function cText(m){const a=CANS[CANS[LANG]?LANG:'en'];if(m.k==='status'){const d=m.d;if(!d.run.length)return cFill(a.st0,{m:money(d.m)});
+function cText(m){if(m.txt!=null)return m.txt;const a=CANS[CANS[LANG]?LANG:'en'];if(m.k==='status'){const d=m.d;if(!d.run.length)return cFill(a.st0,{m:money(d.m)});
   return cFill(a.st1,{list:d.run.map(r=>cFill(r[3]?a.itemp:a.item,{name:r[0],rate:r[4]==='KVM'?money(0)+' (KVM)':money(r[1])+(r[4]?' ('+r[4]+')':''),left:hm(r[2])})).join(isCJK()?'；':'; '),h:money(d.h),m:money(d.m)})}
   return a[m.k]||a.x}
 function cAsk(k,free){const C=CS();if(C.busy)return;C.msgs.push(free!=null?{r:'u',free,id:++C.seq}:{r:'u',k,id:++C.seq});if(!k)k=cMatch(free);
@@ -1258,27 +1258,31 @@ function cAsk(k,free){const C=CS();if(C.busy)return;C.msgs.push(free!=null?{r:'u
    ovn:[['images.check','{"lab":"harvester"}','{"bundle":"1.8.2","kube_ovn":"1.15.4","status":"ok"}'],['catalog.feature','{"feature":"kube-ovn-guest-cluster-overlay"}','{"since":"1.9.0","maturity":"experimental","source":"SUSE Virtualization 1.9.0 release notes"}']],
    lic:[['docs.search','{"q":"OBSERVABILITY_LICENSE"}','[{"file":"quickstart.md","line":15},{"file":"rodeo-start.sh","line":1297},{"file":"aws-rodeo.py","line":363}]']],
    start:[['labs.status','{"lab":"mlm"}',J({lab:'mlm',state:ml?ml.st:'stopped'})],['labs.costs','{"lab":"mlm"}',J({per_hour:lab('mlm').rate,deadman_h:S.ttl||6})],['labs.start','{"lab":"mlm"}','{"proposal":true,"needs_confirmation":true}']],
+   ext:[['labs.status','{"lab":"harvester"}',J({lab:'harvester',state:labState('harvester').sb?.st||'stopped'})],['labs.extend','{"lab":"harvester","hours":2}','{"proposal":true,"needs_confirmation":true}']],
    liz:[['catalog.feature','{"feature":"liz"}','{"since":"Rancher 2.13","lab":"Rancher 2.15.3","llm":["Ollama","AWS Bedrock","OpenAI","Gemini","OpenAI-compatible"]}']],x:[]};
-  const SRC={status:['labs.status','labs.costs'],ovn:['features.yaml','SUSE Virtualization 1.9.0 release notes'],lic:['quickstart.md:15','aws-rodeo.py:363'],start:['labs.costs'],liz:['Rancher AI quick start (SUSE)'],x:[]};
-  C.msgs.push({r:'a',k,d,id:++C.seq,tools:T[k],src:SRC[k],t0:Date.now(),tn:0,n:0,done:false,card:k==='start'?{st:'open',ttl:S.ttl||6}:null,act:k==='ovn'?'iv':null,model:C.model});C.busy=true;CH.stick=true}
-const cEsc=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>');
+  const SRC={status:['labs.status','labs.costs'],ovn:['features.yaml','SUSE Virtualization 1.9.0 release notes'],lic:['quickstart.md:15','aws-rodeo.py:363'],start:['labs.costs'],ext:['labs.status'],liz:['Rancher AI quick start (SUSE)'],x:[]};
+  C.msgs.push({r:'a',k,d,id:++C.seq,tools:T[k],src:SRC[k],t0:Date.now(),tn:0,n:0,done:false,cards:k==='start'?[{kind:'start',lab:'mlm',st:'open',ttl:S.ttl||6}]:k==='ext'?[{kind:'extend',lab:'harvester',st:'open',ttl:2}]:[],act:k==='ovn'?'iv':null,model:C.model});C.busy=true;CH.stick=true}
+const cEsc=t=>esc(t).replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^#{1,4} (.+)$/gm,'<b>$1</b>');
+const CKIND={start:'Start sandbox',extend:'Extend the dead-man switch',stop:'Remove sandbox',build:'Build image'};
 function cExtra(m){let h='';
-  if(m.card){const c=m.card,L=labState('mlm'),imgOK=imgReady('mlm');
-    const why=c.st!=='open'?'':L.sb?'The MLM Lab is already running.':!loggedIn()?'Log in to AWS first, under Logins and credentials.':!imgOK?'An image is not ready. Build it under Images first.':activeJob('mlm')?'A job is already running for this lab.':'';
-    h+=`<div class="ccard"><div><b>Start sandbox</b> <span translate="no">· MLM Lab</span></div><div class="kv"><span>Cost</span>${costH('mlm')}<span>Dead-man switch</span><span class="mono">${c.ttl} h</span></div>
-     ${c.st==='done'?'<p class="note" style="margin:0">Started. You can follow it under Jobs.</p>':c.st==='no'?'<p class="note" style="margin:0">Cancelled.</p>':`${why?`<p class="note" style="margin:0">${why}</p>`:''}<div class="row"><button class="btn sm pri" data-a="chatGo" data-m="${m.id}"${why?' disabled':''}>Confirm</button><button class="btn sm" data-a="chatNo" data-m="${m.id}">Cancel</button></div>`}</div>`}
+  if(m.cut)return '<p class="note" style="margin:0">Stopped.</p>';if(m.err)h+=`<div class="banner ba">${esc(m.err)}</div>`;
+  (m.cards||[]).forEach((c,i)=>{const L=labState(c.lab),wait=c.st==='open';
+    const why=!wait?'':c.kind==='extend'?(L.sb?.st==='running'&&!L.sb.perm?'':'This lab has no running sandbox with a dead-man switch.'):c.kind!=='start'?'':L.sb?'This lab already has a sandbox.':!loggedIn()?'Log in to AWS first, under Logins and credentials.':!LIVE&&!imgReady(c.lab)?'An image is not ready. Build it under Images first.':activeJob(c.lab)?'A job is already running for this lab.':'';
+    h+=`<div class="ccard"><div><b>${CKIND[c.kind]}</b> <span translate="no">· ${esc(lab(c.lab).name)}${c.role?' · '+esc(c.role):''}</span></div>${c.kind==='stop'?'':`<div class="kv">${c.kind==='build'?'':`<span>Cost</span>${costH(c.lab)}`}${c.ttl?`<span>${c.kind==='extend'?'Longer by':'Dead-man switch'}</span><span class="mono">${c.ttl} h</span>`:''}</div>`}
+     ${c.st==='done'?`<p class="note" style="margin:0">${c.kind==='extend'?'Extended.':'Started. You can follow it under Jobs.'}</p>`:c.st==='no'?'<p class="note" style="margin:0">Cancelled.</p>':c.st==='old'?'<p class="note" style="margin:0">Replaced by a newer proposal.</p>':`${why?`<p class="note" style="margin:0">${why}</p>`:''}<div class="row"><button class="btn sm ${c.kind==='stop'?'dan':'pri'}" data-a="chatGo" data-m="${m.id}" data-i="${i}"${why?' disabled':''}>Confirm</button><button class="btn sm" data-a="chatNo" data-m="${m.id}" data-i="${i}">Cancel</button></div>`}</div>`});
   if(m.act==='iv')h+=`<div class="row"><button class="btn sm" data-a="lcIv" data-id="harvester">Open the interview</button></div>`;
-  if(m.src.length)h+=`<div class="csrc"><span>Sources</span> ${m.src.map(x=>`<span class="tag ne mono" translate="no">${esc(x)}</span>`).join(' ')}</div>`;
+  if(m.src?.length)h+=`<div class="csrc"><span>Sources</span> ${m.src.map(x=>`<span class="tag ne mono" translate="no">${esc(x)}</span>`).join(' ')}</div>`;
   return h+`<div class="cmeta mono" translate="no">${esc(m.model)} · ${m.secs} s</div>`}
 function cMsg(m){if(m.r==='u')return `<div class="cmsg u" id="cm${m.id}">${m.free!=null?`<span translate="no">${esc(m.free)}</span>`:esc(CQ.find(q=>q[0]===m.k)[1])}</div>`;
   const txt=cText(m).slice(0,m.n),tools=m.tools.map((t,i)=>m.done||i<=m.tn?`<details class="ctool"><summary><span class="mono">${t[0]}</span><span class="mono k">${esc(t[1])}</span>${m.done||i<m.tn?'<span class="tag ok">✓</span>':'<span class="tag wa">…</span>'}</summary><pre class="mono">${esc(t[2])}</pre></details>`:'').join('');
   return `<div class="cmsg a" id="cm${m.id}">${tools?`<div class="ctools">${tools}</div>`:''}${txt||!m.done?`<div class="ct" translate="no">${cEsc(txt)}${m.done?'':'<span class="ccur"></span>'}</div>`:''}${m.done?cExtra(m):''}</div>`}
-function cPaint(){const C=CS(),m=C.msgs[C.msgs.length-1],e=m&&$('cm'+m.id);if(e)e.outerHTML=cMsg(m);document.querySelectorAll('[data-cbusy]').forEach(b=>b.disabled=C.busy);cAfter()}
+function cPaint(){const C=CS(),m=C.msgs[C.msgs.length-1],e=m&&$('cm'+m.id);if(e){e.outerHTML=cMsg(m);trTree($('cm'+m.id))}document.querySelectorAll('[data-cbusy]').forEach(b=>b.disabled=C.busy);document.querySelectorAll('[data-a=chatStop]').forEach(b=>b.hidden=!C.busy);document.querySelectorAll('[data-a=chatSend]').forEach(b=>b.hidden=C.busy);cAfter()}
+const cClear=()=>{const C=CS();C.msgs=[];C.busy=false;CH.stick=true;dockRender(true)};
 function cAfter(){const L=$('chatlog');if(L)L.scrollTop=CH.stick?L.scrollHeight:CH.top}
 document.addEventListener('input',e=>{if(e.target.id==='mpin')CS().pin=e.target.value});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mpin'&&!e.isComposing){e.preventDefault();A.mpAsk();render()}});
 document.addEventListener('scroll',e=>{const L=e.target;if(L.id==='chatlog'){CH.stick=L.scrollTop+L.clientHeight>=L.scrollHeight-24;CH.top=L.scrollTop}},true);
-setInterval(()=>{const C=S?.chat;if(!C||!C.busy)return;const m=C.msgs[C.msgs.length-1];if(!m||m.r!=='a'||m.done){C.busy=false;return}
+setInterval(()=>{const C=S?.chat;if(LIVE||!C||!C.busy)return;const m=C.msgs[C.msgs.length-1];if(!m||m.r!=='a'||m.done){C.busy=false;return}
   const el=(Date.now()-m.t0)*(cVmCpu(C)?.45:C.eng==='strata'?1.6:1),tt=m.tools.length*650,full=cText(m);m.tn=Math.min(m.tools.length,Math.floor(el/650));
   m.n=el<tt?0:Math.min(full.length,Math.floor((el-tt)/1000*(isCJK()?30:80)));
   if(el>=tt&&m.n>=full.length){m.done=true;m.secs=((Date.now()-m.t0)/1000).toFixed(1);C.busy=false}cPaint()},60);
@@ -1297,15 +1301,15 @@ function mBlock(C){const m=mMem(C.eng,C.where),cur=C.model&&mInst(C).includes(C.
    ${q?`<div class="ccard"><div><b>Download model</b> <span class="mono" translate="no">· ${esc(q.n)}</span></div><div class="kv"><span>Size</span><span class="mono">${q.known?'':'≈ '}${q.g} GB</span><span>Memory needed</span><span class="mono">${q.known?'':'≈ '}${q.need} GB</span><span>Runs on</span><span>${C.where==='vm'?'Lab VM, next to the console backend':'Host or another computer'}</span></div>
      ${q.big?`<p class="note warnline" style="margin:0">Larger than the ${m} GB available here: it would run partly on the CPU and slowly.</p>`:''}${q.tools===0?'<p class="note warnline" style="margin:0">This model cannot call tools, so the assistant cannot look anything up with it.</p>':''}${q.known?'':'<p class="note" style="margin:0">Not in the console\'s list: size estimated from the name. Ollama fetches it from its library.</p>'}
      <div class="row"><button class="btn sm pri" data-a="mpGo">Download</button><button class="btn sm" data-a="mpNo">Cancel</button></div></div>`:''}
-   ${pj?`<div class="row sp"><span class="mono" translate="no">${esc(pj.mname)}</span><span class="tag wa">Downloading · ${Math.round(((pj.i?pj.steps[0][1]:0)+pj.t)/(pj.steps[0][1]+pj.steps[1][1])*100)} %</span></div>`:''}
+   ${pj?`<div class="row sp"><span class="mono" translate="no">${esc(pj.mname)}</span><span class="tag wa">Downloading${LIVE?'':` · ${Math.round(((pj.i?pj.steps[0][1]:0)+pj.t)/(pj.steps[0][1]+pj.steps[1][1])*100)} %`}</span></div>`:''}
    <p class="note" style="margin:0">${st?'Strata runs only the models on its supported list.':'Any model from the Ollama library, or your own GGUF model through a Modelfile.'} The download runs on the endpoint, not in your browser.</p></div>`}
 function vAssist(){const C=CS(),busy=C.busy,mlmRun=labState('mlm').sb?.st==='running',chk=activeJob('system','chatchk'),ok=t=>`<span class="tag ok">${t}</span>`;
   const chatCard=DOCK().on?`<section class="card" aria-label="Chat"><h2>Chat</h2><p class="note" style="margin:0">The chat is open in the chat window.</p><div class="row"><button class="btn" data-a="dock">Show the chat here</button></div></section>`:null;
-  return header('Assistant')+planned('chat')+`<div class="two chwrap">${chatCard||`<section class="card" aria-label="Chat"><div class="row sp"><h2>Chat</h2><div class="row"><span class="mono k" translate="no">${esc(C.model)} · ${C.eng==='strata'?'Strata':'Ollama'} · ${cNoGpu(C)?'no GPU':cVmCpu(C)?'CPU':'GPU'}</span><button class="btn sm" data-a="chatClear"${C.msgs.length?'':' disabled'}>Clear chat</button></div></div>
+  return header('Assistant')+(LIVE?'':planned('chat'))+`<div class="two chwrap">${chatCard||`<section class="card" aria-label="Chat"><div class="row sp"><h2>Chat</h2><div class="row"><span class="mono k" translate="no">${C.model?esc(C.model)+' · ':''}${C.eng==='strata'?'Strata':'Ollama'}${LIVE?'':' · '+(cNoGpu(C)?'no GPU':cVmCpu(C)?'CPU':'GPU')}</span><button class="btn sm" data-a="chatClear"${C.msgs.length?'':' disabled'}>Clear chat</button></div></div>
    <div class="chlog" id="chatlog" aria-live="polite">${C.msgs.length?C.msgs.map(cMsg).join(''):'<p class="note" style="margin:0">Ask about your labs. The assistant looks things up with its tools first and names its sources.</p>'}</div>
    <div class="cqs">${CQ.map(q=>`<button class="cq" data-a="chatAsk" data-k="${q[0]}" data-cbusy${busy?' disabled':''}>${q[1]}</button>`).join('')}</div>
-   <div class="row chin"><input class="in" id="chatin" placeholder="Ask about your labs" aria-label="Message" autocomplete="off"><button class="btn pri" data-a="chatSend" data-cbusy${busy?' disabled':''}>Send</button></div></section>`}
-  ${hwCard()}<div class="chcol"><section class="card"><h2>Connection</h2>
+   <div class="row chin"><input class="in" id="chatin" placeholder="Ask about your labs" aria-label="Message" autocomplete="off"><button class="btn pri" data-a="chatSend"${busy?' hidden':''}>Send</button><button class="btn" data-a="chatStop"${busy?'':' hidden'}>Stop</button></div></section>`}
+  ${LIVE?LIVE.assist():`${hwCard()}<div class="chcol"><section class="card"><h2>Connection</h2>
    <span class="k" id="cengl">Model engine</span>${pickBtn('chatEng','cengl')}
    <span class="k" id="cwhl">Runs on</span>${pickBtn('chatWhere','cwhl')}
    <p class="note" style="margin:0">The console backend asks the model, not your browser. It does not matter on which device you open the console.</p>
@@ -1321,7 +1325,7 @@ function vAssist(){const C=CS(),busy=C.busy,mlmRun=labState('mlm').sb?.st==='run
    <div class="row sp"><span>SUSE Multi-Linux Manager<br><small class="k">reads the MLM in the MLM lab</small></span>${mlmRun?ok('read only'):'<span class="tag ne">when the MLM lab runs</span>'}</div>
    
    <p class="note" style="margin:0">Proposals such as starting a lab only run after you confirm them. Secrets and credentials never reach the model.</p>
-   <p class="note" style="margin:0">Liz is a separate assistant inside Rancher, with its own model and tools. It is planned as an add-on for the Rancher lab.</p></section></div></div>`}
+   <p class="note" style="margin:0">Liz is a separate assistant inside Rancher, with its own model and tools. It is planned as an add-on for the Rancher lab.</p></section></div>`}</div>`}
 
 /* ---------- logo menus: model source and provider (like the language menu) ---------- */
 const LG=(f,w)=>`<span class="pv${w?' pvw':''}"><img src="assets/${f}" alt=""></span>`;
@@ -1769,9 +1773,12 @@ const A={
   bundle:d=>{preset(d.v);S.comp.ver=''},
   chatAsk:d=>{cAsk(d.k)},
   chatSend:()=>{const i=$('chatin'),t=(i?.value||'').trim();if(!t||CS().busy)return false;i.value='';cAsk(null,t)},
-  chatGo:d=>{const m=CS().msgs.find(x=>x.id==d.m),L=labState('mlm');if(!m||m.card.st!=='open'||L.sb||activeJob('mlm'))return;L.sb={st:'starting',perm:false,ttl:m.card.ttl};job('mlm','start','Start sandbox',lab('mlm').steps);m.card.st='done'},
-  chatNo:d=>{const m=CS().msgs.find(x=>x.id==d.m);if(m)m.card.st='no'},
-  chatClear:()=>{const C=CS();C.msgs=[];C.busy=false;CH.stick=true;dockRender(true)},
+  chatGo:d=>{const c=CS().msgs.find(x=>x.id==d.m)?.cards[d.i],L=c&&labState(c.lab);if(!c||c.st!=='open')return;
+    if(c.kind==='extend'){if(!L.sb||L.sb.perm)return;L.sb.left+=c.ttl*60;L.sb.ttl=Math.max(L.sb.ttl,Math.ceil(L.sb.left/60));c.st='done';return}
+    if(L.sb||activeJob(c.lab))return;L.sb={st:'starting',perm:false,ttl:c.ttl};job(c.lab,'start','Start sandbox',lab(c.lab).steps);c.st='done'},
+  chatNo:d=>{const c=CS().msgs.find(x=>x.id==d.m)?.cards[d.i];if(c)c.st='no'},
+  chatStop:()=>{const C=CS(),m=C.msgs[C.msgs.length-1];if(!C.busy)return;m.done=m.cut=true;C.busy=false},
+  chatClear:()=>cClear(),
   dock:()=>{const D=DOCK();D.on=!D.on;dockRender(true);if(D.on)setTimeout(()=>$('chatin')?.focus(),0);else document.querySelector('.chatb:not([hidden])')?.focus();if(location.hash!=='#assistant')return false},
   install:()=>{if(INST.ev){INST.ev.prompt();INST.ev.userChoice.finally(()=>{INST.ev=null;side()})}else if(INST.ios)toast('In Safari: share button, then Add to Home Screen');return false},
   hwOpen:()=>{HW().open=true},
@@ -1843,7 +1850,7 @@ const late=()=>{if(down)setTimeout(late,20);else render()};
 document.addEventListener('input',e=>{if(e.target.id==='mconfirm')$('mok').disabled=e.target.value.trim().toLowerCase()!==S.modal?.word.toLowerCase();if(e.target.id==='seats')$('seatsv').textContent=e.target.value;if(e.target.id==='rname')S.comp.name=e.target.value});
 document.addEventListener('keydown',e=>{if(PK.on&&$('pmenu')){pickKey(e);return}if(e.key==='Enter'&&e.target.id==='chatin'&&!e.isComposing){e.preventDefault();A.chatSend();render();return}if(LM.on){langKey(e);return}if(TR.on){tourKey(e);return}if(e.key==='Escape'&&$('about')){closeAbout()}else if(e.key==='Escape'&&$('intro')){closeIntro()}else if(e.key==='Escape'&&S.modal){S.modal=null;$('modal').innerHTML=''}else if(e.key==='Escape'&&PV.max){pvToggle(false);render()}});
 document.addEventListener('pointerdown',()=>down=true,true);for(const x of ['pointerup','pointercancel'])document.addEventListener(x,()=>setTimeout(()=>down=false,60),true);
-addEventListener('hashchange',()=>{S.ctl=false;$('app').classList.remove('open');const r=location.hash.slice(1);if(r.startsWith('lab-')&&S._last!==r)S.tab=S.tab||'images';S._last=r;window.scrollTo(0,0);render();if(PV.log){PV.log=false;logShow()}});
+addEventListener('hashchange',()=>{if(!S)return;S.ctl=false;$('app').classList.remove('open');const r=location.hash.slice(1);if(r.startsWith('lab-')&&S._last!==r)S.tab=S.tab||'images';S._last=r;window.scrollTo(0,0);render();if(PV.log){PV.log=false;logShow()}});
 /* a job was picked: bring its log into view when it is below the list (phone, narrow window) */
 function logShow(){const l=document.querySelector('#view .log');if(l&&l.getBoundingClientRect().top>innerHeight*.45)l.scrollIntoView({block:'start'})}
 
@@ -1960,7 +1967,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-25i',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-25j',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
@@ -1975,15 +1982,15 @@ function dockRender(force){const D=DOCK(),C=CS(),route=location.hash.slice(1)||'
   document.body.classList.toggle('dockside',show&&D.mode==='side'&&!dkNarrow());document.body.classList.toggle('dockopen',show);dockSync();
   if(!show){if(el){el.hidden=true;el.innerHTML=''}DSIG.s='';return}
   if(!el){el=document.createElement('aside');el.id='dock';el.setAttribute('aria-label','Assistant chat');document.body.append(el)}
-  el.hidden=false;el.className='dock dk-'+(D.mode==='side'&&dkNarrow()?'full':D.mode);const sig=[ready,!!chk,D.mode,dkNarrow(),dkSmall(),C.msgs.length,C.busy,C.msgs.map(m=>m.card?.st||'').join(','),LANG,S.look,C.model,C.eng].join('|');
+  el.hidden=false;el.className='dock dk-'+(D.mode==='side'&&dkNarrow()?'full':D.mode);const sig=[ready,!!chk,D.mode,dkNarrow(),dkSmall(),C.msgs.length,C.busy,C.msgs.map(m=>(m.cards||[]).map(c=>c.st)).join(','),LANG,S.look,C.model,C.eng].join('|');
   if(!force&&sig===DSIG.s)return;const keepIn=$('chatin')?.value||'',foc=document.activeElement?.id==='chatin';DSIG.s=sig;
-  el.innerHTML=`<div class="dkh">${P()?'<img class="dkg" src="assets/geeko-laptop.png" alt="">':''}<div class="dkt"><b>Assistant</b><span class="mono" translate="no">${esc(C.model)} · ${C.eng==='strata'?'Strata':'Ollama'}</span></div>
+  el.innerHTML=`<div class="dkh">${P()?'<img class="dkg" src="assets/geeko-laptop.png" alt="">':''}<div class="dkt"><b>Assistant</b><span class="mono" translate="no">${C.model?esc(C.model)+' · ':''}${C.eng==='strata'?'Strata':'Ollama'}</span></div>
    <button class="dkb" data-a="chatClear"${C.msgs.length?'':' disabled'} aria-label="Clear chat" title="Clear chat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
    <button class="dkb" data-a="pick" data-k="dockMode" aria-haspopup="menu" aria-expanded="${PK.on==='dockMode'}" aria-label="Chat layout" title="Chat layout">${DKS('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/><path d="M6 9h5M6 13h5" stroke-linecap="round"/>')}</button>
    <button class="dkb" data-a="dock" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
    ${ready?`<div class="chlog dkl" id="chatlog" aria-live="polite">${C.msgs.length?C.msgs.map(cMsg).join(''):'<p class="note" style="margin:0">Ask about your labs. The assistant looks things up with its tools first and names its sources.</p>'}</div>
    ${C.msgs.length?'':`<div class="cqs dkq">${CQ.slice(0,3).map(q=>`<button class="cq" data-a="chatAsk" data-k="${q[0]}" data-cbusy${C.busy?' disabled':''}>${q[1]}</button>`).join('')}</div>`}
-   <div class="row chin dki"><input class="in" id="chatin" placeholder="Ask about your labs" aria-label="Message" autocomplete="off"><button class="btn pri" data-a="chatSend" data-cbusy${C.busy?' disabled':''}>Send</button></div>
+   <div class="row chin dki"><input class="in" id="chatin" placeholder="Ask about your labs" aria-label="Message" autocomplete="off"><button class="btn pri" data-a="chatSend"${C.busy?' hidden':''}>Send</button><button class="btn" data-a="chatStop"${C.busy?'':' hidden'}>Stop</button></div>
 `:`<div class="dkl dksetup"><p style="margin:0">Not set up yet: check the connection to the model first.</p><p class="note" style="margin:0">Engine, location and model are set on the assistant page.</p>
    <button class="btn pri" data-a="chatChk"${chk?' disabled':''}>${chk?'Checking the connection…':'Check connection'}</button></div>`}
    <a class="dka" href="#assistant">Open the assistant page</a>`;
@@ -2007,6 +2014,7 @@ function closeAbout(){$('about')?.remove()}
 function closeIntro(){$('intro')?.remove();store.set('suse-labs-sim-intro','1')}
 
 /* ---------- guided tour ---------- */
+const FTS={fleet:'fleet',assistant:'assistant',logins:'logins',composer:'composer',system:'budget','plan-edge':'edge'};
 const TSTEPS=[['overview',null,'.grid.tot','wave'],['logins',null,'.two>.card','thinking'],['logins',null,'.card:has(.tkb)','thumbs',1],['lab-rancher','images','.two>.card','coffee'],['lab-rancher','sandbox','.two>.card','laptop'],['lab-harvester','access','.pvcard','amazed'],['lab-harvester','sandbox','.dead','thinking'],['jobs',null,'.log','coffee'],
   ['fleet',null,'.two>.card','jump',1,'plan'],['fleet',null,'.card:has(.flt)','laptop',1,'seats'],['fleet',null,'.card:has(.pwr)','amazed',1,'links'],
   ['system',null,'.card:has(.updbox)','thumbs'],['system',null,'.card:has(.bkv)','thinking',1],['plan-edge',null,'.spec','laptop',1],['composer',null,'.opt.bun','thinking',1],['assistant',null,'.chwrap>.card','amazed',1],['assistant',null,'@.chatb','jump',1]];
@@ -2022,10 +2030,10 @@ function tourStart(){if($('intro'))closeIntro();if(PV.max)pvToggle(false);S.moda
 function tourGo(i){if(!TR.on||i<0)return;if(i>=TSTEPS.length){tourEnd();location.hash='overview';return}
   TR.i=i;const [h,tab,,,,fl]=TSTEPS[i];tourFleet(fl);if(tab)S.tab=tab;location.hash=h;render();clearTimeout(TR.t);TR.t=setTimeout(()=>{render();tourPaint(1)},90)}
 function tourEnd(){TR.on=false;tourFleet();S.tab='images';clearTimeout(TR.t);$('tour')?.remove();document.body.classList.remove('touring');render()}
-function tourPaint(focus){const o=$('tour');if(!o||!TR.on)return;const T=TOUR[LANG]||TOUR.en,[,,sel,pose,soon_,fl]=TSTEPS[TR.i],[h,t]=T.s[TR.i],last=TR.i===TSTEPS.length-1;
+function tourPaint(focus){const o=$('tour');if(!o||!TR.on)return;const T=TOUR[LANG]||TOUR.en,[,,sel,pose,soon_]=TSTEPS[TR.i],[h,t]=T.s[TR.i],last=TR.i===TSTEPS.length-1;
   if(!o.firstChild)o.innerHTML='<div class="spot"></div><div class="tc" role="dialog" aria-modal="true" aria-labelledby="tourh" aria-describedby="tourp"></div>';
   const sp=o.querySelector('.spot'),c=o.querySelector('.tc');
-  c.innerHTML=`<div class="tp"><i style="width:${(TR.i+1)/TSTEPS.length*100}%"></i></div><div class="th">${P()?`<img src="assets/geeko-${pose}.png" alt="">`:''}<div><div class="tn">${T.n.replace('{a}',TR.i+1).replace('{b}',TSTEPS.length)}${fl&&fst('fleet')!=='planned'?tag('fleet').replace(/>([^<]+)</,(_,x)=>`>${tr(x)}<`):soon_?`<span class="soon">${T.soon}</span>`:''}</div><h2 id="tourh">${h}</h2></div></div><p id="tourp">${t}</p>
+  c.innerHTML=`<div class="tp"><i style="width:${(TR.i+1)/TSTEPS.length*100}%"></i></div><div class="th">${P()?`<img src="assets/geeko-${pose}.png" alt="">`:''}<div><div class="tn">${T.n.replace('{a}',TR.i+1).replace('{b}',TSTEPS.length)}${soon_&&fst(FTS[TSTEPS[TR.i][0]])!=='planned'?tag(FTS[TSTEPS[TR.i][0]]).replace(/>([^<]+)</,(_,x)=>`>${tr(x)}<`):soon_?`<span class="soon">${T.soon}</span>`:''}</div><h2 id="tourh">${h}</h2></div></div><p id="tourp">${t}</p>
    <div class="tb">${last?'':`<button class="x" data-a="tourEnd">${T.skip}</button>`}${TR.i?`<button class="btn"${last?' style="margin-left:auto"':''} data-a="tourBack">${T.back}</button>`:''}<button class="btn pri" data-a="tourNext">${last?T.done:T.next}</button></div>`;
   const el=sel[0]==='@'?[...document.querySelectorAll(sel.slice(1))].find(e=>e.offsetParent):document.querySelector('#view '+sel);const W=document.documentElement.clientWidth,H=innerHeight,small=W<=600,top=(W<=860?document.querySelector('.top').offsetHeight:0)+(small?12:24);
   if(el){const r0=el.getBoundingClientRect();window.scrollTo(0,Math.max(0,r0.top+scrollY-top))}
@@ -2135,7 +2143,7 @@ function start(data){swInit();const fr=!(data&&data.labs);S=fr?fresh():data;{con
   hot?.snapshot(()=>({...S,modal:null}));
   setInterval(()=>{if(TR.on)return;LIVE?LIVE.tick():tick();const a=document.activeElement;const typing=a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a.type!=='radio'&&a.type!=='checkbox';
     if(!down&&!typing&&!S.modal&&!PV.anim)render();else if(!(a&&($('side').contains(a)||a.tagName==='SELECT')))side()},1000)}
-if(LIVE)LIVE.start({A,C,LABS,VAULT,VK,CLF,PROV,TIPS,OPTED,fresh,start,render,toast,ask,esc,tr,clockStr,dur,store,compTitle,cleanCard,budCard,pwCard,pwEnd,tkOpen,FST,header,planned});else hot?.ready?hot.ready(start):start(hot?.data??{});
+if(LIVE)LIVE.start({A,C,LABS,VAULT,VK,CLF,PROV,TIPS,OPTED,fresh,start,render,toast,ask,esc,tr,clockStr,dur,store,compTitle,cleanCard,budCard,pwCard,pwEnd,tkOpen,FST,header,planned,CS,PICKS,MCAT,CQ,CH,mKey,mBlock,mInst,pickBtn,cPaint,dockRender,cClear});else hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
 </body>
