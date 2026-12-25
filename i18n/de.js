@@ -1420,7 +1420,7 @@ SIM_LANG("de", {
   ],
   "h2": "Was noch kommt",
   "l2": [
-   "Der Installer, diese Browser-Konsole, Workshops mit vielen Plätzen (Fleet), der Baukasten für eigene Labs, der Track Builder, ein Assistent mit lokalem Modell, weitere Labs aus dem TMM-Katalog sowie GCP, Azure und lokales KVM neben AWS. In der Konsole sind diese Teile als <i>geplant</i> markiert."
+   "Der Installer, diese Browser-Konsole, Workshops mit vielen Plätzen (Fleet), der Baukasten für eigene Labs, der Track Builder, ein Assistent mit lokalem Modell, weitere Labs aus dem TMM-Katalog sowie GCP, Azure und lokales KVM neben AWS. In der Konsole sind diese Teile als <i>geplant</i> oder <i>im Bau</i> markiert."
   ],
   "b": "Simulation erkunden",
   "f": "Diesen Hinweis findest du jederzeit wieder unter „Über diese Simulation“ im Menü.",

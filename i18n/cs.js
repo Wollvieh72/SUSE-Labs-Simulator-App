@@ -1415,7 +1415,7 @@ SIM_LANG("cs", {
   ],
   "h2": "Co teprve přijde",
   "l2": [
-   "Instalátor, tato prohlížečová konzole, workshopy s mnoha místy (Fleet), stavebnice vlastních labů, track builder, asistent s lokálním modelem, další laby z katalogu TMM a vedle AWS také GCP, Azure a lokální KVM. V konzoli jsou tyto části označeny jako <i>plánováno</i>."
+   "Instalátor, tato prohlížečová konzole, workshopy s mnoha místy (Fleet), stavebnice vlastních labů, track builder, asistent s lokálním modelem, další laby z katalogu TMM a vedle AWS také GCP, Azure a lokální KVM. V konzoli jsou tyto části označeny jako <i>plánováno</i> nebo <i>ve výstavbě</i>."
   ],
   "b": "Prozkoumat simulaci",
   "f": "Tuto informaci najdete kdykoli znovu v nabídce pod „O této simulaci“.",

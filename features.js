@@ -11,7 +11,7 @@ SIM_HUB({
   "composer": {"name": "Custom labs", "status": "planned"},
   "scen": {"name": "Scenarios", "status": "planned"},
   "life": {"name": "Lifecycle and interview", "status": "planned"},
-  "fleet": {"name": "Fleet", "status": "planned"},
+  "fleet": {"name": "Fleet", "status": "construction"},
   "logins": {"name": "Logins and credentials", "status": "planned"},
   "assistant": {"name": "Assistant", "status": "planned"},
   "budget": {"name": "Budget alarm", "status": "planned"},

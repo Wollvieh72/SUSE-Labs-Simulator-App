@@ -17,7 +17,7 @@ SIM_LANG("en", {
   ],
   "h2": "Still to come",
   "l2": [
-   "The installer, this browser console, workshops with many seats (fleet), the custom-lab kit, the track builder, an assistant with a local model, more labs from the TMM catalogue, and GCP, Azure and local KVM besides AWS. In the console these parts are marked <i>planned</i>."
+   "The installer, this browser console, workshops with many seats (fleet), the custom-lab kit, the track builder, an assistant with a local model, more labs from the TMM catalogue, and GCP, Azure and local KVM besides AWS. In the console these parts are marked <i>planned</i> or <i>under construction</i>."
   ],
   "b": "Explore the simulation",
   "f": "You can open this note again under “About this simulation” in the menu.",

@@ -1420,7 +1420,7 @@ SIM_LANG("fr", {
   ],
   "h2": "Ce qui reste à venir",
   "l2": [
-   "L'installateur, cette console web, les ateliers à nombreuses places (flotte), le kit de labs personnalisés, le track builder, un assistant avec un modèle local, d'autres labs du catalogue TMM, ainsi que GCP, Azure et KVM local en plus d'AWS. Dans la console, ces éléments portent la mention <i>prévu</i>."
+   "L'installateur, cette console web, les ateliers à nombreuses places (flotte), le kit de labs personnalisés, le track builder, un assistant avec un modèle local, d'autres labs du catalogue TMM, ainsi que GCP, Azure et KVM local en plus d'AWS. Dans la console, ces éléments portent la mention <i>prévu</i> ou <i>en construction</i>."
   ],
   "b": "Explorer la simulation",
   "f": "Vous retrouverez cette note à tout moment sous « À propos de cette simulation » dans le menu.",

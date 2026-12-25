@@ -1420,7 +1420,7 @@ SIM_LANG("nl", {
   ],
   "h2": "Wat er nog komt",
   "l2": [
-   "De installer, deze browserconsole, workshops met veel plaatsen (fleet), de bouwdoos voor eigen labs, de track builder, een assistent met een lokaal model, meer labs uit de TMM-catalogus, en naast AWS ook GCP, Azure en lokale KVM. In de console zijn deze onderdelen gemarkeerd als <i>gepland</i>."
+   "De installer, deze browserconsole, workshops met veel plaatsen (fleet), de bouwdoos voor eigen labs, de track builder, een assistent met een lokaal model, meer labs uit de TMM-catalogus, en naast AWS ook GCP, Azure en lokale KVM. In de console zijn deze onderdelen gemarkeerd als <i>gepland</i> of <i>in aanbouw</i>."
   ],
   "b": "De simulatie verkennen",
   "f": "Je kunt deze uitleg altijd weer openen via „Over deze simulatie” in het menu.",
