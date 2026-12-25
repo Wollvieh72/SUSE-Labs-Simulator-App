@@ -12,6 +12,7 @@ SIM_HUB({
   "scen": {"name": "Scenarios", "status": "planned"},
   "life": {"name": "Lifecycle and interview", "status": "planned"},
   "fleet": {"name": "Fleet", "status": "planned"},
+  "logins": {"name": "Logins and credentials", "status": "planned"},
   "assistant": {"name": "Assistant", "status": "planned"},
   "budget": {"name": "Budget alarm", "status": "planned"},
   "cleanup": {"name": "Clean up the AWS account", "status": "planned"},

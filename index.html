@@ -127,6 +127,7 @@ td{padding:10px;border-bottom:1px solid var(--soft);vertical-align:middle}
 .gks{width:44px;height:auto;flex:none}.empty{display:flex;gap:14px;align-items:center}
 .brand{padding:0 4px 14px!important;gap:2px!important}.brand img{height:50px;width:auto;margin-left:-10px;flex:none}.brand b{font-weight:500!important;font-size:19px!important}.chk .plogo{padding:3px 6px}.ico.im{background:#fff;padding:3px}.ico.im img{width:100%;height:100%;object-fit:contain;display:block}.mini{height:16px;width:auto;vertical-align:-3px;margin-right:6px}.chk .plogo img{height:16px}
 .pv{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#fff;border-radius:5px;padding:2px;flex:none;vertical-align:middle}.pv img{width:100%;height:100%;object-fit:contain;display:block}.pv.aws{padding:0;overflow:hidden}
+.lgi{display:grid;gap:10px;padding:14px 0;border-top:1px solid var(--soft)}.lgn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}.lgi>.row.sp{flex-wrap:nowrap}.lgn .pv{width:30px;height:30px}.lgb{display:grid;gap:12px}.lgf{display:grid;gap:4px}.lgf label{font-size:13px;color:var(--mute)}.lgf input{width:100%;margin-bottom:6px}.lgs{display:flex;gap:4px}.lgs .pv{width:26px;height:26px}.lgs .off{opacity:.35;filter:grayscale(1)}.radio input{flex:none}.radio label small{display:block;font-size:12.5px;color:var(--mute)}.lgi .lnk{min-height:24px}.chip .pv{width:22px;height:22px;padding:2px}
 .provs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}.prov{display:flex;align-items:center;gap:8px;border:1px solid var(--line,#2f4a44);border-radius:8px;padding:8px}.prov .pv{width:30px;height:30px}.prov small{display:block;opacity:.7}.prov.later{opacity:.55}.ctl select[data-c=loc]{width:230px;max-width:100%;text-overflow:ellipsis}#side a{white-space:nowrap}.soon{display:inline-block;margin-left:6px;padding:1px 6px;border:1px dashed currentColor;border-radius:999px;font-size:10.5px;font-weight:500;letter-spacing:.02em;opacity:.75;vertical-align:1px;white-space:nowrap;flex:none}.planned{border:1.5px dashed #B7791F;background:light-dark(#FFF8EB,#2C2412);color:light-dark(#5C3D0B,#F1D9A8);border-radius:10px;padding:10px 14px;margin:0 0 14px}.planned b{color:inherit}
 :root{--ff:SUSE,system-ui,sans-serif}:root:lang(zh){--ff:SUSE,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif}:root:lang(zh-Hant){--ff:SUSE,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif}:root:lang(ja){--ff:SUSE,"Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif}
 .langw{display:inline-flex;align-items:center;gap:6px;color:var(--mute)}.langw svg{flex:none}
@@ -671,6 +672,7 @@ const FEEDBACK='https://github.com/Wollvieh72/SUSE-Labs-Simulator-App/issues/new
 const PLANNED={pledge:['Edge Rodeo','roadmap','The lab content exists at SUSE Technical Marketing and runs on one KVM host built by rodeo-cli. It is not in the AWS labs yet.'],pltelco:['Telco Cloud Rodeo','roadmap','The lab content exists at SUSE Technical Marketing and runs on one KVM host built by rodeo-cli. It is not in the AWS labs yet.'],plaif:['AI Factory Rodeo','roadmap','The track exists at SUSE Technical Marketing and runs on Instruqt. It is not in the AWS labs yet.'],chat:['Assistant','plan 5','The assistant does not exist yet: today the labs have no chat. It needs the console backend (plan 3) and a model: Ollama or Strata, later also a cloud model service.'],life:['Lifecycle','plan 4','Lab releases, the upstream check and the chapter status do not exist yet: today versions and track commits are pinned by hand in each lab repository.'],composer:['Custom labs','roadmap project 5','The construction kit does not exist yet: today there are only the three fixed labs (Rancher, Harvester, MLM). Bundles, recipes and the HA cluster builder show the idea.'],
  fleet:['Fleet','roadmap project 1','Workshops with many seats and a claim portal do not exist yet for these labs: today every lab starts one sandbox.'],
  scen:['Scenarios','roadmap project 6','The track builder does not exist yet: today no chapters can be added to a running lab. It also waits for the multi-host player in rodeo-cli (#434).'],
+ logins:['Logins and credentials','plan 3','Today the labs only know the AWS login and ask for everything else in the terminal. Google Cloud, Microsoft Azure and local KVM are prepared here; labs for them follow later.'],
  container:['Container mode','roadmap project 2, installer','The installer and its container image do not exist yet; today the labs run from git checkouts on a Linux VM.']};
 const PFEAT={pledge:'edge',pltelco:'telco',plaif:'aif',chat:'assistant'};
 const planned=k=>{const p=PLANNED[k],id=PFEAT[k]||k,st=fst(id),v=HUB?.features?.[id]?.since;
@@ -721,7 +723,7 @@ function finish(j){j.st='done';j.end=S.clock;j.log.push(clockStr(S.clock)+'  ✓
   if(j.kind==='update'){updApply(j,j.items.length);const n=updOpen().length;toast(n?'Update installed, '+n+' still open':'All repositories and tools are up to date')}
   buddyDone(j.kind==='check'&&!updOpen().length?'update':j.kind==='update'&&updOpen().length?'':j.kind);
 }
-function tick(){const dt=S.speed/60;S.clock+=dt;if(S.login>0)S.login=Math.max(0,S.login-dt);
+function tick(){const dt=S.speed/60;S.clock+=dt;if(S.login>0&&!S.awsKey)S.login=Math.max(0,S.login-dt);
   for(const id of allLabs()){const L=labState(id);if(L.sb?.st==='running'){S.month+=lab(id).rate*dt/60;if(!L.sb.perm){L.sb.left-=dt;if(L.sb.left<=0){L.sb=null;L.scen=[];toast(lab(id).name+': dead-man switch removed the sandbox')}}}}
   for(const j of S.jobs){if(j.st!=='running')continue;j.t+=dt;const [nm,len]=j.steps[j.i];
     const pct=Math.min(99,Math.round(j.t/len*100));if(Math.random()<Math.min(1,dt))j.log.push(clockStr(S.clock)+'  '+nm+(nm==='channel sync'?'  sles16-pool '+pct+'%':'  … '+pct+'%'));
@@ -732,17 +734,18 @@ function tick(){const dt=S.speed/60;S.clock+=dt;if(S.login>0)S.login=Math.max(0,
     if(S.fleet.seats_.every(s=>s.st==='ready')){S.fleet.st='ready';toast('Workshop ready: all '+S.fleet.seats_.length+' seats healthy')}
     S.month+=lab(S.fleet.lab).rate*S.fleet.seats_.filter(s=>s.st!=='queued').length*dt/60}
   if(S.fleet.st==='ready'||S.fleet.st==='open')S.month+=lab(S.fleet.lab).rate*S.fleet.seats_.length*dt/60;
-  if(S.sso==='waiting'){S.ssoT=(S.ssoT||0)+1;if(S.ssoT>=3){S.sso=null;S.ssoT=0;S.login=480;toast('Login valid for 8 h')}}
+  if(S.sso==='waiting'){S.ssoT=(S.ssoT||0)+1;if(S.ssoT>=3){S.sso=null;S.ssoT=0;S.awsKey=0;S.login=480;toast('Login valid for 8 h')}}
+  for(const k in CL()){const c=CL()[k];if(c?.st==='waiting'&&(c.t=(c.t||0)+1)>=3){c.st='on';toast(PROV[k][1]+': signed in')}}
 }
 
 /* ---------- side menu ---------- */
 /* the group of planned labs folds; it stays open while one of them is shown */
 const sgOpen=r=>store.get('suse-labs-sim-planned')!=='0'||r.startsWith('plan-');
-function side(){const r=location.hash.slice(1)||'overview';const cur=n=>r===n?' aria-current="page"':'';
+function side(){const r=route();const cur=n=>r===n?' aria-current="page"':'';
   const dotFor=id=>{const L=labState(id);if(L.sb?.st==='running')return '#4ADE9A';if(activeJob(id))return '#FBBF24';return '#5F7A70'};
   const running_=S.jobs.filter(j=>j.st==='running').length;
   $('side').innerHTML=`<div class="brand"><img src="assets/suse-logo-neg.svg" alt="SUSE"><b translate="no">Labs</b></div>
-  <a href="#overview"${cur('overview')}>Overview</a><a href="#session"${cur('session')}>Session</a>
+  <a href="#overview"${cur('overview')}>Overview</a><a href="#logins"${cur('logins')}>Logins and credentials</a>
   <div class="lbl">Labs</div>
   ${allLabs().map(id=>`<a href="#lab-${id}"${cur('lab-'+id)}><span class="pli" title="${PLT[plOf(id)]}">${ico(lab(id))}${plDot(id)}</span>${LABS[id]?esc(lab(id).name):`<span class="cnm">${esc(lab(id).name)}</span>`}${plVh(id)}${LABS[id]?'':tag('composer')}<span class="dot" style="background:${dotFor(id)}"></span></a>`).join('')}
   <button class="lbl sgb" data-a="sgrp" aria-expanded="${sgOpen(r)}"><span>Planned labs</span><span class="k">${Object.keys(PLAB).length}</span></button>
@@ -758,11 +761,11 @@ function side(){const r=location.hash.slice(1)||'overview';const cur=n=>r===n?' 
   <div class="foot"><label for="look">Look</label><select id="look" data-c="look">${[['serious','Serious'],['playful','Playful'],['technical','Technical']].map(x=>`<option value="${x[0]}"${S.look===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><div style="height:10px"></div><label for="speed">Simulation speed</label><select id="speed" data-c="speed"><option value="1"${S.speed==1?' selected':''}>Real time</option><option value="60"${S.speed==60?' selected':''}>1 s = 1 min</option><option value="300"${S.speed==300?' selected':''}>1 s = 5 min</option></select><div style="margin-top:8px">Sample data, nothing real is started.</div><div style="margin-top:4px">API and security concept are prepared.</div><a href="#" class="about" data-a="intro">About this simulation</a><a href="#" class="about" data-a="tour">Guided tour</a><a href="#" class="about" data-a="reset">Reset simulation</a>${isApp()?'<a href="#" class="about" data-a="exit">Exit app</a>':''}${INST.ev||INST.ios?'<a href="#" class="about" data-a="install">Install as app</a>':INST.ext?`<a class="about" href="${APPURL}" target="_blank" rel="noopener">Install as app<span aria-hidden="true"> ↗</span></a>`:''}</div>`}
 
 /* ---------- common parts ---------- */
-const header=t=>`<div class="trstrip"><span class="langw hdr">${GLOBE}${langBtn()}</span>${modeBtn()}${chatBtn()}${aboutBtn()}</div><div class="bar"><h1>${t}</h1><button class="ctlbar" data-a="ctl" aria-expanded="${!!S.ctl}" aria-controls="ctl" title="Provider, location and login">${pv('AWS',1)}<span class="mono">${S.loc}</span><span class="st ${loggedIn()?'ok':'ba'}">${loggedIn()?'Login valid · '+dur(S.login):'Not logged in'}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ctl${S.ctl?' open':''}" id="ctl">
-  <label><span class="plt">Provider</span> ${pickBtn('provider')}</label>
+const header=t=>`<div class="trstrip"><span class="langw hdr">${GLOBE}${langBtn()}</span>${modeBtn()}${chatBtn()}${aboutBtn()}</div><div class="bar"><h1>${t}</h1><button class="ctlbar" data-a="ctl" aria-expanded="${!!S.ctl}" aria-controls="ctl" title="Provider, location and login">${pv('AWS',1)}<span class="mono">${S.loc}</span><span class="st ${loggedIn()?'ok':'ba'}">${loginTxt()}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ctl${S.ctl?' open':''}" id="ctl">
+  <label><span>Provider</span> ${pickBtn('provider')}</label>
   <label>Location ${regionSelect()}</label>
-  <a href="#session" class="chip ${loggedIn()?'ok':'ba'}">${loggedIn()?'Login valid · '+dur(S.login):'Not logged in'}</a></div></div>`;
-const needLogin=()=>loggedIn()?'':`<div class="banner ba">${geeko('thinking',say('Your AWS login has expired. <a href="#session">Log in again</a> to start or build anything.','Hmm, your AWS login has expired. <a href="#session">Log in again</a> and we are back in business.'))}</div>`;
+  <a href="#logins" class="chip ${loggedIn()?'ok':'ba'}">${loginTxt()}${clAll().filter(k=>k!=='AWS').map(k=>pv(k)).join('')}</a></div></div>`;
+const needLogin=()=>loggedIn()?'':`<div class="banner ba">${geeko('thinking',say('Your AWS login has expired. <a href="#logins">Log in again</a> to start or build anything.','Hmm, your AWS login has expired. <a href="#logins">Log in again</a> and we are back in business.'))}</div>`;
 function logPanel(j,full){const L=lab(j.lab);
   return `<section class="log" data-j="${j.id}" aria-label="Job log"><div class="hd"><div class="row" style="flex-wrap:nowrap;gap:10px">${P()&&j.st==='running'?'<img class="gks" src="assets/geeko-laptop.png" alt="">':''}<div><b>${esc(j.title)} · ${esc(L.name)}</b><br><span>job ${j.id} · started ${clockStr(j.start)} · ${j.st==='running'?dur(S.clock-j.start)+' · step '+(j.i+1)+' / '+j.steps.length:j.st}</span></div></div>
   ${j.st==='running'?`<button class="btn sm dan" data-a="cancel" data-id="${j.id}">Cancel</button>`:''}</div>
@@ -794,20 +797,57 @@ function labCard(id){const L=lab(id),st=labState(id),j=activeJob(id),sb=st.sb;
 function jobsTable(list){return `<div class="scroll"><table class="mc mj"><thead><tr><th>Job</th><th>Lab</th><th>Duration</th><th>State</th></tr></thead><tbody>${list.map(j=>`<tr><td><button class="lnk" data-a="openJob" data-id="${j.id}">${esc(j.title)}</button></td><td>${esc(lab(j.lab).name)}</td><td class="mono">${dur((j.end??S.clock)-j.start)}</td><td><span class="tag ${j.st==='running'?'wa':j.st==='done'?'ok':'ba'}">${j.st==='running'?'Running':j.st==='done'?'Done':'Cancelled'}</span></td></tr>`).join('')}</tbody></table></div>`}
 
 /* ---------- session ---------- */
-function vSession(){return header('Session')+`<div class="two">
-  <section class="card">${art('session')}${P()&&loggedIn()?geeko('thumbs','<h2>'+pv('AWS',1)+' AWS login</h2><span class="note">You are good to go.</span>'):'<h2>'+pv('AWS',1)+' AWS login</h2>'}
-   <div class="kv"><span>Account</span><span class="mono">1234-5678-9012</span><span>Profile</span><span class="mono">rodeo-admin</span><span>Region</span><span>${S.loc}</span><span>Status</span><span>${loggedIn()?'valid for '+dur(S.login):'expired'}</span></div>
-   ${S.sso?`<div class="banner ok">Visit <b class="mono">device.sso.eu-central-1.amazonaws.com</b> on any device and enter the code<div class="mono" style="font-size:28px;margin:8px 0">WXQD-KMTB</div>${S.sso==='waiting'?'Waiting for your approval…':''}</div>
-     <div class="row"><button class="btn sm" data-a="copy" data-v="WXQD-KMTB">Copy code</button>${S.sso==='code'?'<button class="btn pri" data-a="ssoApprove">I approved it</button>':''}<button class="btn sm" data-a="ssoCancel">Cancel</button></div>`
-   :`<div class="row"><button class="btn pri" data-a="sso">${loggedIn()?'Renew login':'Log in with AWS SSO'}</button>${loggedIn()?'<button class="btn" data-a="logout">Log out</button>':''}</div>`}
-   <p class="note">Device login: the code works from your phone too, nothing to install.</p>
-   <div class="provs">${Object.keys(PROV).map(k=>`<div class="prov ${k==='AWS'?'':'later'}">${pv(k,1)}<div>${PROV[k][1]}<small>${k==='AWS'?'active':'planned · own login here'}</small></div></div>`).join('')}</div></section>
-  <section class="card">${art('system')}<h2>This installation</h2><div class="kv"><span>Mode</span><span>${esc(MODES.find(m=>m[0]===S.mode)[1])}</span><span>Version</span><span class="mono">suse-labs 0.9.0</span><span>Labs</span><span>${allLabs().length}</span><span>Operator</span><span>one person per installation</span></div><a href="#system">System settings</a></section>
-  <section class="card"><h2>Budget alarm ${tag('budget')}</h2><div class="kv bkv"><label for="budamt">Monthly budget</label><span class="bin"><input class="in" id="budamt" type="number" min="10" step="10" inputmode="numeric" value="${bud().amt}" data-c="budAmt"><span>$</span></span>
-   <label for="budwarn">Warn at</label><span><select class="in" id="budwarn" data-c="budWarn">${[50,80,100].map(v=>`<option value="${v}"${bud().warn===v?' selected':''}>${v} %</option>`).join('')}</select></span>
-   <span>Mail to</span><span>your SUSE address</span><span>Spent so far</span><span>${money(S.month)} · ${budPct()} % of the budget</span></div>
-   <div class="prog bud${budPct()>=bud().warn?' wa':''}" aria-hidden="true"><i style="width:${Math.min(100,budPct())}%"></i></div>
-   <p class="note">Set up as an AWS budget in your account. It only warns: the dead-man switch is what stops sandboxes.</p></section></div>`}
+/* one place for all logins: clouds (several at the same time), local KVM, SUSE and registries. The values are samples, nothing leaves the page */
+const VS=()=>S.vault||(S.vault={scc:1,sccorg:1,appco:1,obs:1,gh:0,hub:0}),CL=()=>S.cl||(S.cl={});
+const VK={'AppCo token':'appco','SCC registration code':'scc','SCC registration code (optional)':'scc','SUSE Observability licence':'obs','Docker Hub token':'hub'};
+const credOn=(st,c)=>VK[c]?VS()[VK[c]]:st.cred[c];
+const clOn=k=>k==='AWS'?loggedIn():CL()[k]?.st==='on',clAll=()=>['AWS','GCP','Azure'].filter(clOn);
+const loginTxt=()=>!loggedIn()?'Not logged in':S.awsKey?'Access key in use':'Login valid · '+dur(S.login);
+/* per cloud and way: fields [key, label, sample, secret], then how long the login lasts */
+const CLF={
+ AWS:{sso:[[['url','Start URL','https://example.awsapps.com/start'],['id','Account ID','1234-5678-9012'],['role','Role','rodeo-admin']],'Renews itself until the session of your company ends, after 90 days at the latest.'],
+  key:[[['id','Account ID','1234-5678-9012'],['ak','Access key ID','sample-key-id'],['sk','Secret access key','sample',1]],'No end date. Replace the key regularly.']},
+ GCP:{sso:[[['id','Project ID','suse-labs-sample']],'Renews itself until the session length set by your company ends.'],
+  key:[[['id','Project ID','suse-labs-sample'],['sk','Service account key (JSON)','sample',1]],'No end date by default. Many companies block these keys.']},
+ Azure:{sso:[[['ten','Tenant ID','example.onmicrosoft.com'],['id','Subscription ID','00000000-1111-2222']],'Renews itself as long as you use it at least every 90 days. Company rules may ask earlier.'],
+  key:[[['ten','Tenant ID','example.onmicrosoft.com'],['id','Subscription ID','00000000-1111-2222'],['ak','Application ID','sample-app-id'],['sk','Client secret','sample',1]],'Valid until the end date of the secret.']},
+ KVM:{sso:[[['id','Connection','qemu:///system']],'No login needed. Another computer is reached with your SSH key: qemu+ssh://you@host/system']}};
+const CLN={AWS:'Account',GCP:'Project',Azure:'Subscription',KVM:'Connection'},CLB={AWS:'Log in with AWS SSO',GCP:'Log in with Google',Azure:'Log in with Microsoft',KVM:'Connect'};
+const VAULT=[
+ ['scc','SCC registration code','os-suse',[['sk','Registration code','sample',1]],'Registers SUSE Linux and the products in the labs.','Valid as long as the subscription.'],
+ ['sccorg','SCC organization credentials','os-suse',[['id','User name','SCC-sample'],['sk','Password','sample',1]],'For registry.suse.com and the update mirrors.','Valid until they are changed in the SCC.'],
+ ['appco','SUSE Application Collection','os-suse',[['id','User name','sample-user'],['sk','Access token','sample',1]],'Container images and Helm charts for the labs.','The documentation names no end date. A service account does not depend on one person.'],
+ ['obs','SUSE Observability licence','os-suse',[['sk','Licence key','sample',1]],'For the observability chapters.','Valid until the licence ends.'],
+ ['gh','GitHub','',[['sk','Access token','sample',1]],'For private lab repositories. Read access is enough.','Up to one year or without an end date, depending on the rules of the organization.'],
+ ['hub','Docker Hub','',[['id','User name','sample-user'],['sk','Access token','sample',1]],'Raises the pull limit while images are built.','With or without an end date, chosen when the token is created.']];
+const clFields=(F)=>`<div class="lgf">${F.map(x=>`<label for="clf-${x[0]}">${x[1]}</label><input class="in" id="clf-${x[0]}" data-v="${x[0]}"${x[3]?' type="password"':''} autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(S.clv?.[x[0]]||'')}">`).join('')}</div>
+   <p class="note" style="margin:0">Simulation: please do not enter real values. <button class="lnk" data-a="clSample">Fill in sample values</button></p>`;
+function clForm(k){const w=S.clv.way||'sso',key=CLF[k].key;
+  return `<div class="lgb">${key?`<div class="radio" role="radiogroup" aria-label="Way to sign in"><label><input type="radio" name="clway" value="sso" data-c="clWay"${w==='sso'?' checked':''}> <span>Browser login<small>recommended, nothing secret to copy</small></span></label><label><input type="radio" name="clway" value="key" data-c="clWay"${w==='key'?' checked':''}> <span>Key for permanent use<small>no new login, but a secret that must be protected</small></span></label></div>`:''}
+   ${clFields(CLF[k][w][0])}<p class="note" style="margin:0">${CLF[k][w][1]}</p>
+   ${key&&w==='sso'?'<p class="note" style="margin:0">SUSE employees: open the cloud in the SUSE ID portal once and copy these values. After that you only confirm the login.</p>':''}
+   <div class="row"><button class="btn pri" data-a="clSave" data-k="${k}">${w==='key'?'Save':CLB[k]}</button><button class="btn" data-a="clClose">Cancel</button></div></div>`}
+function clCode(k){const c=k==='AWS'?S.sso:CL()[k].st,A_=k==='AWS',code=A_?'WXQD-KMTB':'FJ7K-QP2M',url={AWS:'device.sso.eu-central-1.amazonaws.com',GCP:'google.com/device',Azure:'microsoft.com/devicelogin'}[k];
+  return `<div class="lgb"><div class="banner ok">Visit <b class="mono">${url}</b> on any device and enter the code<div class="mono" style="font-size:28px;margin:8px 0">${code}</div>${c==='waiting'?'Waiting for your approval…':''}</div>
+   <div class="row"><button class="btn sm" data-a="copy" data-v="${code}">Copy code</button>${c==='code'?`<button class="btn pri" data-a="${A_?'ssoApprove':'clApprove'}" data-k="${k}">I approved it</button>`:''}<button class="btn sm" data-a="${A_?'ssoCancel':'clOut'}" data-k="${k}">Cancel</button></div></div>`}
+function clCard(k){const aws=k==='AWS',c=CL()[k],on=clOn(k),pend=aws?S.sso:c&&c.st!=='on',way=aws?(S.awsKey?'key':'sso'):c?.way||'sso',kvm=k==='KVM';
+  const st=on?(aws&&!S.awsKey?'valid for '+dur(S.login):kvm?'connected':'signed in'):'expired';
+  return `<div class="lgi"><div class="row sp"><span class="lgn">${pv(k,1)}<b>${PROV[k][1]}</b>${aws||!on?'':'<span class="soon">planned</span>'}</span>${on||aws?`<span class="tag ${on?'ok':'ba'}">${st}</span>`:'<span class="soon">planned</span>'}</div>
+  ${on?`<div class="kv"><span>${CLN[k]}</span><span class="mono">${esc(aws?S.awsId||'1234-5678-9012':c.id)}</span>${aws?`<span>Region</span><span>${S.loc}</span>`:''}${kvm?'':`<span>Way to sign in</span><span>${way==='key'?'Key for permanent use':'Browser login'}</span>`}<span>${kvm?'Login':'Lasts'}</span><span>${CLF[k][way][1]}</span></div>`:''}
+  ${pend?clCode(k):S.clf===k?clForm(k):`<div class="row">${aws&&!S.awsKey?`<button class="btn${on?'':' pri'}" data-a="sso">${on?'Renew login':'Log in with AWS SSO'}</button>`:''}<button class="btn" data-a="clOpen" data-k="${k}" aria-label="${on?'Change':'Set up'}: ${PROV[k][1]}">${on||aws?'Change':'Set up'}</button>${on?`<button class="btn" data-a="${aws?'logout':'clOut'}" data-k="${k}" aria-label="${kvm?'Disconnect':'Log out'}: ${PROV[k][1]}">${kvm?'Disconnect':'Log out'}</button>`:''}</div>`}</div>`}
+function vLogins(){const n=clAll().length,V=VS();
+  return header('Logins and credentials')+planned('logins')+`<div class="two">
+  <section class="card">${art('session')}${P()&&loggedIn()?geeko('thumbs','<h2>Clouds and local KVM</h2><span class="note">You are good to go.</span>'):'<h2>Clouds and local KVM</h2>'}
+   <div class="row lgm"><span class="lgs" aria-hidden="true">${['AWS','GCP','Azure'].map(k=>`<i class="${clOn(k)?'':'off'}">${pv(k,1)}</i>`).join('')}</span><b>Signed in to ${n} of 3 clouds</b></div>
+   <p class="note" style="margin:0">Every cloud has its own login, so you can be signed in to several at the same time. A lab stays in the cloud in which it was started.</p>
+   ${['AWS','GCP','Azure','KVM'].map(clCard).join('')}</section>
+  <section class="card"><h2>SUSE and registries</h2><p class="note" style="margin:0">Enter them once, all labs use them. The browser only ever sees set or missing.</p>
+   ${VAULT.map(v=>`<div class="lgi"><div class="row sp"><span class="lgn">${v[2]?LG(v[2]+'.svg'):''}<b>${v[1]}</b></span><span class="tag ${V[v[0]]?'ok':'ne'}">${V[v[0]]?'set':'missing'}</span></div>
+    <div class="usub">${v[4]}<br><span>${v[5]}</span></div>
+    ${S.clf===v[0]?`<div class="lgb">${clFields(v[3])}<div class="row"><button class="btn pri" data-a="vSave" data-k="${v[0]}">Save</button><button class="btn" data-a="clClose">Cancel</button></div></div>`:`<div class="row"><button class="btn sm" data-a="clOpen" data-k="${v[0]}" aria-label="${V[v[0]]?'Replace':'Set'}: ${v[1]}">${V[v[0]]?'Replace':'Set'}</button>${V[v[0]]?`<button class="btn sm" data-a="vDel" data-k="${v[0]}" aria-label="Remove: ${v[1]}">Remove</button>`:''}</div>`}</div>`).join('')}</section>
+  <section class="card"><h2>Where the credentials are kept</h2><div class="radio" role="radiogroup" aria-label="Where the credentials are kept">${[['file','In a file on the lab VM','only your user can read it (mode 600)'],['enc','Encrypted on the lab VM','the console asks for a passphrase after each start'],['mem','Not stored','only until the console stops']].map(x=>`<label><input type="radio" name="vkeep" value="${x[0]}" data-c="vkeep"${(S.vkeep||'file')===x[0]?' checked':''}> <span>${x[1]}<small>${x[2]}</small></span></label>`).join('')}</div>
+   <p class="note" style="margin:0">Browser logins are kept and renewed by the tools of the clouds (aws, gcloud, az). The console only shows their state.</p>
+   <p class="note" style="margin:0">The console never asks for the password of your SUSE ID, Google, Microsoft or GitHub account.</p></section></div>`}
 
 /* ---------- lab page ---------- */
 function vLab(id){const L=lab(id),st=labState(id);if(!L)return '<p>Unknown lab.</p>';
@@ -910,9 +950,9 @@ function schema(id,L,st){const j=activeJob(id),sb=st.sb,s=j?.kind==='destroy'?'r
 function tInfra(id,L,st){const run=st.sb?.st==='running';
   return schema(id,L,st)+`<div class="two"><section class="card"><h2>Instances</h2><div class="scroll"><table class="mc mi"><thead><tr><th>Role</th><th>Instance type</th><th>Private IP</th><th>State</th></tr></thead><tbody>${L.inst.map(i=>`<tr><td>${i[0]}</td><td class="mono">${i[1]}</td><td class="mono">${i[2]}</td><td><span class="tag ${run?'ok':'ne'}">${run?'running':'none'}</span></td></tr>`).join('')}</tbody></table></div></section>
   <section class="card"><h2>Network and costs</h2><div class="kv"><span>Security group</span><span>${L.open?'SSH, web and NodePorts open to everyone':'SSH and UIs from your IP only'}</span>${plOf(id)==='yes'?`<span>Player port</span><span class="mono">${playerPort(L)}</span>`:''}<span>Dead-man switch</span><span>shutdown → terminate + alarm</span><span>Tags</span><span class="mono">suse-labs:owner, :lab, :customer, :expires, :run</span><span>Cost</span><span>${money(L.rate)} / h · ${money(L.rate*24)} / day</span></div></section></div>`}
-function tCred(id,L,st){return `<section class="card"><h2>Credentials</h2><p class="note">Values are written to the lab's files with mode 600. The browser only ever sees set or missing.</p>
-  ${L.creds.map(c=>`<div class="row sp" style="padding:10px 0;border-bottom:1px solid var(--soft)"><span>${esc(c)}</span><div class="row"><span class="tag ${st.cred[c]?'ok':'ba'}">${st.cred[c]?'set':'missing'}</span>
-  ${S.credEdit===id+c?`<label class="row" style="gap:6px"><span class="sr" style="position:absolute;left:-9999px">${esc(c)}</span><input class="in" type="password" id="credval" autocomplete="off" style="width:200px"></label><button class="btn sm pri" data-a="credSave" data-id="${id}" data-c="${esc(c)}">Save</button>`:`<button class="btn sm" data-a="credEdit" data-id="${id}" data-c="${esc(c)}">${st.cred[c]?'Replace':'Set'}</button>`}</div></div>`).join('')}</section>`}
+function tCred(id,L,st){return `<section class="card"><h2>Credentials</h2><p class="note">Values are written to the lab's files with mode 600. The browser only ever sees set or missing.</p><p class="note" style="margin:0">Shared values apply to all labs. <a href="#logins">All logins and credentials</a></p>
+  ${L.creds.map(c=>`<div class="row sp" style="padding:10px 0;border-bottom:1px solid var(--soft)"><span>${esc(c)}</span><div class="row"><span class="tag ${credOn(st,c)?'ok':'ba'}">${credOn(st,c)?'set':'missing'}</span>
+  ${S.credEdit===id+c?`<label class="row" style="gap:6px"><span class="sr" style="position:absolute;left:-9999px">${esc(c)}</span><input class="in" type="password" id="credval" autocomplete="off" style="width:200px"></label><button class="btn sm pri" data-a="credSave" data-id="${id}" data-c="${esc(c)}">Save</button>`:`<button class="btn sm" data-a="credEdit" data-id="${id}" data-c="${esc(c)}">${credOn(st,c)?'Replace':'Set'}</button>`}</div></div>`).join('')}</section>`}
 function tScen(id,L,st){const run=st.sb?.st==='running';const fit=SCEN.filter(s=>s[1].includes(id)||(id.startsWith('custom')&&s[1].includes('rancher')));
   return planned('scen')+`<section class="card"><h2>Scenarios for this lab</h2><p class="note">Chapters to replay, added to a running lab without a new deployment.</p>
   ${fit.length?fit.map(s=>scItem(s,st.scen.includes(s[0])?'<span class="tag ok">added</span>':`<button class="btn sm" data-a="addScen" data-id="${id}" data-v="${esc(s[0])}" aria-label="Add to lab: ${esc(s[0])}"${run?'':' disabled'}>Add to lab</button>`)).join(''):'<p class="note">No scenario fits this lab yet.</p>'}<p style="margin:0"><a href="#scenarios">All scenarios</a></p>
@@ -1120,7 +1160,7 @@ function cAsk(k,free){const C=CS();if(C.busy)return;C.msgs.push(free!=null?{r:'u
 const cEsc=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>');
 function cExtra(m){let h='';
   if(m.card){const c=m.card,L=labState('mlm'),imgOK=Object.values(L.img).every(v=>v==='OK');
-    const why=c.st!=='open'?'':L.sb?'The MLM Lab is already running.':!loggedIn()?'Log in to AWS first, under Session.':!imgOK?'An image is not ready. Build it under Images first.':activeJob('mlm')?'A job is already running for this lab.':'';
+    const why=c.st!=='open'?'':L.sb?'The MLM Lab is already running.':!loggedIn()?'Log in to AWS first, under Logins and credentials.':!imgOK?'An image is not ready. Build it under Images first.':activeJob('mlm')?'A job is already running for this lab.':'';
     h+=`<div class="ccard"><div><b>Start sandbox</b> <span translate="no">· MLM Lab</span></div><div class="kv"><span>Cost</span><span class="mono">${money(lab('mlm').rate)} / h</span><span>Dead-man switch</span><span class="mono">${c.ttl} h</span></div>
      ${c.st==='done'?'<p class="note" style="margin:0">Started. You can follow it under Jobs.</p>':c.st==='no'?'<p class="note" style="margin:0">Cancelled.</p>':`${why?`<p class="note" style="margin:0">${why}</p>`:''}<div class="row"><button class="btn sm pri" data-a="chatGo" data-m="${m.id}"${why?' disabled':''}>Confirm</button><button class="btn sm" data-a="chatNo" data-m="${m.id}">Cancel</button></div>`}</div>`}
   if(m.act==='iv')h+=`<div class="row"><button class="btn sm" data-a="lcIv" data-id="harvester">Open the interview</button></div>`;
@@ -1378,7 +1418,13 @@ function vSystem(){const m=MODES.find(x=>x[0]===S.mode),chk=activeJob('system','
    <div class="tagl" translate="no"><span>suse-labs:owner</span><span>suse-labs:lab</span><span>suse-labs:customer</span><span>suse-labs:expires</span><span>suse-labs:run</span></div>
    ${!S.orph?'<button class="btn" data-a="orphSearch">Search for orphaned resources</button>':S.orph.st==='search'?'<p><b>Searching…</b></p>':S.orph.items.length?`<div class="scroll deps"><table><thead><tr><th>Resource</th><th>Left over from</th><th>Cost per month</th></tr></thead><tbody>${S.orph.items.map(r=>`<tr><td>${r[0]}<div class="usub mono">${r[1]}</div></td><td>${r[2]}</td><td class="mono">${money(r[3])}</td></tr>`).join('')}</tbody></table></div>
    <div class="row sp"><b>${S.orph.items.length} resources, ${money(S.orph.items.reduce((a,r)=>a+r[3],0))} per month</b><button class="btn dan" data-a="orphAsk">Remove all</button></div>`:'<p class="uok">✓ Nothing left over. Every resource belongs to a running lab or a kept image.</p><button class="btn" data-a="orphSearch">Search again</button>'}
-   <span class="note">Only resources with your owner tag are listed. Resources of colleagues stay untouched.</span></section></div>`}
+   <span class="note">Only resources with your owner tag are listed. Resources of colleagues stay untouched.</span></section>
+  <section class="card">${art('system')}<h2>This installation</h2><div class="kv"><span>Mode</span><span>${esc(MODES.find(m=>m[0]===S.mode)[1])}</span><span>Version</span><span class="mono">suse-labs 0.9.0</span><span>Labs</span><span>${allLabs().length}</span><span>Operator</span><span>one person per installation</span></div></section>
+  <section class="card"><h2>Budget alarm ${tag('budget')}</h2><div class="kv bkv"><label for="budamt">Monthly budget</label><span class="bin"><input class="in" id="budamt" type="number" min="10" step="10" inputmode="numeric" value="${bud().amt}" data-c="budAmt"><span>$</span></span>
+   <label for="budwarn">Warn at</label><span><select class="in" id="budwarn" data-c="budWarn">${[50,80,100].map(v=>`<option value="${v}"${bud().warn===v?' selected':''}>${v} %</option>`).join('')}</select></span>
+   <span>Mail to</span><span>your SUSE address</span><span>Spent so far</span><span>${money(S.month)} · ${budPct()} % of the budget</span></div>
+   <div class="prog bud${budPct()>=bud().warn?' wa':''}" aria-hidden="true"><i style="width:${Math.min(100,budPct())}%"></i></div>
+   <p class="note">Set up as an AWS budget in your account. It only warns: the dead-man switch is what stops sandboxes.</p></section></div>`}
 
 /* ---------- lab player preview ---------- */
 const G='#30BA78',DK='#0C322C',MU='#5B6B66';
@@ -1499,8 +1545,10 @@ function pvToggle(v){PV.max=v;PV.hold=false;PV.sy=0;pvView('story');if(PV.node){
 
 /* ---------- render ---------- */
 let down=false;
-function render(){const r=location.hash.slice(1)||'overview';document.body.classList.toggle('playful',S.look==='playful');document.body.classList.toggle('technical',X());side();
-  let v;if(r==='session')v=vSession();else if(r==='composer')v=vComposer();else if(r==='fleet')v=vFleet();else if(r==='jobs')v=vJobs();else if(r==='system')v=vSystem();else if(r==='assistant')v=vAssist();else if(r==='scenarios')v=vScen();else if(r.startsWith('plan-'))v=vPlan(r.slice(5));else if(r.startsWith('lab-'))v=vLab(r.slice(4));else v=vOverview();
+/* '#session' is the old name of the page for logins */
+const route=()=>{const r=location.hash.slice(1)||'overview';return r==='session'?'logins':r};
+function render(){const r=route();document.body.classList.toggle('playful',S.look==='playful');document.body.classList.toggle('technical',X());side();
+  let v;if(r==='logins')v=vLogins();else if(r==='composer')v=vComposer();else if(r==='fleet')v=vFleet();else if(r==='jobs')v=vJobs();else if(r==='system')v=vSystem();else if(r==='assistant')v=vAssist();else if(r==='scenarios')v=vScen();else if(r.startsWith('plan-'))v=vPlan(r.slice(5));else if(r.startsWith('lab-'))v=vLab(r.slice(4));else v=vOverview();
   const ox=document.querySelector('.tabs')?.scrollLeft||0,tk=r+S.tab,keep=viewKeep();$('view').innerHTML=v;mcRoles();artPlace();viewBack(keep,render.tk===tk);const tb=document.querySelector('.tabs'),sel=tb?.querySelector('[aria-selected=true]');if(tb&&sel){if(tb.scrollWidth>tb.clientWidth)tb.scrollLeft=render.tk===tk?ox:Math.max(0,sel.offsetLeft-tb.offsetLeft-16);const more=()=>{tb.classList.toggle('ml',tb.scrollLeft>4);tb.classList.toggle('mr',tb.scrollLeft+tb.clientWidth<tb.scrollWidth-4)};more();tb.addEventListener('scroll',more,{passive:true})}render.tk=tk;pvPlace();modal();modeSync();dockRender();cAfter()}
 function mcRoles(){for(const t of document.querySelectorAll('#view .mc')){t.setAttribute('role','table');for(const [s,x] of [['thead,tbody','rowgroup'],['tr','row'],['th','columnheader'],['td','cell']])t.querySelectorAll(s).forEach(e=>e.setAttribute('role',x))}}
 const FOC='button,a,summary,input,select';
@@ -1549,9 +1597,17 @@ const A={
   toast:d=>{toast(d.v);return false},
   os:d=>{S.os=d.v},
   credEdit:d=>{S.credEdit=d.id+d.c},
-  credSave:d=>{const v=$('credval')?.value||'';if(!v){toast('Enter a value first');return false}labState(d.id).cred[d.c]=1;S.credEdit=null;toast(d.c+' saved (the value is not shown again)')},
+  credSave:d=>{const v=$('credval')?.value||'';if(!v){toast('Enter a value first');return false}if(VK[d.c])VS()[VK[d.c]]=1;else labState(d.id).cred[d.c]=1;S.credEdit=null;toast(d.c+': saved, the value is not shown again')},
   addScen:d=>{labState(d.id).scen.push(d.v);toast('Added to the lab player: '+d.v)},
-  sso:()=>{S.sso='code'},ssoApprove:()=>{S.sso='waiting';S.ssoT=0},ssoCancel:()=>{S.sso=null},logout:()=>{S.login=0;toast('Logged out')},
+  sso:()=>{S.sso='code'},ssoApprove:()=>{S.sso='waiting';S.ssoT=0},ssoCancel:()=>{S.sso=null},logout:()=>{S.login=0;S.awsKey=0;toast('Logged out')},
+  clOpen:d=>{S.clf=d.k;S.clv={}},clClose:()=>{S.clf=null;S.clv={}},
+  clSample:()=>{const k=S.clf,F=CLF[k]?CLF[k][S.clv.way||'sso'][0]:VAULT.find(v=>v[0]===k)[3];for(const x of F)S.clv[x[0]]=x[2]},
+  clSave:d=>{const k=d.k,w=S.clv.way||'sso',v=S.clv;if(CLF[k][w][0].some(x=>!(v[x[0]]||'').trim())){toast('Fill in all fields first');return false}
+    if(k==='AWS'){S.awsId=v.id;if(w==='key'){S.awsKey=1;S.login=480;S.sso=null}else S.sso='code'}else CL()[k]={way:w,id:v.id,st:w==='key'||k==='KVM'?'on':'code'};
+    if(w==='key'||k==='KVM')toast(PROV[k][1]+(k==='KVM'?': connected':': signed in'));S.clf=null;S.clv={}},
+  clApprove:d=>{CL()[d.k].st='waiting'},clOut:d=>{const on=clOn(d.k);delete CL()[d.k];if(on)toast(PROV[d.k][1]+(d.k==='KVM'?': disconnected':': logged out'))},
+  vSave:d=>{const v=VAULT.find(x=>x[0]===d.k);if(v[3].some(x=>!(S.clv[x[0]]||'').trim())){toast('Fill in all fields first');return false}VS()[d.k]=1;S.clf=null;S.clv={};toast(v[1]+': saved, the value is not shown again')},
+  vDel:d=>{VS()[d.k]=0;toast(VAULT.find(x=>x[0]===d.k)[1]+': removed')},
   exit:()=>{farewell();return false},
   sgrp:()=>{store.set('suse-labs-sim-planned',store.get('suse-labs-sim-planned')==='0'?'1':'0');side();document.querySelector('.sgb')?.focus({preventScroll:true});return false},
   openJob:d=>{S.jobView=+d.id;if(location.hash!=='#jobs'){PV.log=true;location.hash='jobs';return false}setTimeout(logShow,0)},
@@ -1613,11 +1669,12 @@ const A={
   mclose:()=>{S.modal=null;$('modal').innerHTML=''},
   mok:()=>{const M=S.modal;S.modal=null;$('modal').innerHTML='';A[M.act]?.(M)}
 };
-const C={look:v=>{S.look=v;store.set('suse-labs-sim-look',v)},budAmt:v=>{bud().amt=Math.max(10,Math.round(+v)||300);toast('Budget alarm saved')},budWarn:v=>{bud().warn=+v;toast('Budget alarm saved')},speed:v=>S.speed=+v,provider:v=>S.provider=v,loc:v=>switchLoc(v),ttl:v=>S.ttl=+v,life:v=>S.comp.life=v,clife:v=>S.comp.life=v,agents:v=>S.comp.agents=+v,n:v=>S.comp.n=+v,size:v=>S.comp.size=+v,res:v=>S.comp.res=v,
+const C={clWay:v=>{S.clv.way=v},vkeep:v=>{S.vkeep=v;toast('Setting saved')},look:v=>{S.look=v;store.set('suse-labs-sim-look',v)},budAmt:v=>{bud().amt=Math.max(10,Math.round(+v)||300);toast('Budget alarm saved')},budWarn:v=>{bud().warn=+v;toast('Budget alarm saved')},speed:v=>S.speed=+v,provider:v=>S.provider=v,loc:v=>switchLoc(v),ttl:v=>S.ttl=+v,life:v=>S.comp.life=v,clife:v=>S.comp.life=v,agents:v=>S.comp.agents=+v,n:v=>S.comp.n=+v,size:v=>S.comp.size=+v,res:v=>S.comp.res=v,
   flab:v=>S.fleet.lab=v,seats:v=>S.fleet.seats=+v,fttl:v=>S.fleet.ttl=+v,mode:v=>S.mode=v};
 document.addEventListener('click',e=>{if(!e.target.closest('#side')&&!e.target.closest('[data-a=menu]'))$('app').classList.remove('open');const el=e.target.closest('[data-a]');if(!el)return;const fn=A[el.dataset.a];if(!fn)return;
   if(el.tagName==='A'&&el.dataset.a!=='tab'&&el.dataset.a!=='loadRecipe')e.preventDefault();
   const res=fn(el.dataset);if(!['menu','sgrp'].includes(el.dataset.a))$('app').classList.remove('open');if(res!==false)render()});
+document.addEventListener('input',e=>{const k=e.target.dataset?.v;if(k&&e.target.id.startsWith('clf-')&&S.clv)S.clv[k]=e.target.value});
 document.addEventListener('change',e=>{const el=e.target;const k=el.dataset.c;if(!k)return;
   if(C[k])C[k](el.value);else if(k==='prod'){S.comp.prod[el.dataset.k]=el.checked?1:0;if(el.dataset.k==='smlm'&&!el.checked)S.comp.prod.proxy=0}
   else if(['down','qd','trento','pause'].includes(k))S.comp[k]=el.checked;else if(k==='name')S.comp.name=el.value;else if(k==='dom')S.fleet.domain=el.value;else if(k==='chatSrc')CS().src=el.value;
@@ -1742,7 +1799,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-24h',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-25a',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
@@ -1789,7 +1846,7 @@ function closeAbout(){$('about')?.remove()}
 function closeIntro(){$('intro')?.remove();store.set('suse-labs-sim-intro','1')}
 
 /* ---------- guided tour ---------- */
-const TSTEPS=[['overview',null,'.grid.tot','wave'],['session',null,'.two>.card','thinking'],['lab-rancher','images','.two>.card','coffee'],['lab-rancher','sandbox','.two>.card','laptop'],['lab-harvester','access','.pvcard','amazed'],['jobs',null,'.log','coffee'],['composer',null,'.opt.bun','thinking',1],['fleet',null,'.two>.card','jump',1],['assistant',null,'.chwrap>.card','amazed',1],['assistant',null,'.chwrap>.hwc','thinking',1],['assistant',null,'@.chatb','laptop',1]];
+const TSTEPS=[['overview',null,'.grid.tot','wave'],['logins',null,'.two>.card','thinking'],['lab-rancher','images','.two>.card','coffee'],['lab-rancher','sandbox','.two>.card','laptop'],['lab-harvester','access','.pvcard','amazed'],['jobs',null,'.log','coffee'],['composer',null,'.opt.bun','thinking',1],['fleet',null,'.two>.card','jump',1],['assistant',null,'.chwrap>.card','amazed',1],['assistant',null,'.chwrap>.hwc','thinking',1],['assistant',null,'@.chatb','laptop',1]];
 const TOUR=SIM_PICK('tour');
 const TR={on:false,i:0,t:null};
 function tourStart(){if($('intro'))closeIntro();if(PV.max)pvToggle(false);S.modal=null;$('modal').innerHTML='';$('app').classList.remove('open');TR.on=true;TR.from=document.activeElement;document.body.classList.add('touring');
