@@ -247,8 +247,9 @@ nav.side a .soon{margin-left:-4px;padding-left:6px;padding-right:6px;flex:none}
 .app>div{display:flex;flex-direction:column;min-height:100vh}.app>div>main{flex:1 0 auto}
 @media(min-width:1100px){.grid.tot{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:601px) and (max-width:1099px){.grid.tot{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stepn{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ctlbar{display:none}
-@media(max-width:600px){.ctlbar{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px;cursor:pointer;text-align:left}.ctlbar .mono{white-space:nowrap;flex:none}.ctlbar .st{margin-left:auto;padding:3px 9px;border-radius:12px;font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctlbar svg{flex:none;transition:transform .2s}.ctlbar[aria-expanded=true] svg{transform:rotate(180deg)}.ctl:not(.open){display:none}.playful .ctlbar{border-radius:22px}}
+@media(max-width:380px){.top{gap:3px!important;padding-left:8px!important;padding-right:8px!important}.top>img{height:21px!important}.top b{font-size:15px!important}.top .lbtn{gap:5px}}
+.ctlbar{display:none}.clp{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}.clp .chip b{font-weight:700}.clp .chip .mono{font-weight:400}.cls{display:flex;flex-wrap:wrap;gap:6px 14px;flex:1;min-width:0}.cle{display:inline-flex;align-items:center;gap:6px}.cle.ba{border-radius:8px;padding-right:8px}select.in.clr{min-height:40px;max-width:100%}
+@media(max-width:600px){.ctlbar{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px;cursor:pointer;text-align:left}.ctlbar .mono{white-space:nowrap;flex:none}.ctlbar .st{margin-left:auto;padding:3px 9px;border-radius:12px;font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctlbar svg{flex:none;transition:transform .2s}.ctlbar[aria-expanded=true] svg{transform:rotate(180deg)}.ctlbar:has(.cls){padding:10px 12px}.ctl .pkbtn{min-width:0;width:100%}.ctl label{min-width:0}.ctl .clp .chip{justify-content:flex-start;height:auto;flex-wrap:wrap;gap:4px 8px;padding:8px 14px}.clp .chip>span:last-child{margin-left:auto}.ctl:not(.open){display:none}.playful .ctlbar{border-radius:22px}}
 .tabs.mr{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 44px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 44px),#0000)}.tabs.ml{-webkit-mask:linear-gradient(90deg,#0000,#000 44px);mask:linear-gradient(90deg,#0000,#000 44px)}.tabs.ml.mr{-webkit-mask:linear-gradient(90deg,#0000,#000 44px calc(100% - 44px),#0000);mask:linear-gradient(90deg,#0000,#000 44px calc(100% - 44px),#0000)}
 .opt.bun{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.opt.bun button{display:flex;align-items:center;gap:10px;padding-left:10px}.opt.bun button[aria-pressed=true]{padding-left:9px}
 .bi{position:relative;flex:none;width:36px;height:36px;border-radius:9px;background:#fff;border:1px solid var(--line);color:#16623F;display:grid;place-items:center}.bi>img{width:24px;height:24px;object-fit:contain;display:block}.bi>svg{width:22px;height:22px}
@@ -761,10 +762,10 @@ function side(){const r=route();const cur=n=>r===n?' aria-current="page"':'';
   <div class="foot"><label for="look">Look</label><select id="look" data-c="look">${[['serious','Serious'],['playful','Playful'],['technical','Technical']].map(x=>`<option value="${x[0]}"${S.look===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><div style="height:10px"></div><label for="speed">Simulation speed</label><select id="speed" data-c="speed"><option value="1"${S.speed==1?' selected':''}>Real time</option><option value="60"${S.speed==60?' selected':''}>1 s = 1 min</option><option value="300"${S.speed==300?' selected':''}>1 s = 5 min</option></select><div style="margin-top:8px">Sample data, nothing real is started.</div><div style="margin-top:4px">API and security concept are prepared.</div><a href="#" class="about" data-a="intro">About this simulation</a><a href="#" class="about" data-a="tour">Guided tour</a><a href="#" class="about" data-a="reset">Reset simulation</a>${isApp()?'<a href="#" class="about" data-a="exit">Exit app</a>':''}${INST.ev||INST.ios?'<a href="#" class="about" data-a="install">Install as app</a>':INST.ext?`<a class="about" href="${APPURL}" target="_blank" rel="noopener">Install as app<span aria-hidden="true"> ↗</span></a>`:''}</div>`}
 
 /* ---------- common parts ---------- */
-const header=t=>`<div class="trstrip"><span class="langw hdr">${GLOBE}${langBtn()}</span>${modeBtn()}${chatBtn()}${aboutBtn()}</div><div class="bar"><h1>${t}</h1><button class="ctlbar" data-a="ctl" aria-expanded="${!!S.ctl}" aria-controls="ctl" title="Provider, location and login">${pv('AWS',1)}<span class="mono">${S.loc}</span><span class="st ${loggedIn()?'ok':'ba'}">${loginTxt()}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ctl${S.ctl?' open':''}" id="ctl">
-  <label><span>Provider</span> ${pickBtn('provider')}</label>
+const header=t=>`<div class="trstrip"><span class="langw hdr">${GLOBE}${langBtn()}</span>${modeBtn()}${chatBtn()}${aboutBtn()}</div><div class="bar"><h1>${t}</h1><button class="ctlbar" data-a="ctl" aria-expanded="${!!S.ctl}" aria-controls="ctl" title="Provider, location and login">${clMany()?`<span class="cls">${clPlaces().map(k=>`<span class="cle${clOn(k)?'':' ba'}">${pv(k)}${k==='KVM'?'<span>local</span>':`<span class="mono">${clLoc(k)}</span>`}${clOn(k)?'':'<span>expired</span>'}</span>`).join('')}</span>`:`${pv('AWS',1)}<span class="mono">${S.loc}</span><span class="st ${loggedIn()?'ok':'ba'}">${loginTxt()}</span>`}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ctl${S.ctl?' open':''}" id="ctl">
+  <label><span>${clMany()?'New labs in':'Provider'}</span> ${pickBtn('provider')}</label>
   <label>Location ${regionSelect()}</label>
-  <a href="#logins" class="chip ${loggedIn()?'ok':'ba'}">${loginTxt()}${clAll().filter(k=>k!=='AWS').map(k=>pv(k)).join('')}</a></div></div>`;
+  ${clMany()?`<div class="clp" role="group" aria-label="Signed in">${clPlaces().map(k=>`<a href="#logins" class="chip ${clOn(k)?'ok':'ba'}">${pv(k,1)}<b>${PROV[k][1]}</b>${k==='KVM'?'':`<span class="mono">${clLoc(k)}</span>`}<span>${k==='AWS'?loginTxt():k==='KVM'?'connected':'signed in'}</span></a>`).join('')}</div>`:`<a href="#logins" class="chip ${loggedIn()?'ok':'ba'}">${loginTxt()}</a>`}</div></div>`;
 const needLogin=()=>loggedIn()?'':`<div class="banner ba">${geeko('thinking',say('Your AWS login has expired. <a href="#logins">Log in again</a> to start or build anything.','Hmm, your AWS login has expired. <a href="#logins">Log in again</a> and we are back in business.'))}</div>`;
 function logPanel(j,full){const L=lab(j.lab);
   return `<section class="log" data-j="${j.id}" aria-label="Job log"><div class="hd"><div class="row" style="flex-wrap:nowrap;gap:10px">${P()&&j.st==='running'?'<img class="gks" src="assets/geeko-laptop.png" alt="">':''}<div><b>${esc(j.title)} · ${esc(L.name)}</b><br><span>job ${j.id} · started ${clockStr(j.start)} · ${j.st==='running'?dur(S.clock-j.start)+' · step '+(j.i+1)+' / '+j.steps.length:j.st}</span></div></div>
@@ -802,6 +803,9 @@ const VS=()=>S.vault||(S.vault={scc:1,sccorg:1,appco:1,obs:1,gh:0,hub:0}),CL=()=
 const VK={'AppCo token':'appco','SCC registration code':'scc','SCC registration code (optional)':'scc','SUSE Observability licence':'obs','Docker Hub token':'hub'};
 const credOn=(st,c)=>VK[c]?VS()[VK[c]]:st.cred[c];
 const clOn=k=>k==='AWS'?loggedIn():CL()[k]?.st==='on',clAll=()=>['AWS','GCP','Azure'].filter(clOn);
+/* where the user is signed in, for the bar on top: every provider with its own location. AWS always comes first, the labs start there today */
+const CLR={GCP:['europe-west3','europe-west1','europe-west4','europe-north1','us-central1','us-east4','asia-northeast1'],Azure:['germanywestcentral','westeurope','northeurope','swedencentral','eastus','westus3','japaneast']};
+const clLoc=k=>k==='AWS'?S.loc:(S.clr||{})[k]||CLR[k]?.[0],clPlaces=()=>['AWS',...['GCP','Azure','KVM'].filter(clOn)],clMany=()=>clPlaces().length>1;
 const loginTxt=()=>!loggedIn()?'Not logged in':S.awsKey?'Access key in use':'Login valid · '+dur(S.login);
 /* per cloud and way: fields [key, label, sample, secret], then how long the login lasts */
 const CLF={
@@ -833,7 +837,7 @@ function clCode(k){const c=k==='AWS'?S.sso:CL()[k].st,A_=k==='AWS',code=A_?'WXQD
 function clCard(k){const aws=k==='AWS',c=CL()[k],on=clOn(k),pend=aws?S.sso:c&&c.st!=='on',way=aws?(S.awsKey?'key':'sso'):c?.way||'sso',kvm=k==='KVM';
   const st=on?(aws&&!S.awsKey?'valid for '+dur(S.login):kvm?'connected':'signed in'):'expired';
   return `<div class="lgi"><div class="row sp"><span class="lgn">${pv(k,1)}<b>${PROV[k][1]}</b>${aws||!on?'':'<span class="soon">planned</span>'}</span>${on||aws?`<span class="tag ${on?'ok':'ba'}">${st}</span>`:'<span class="soon">planned</span>'}</div>
-  ${on?`<div class="kv"><span>${CLN[k]}</span><span class="mono">${esc(aws?S.awsId||'1234-5678-9012':c.id)}</span>${aws?`<span>Region</span><span>${S.loc}</span>`:''}${kvm?'':`<span>Way to sign in</span><span>${way==='key'?'Key for permanent use':'Browser login'}</span>`}<span>${kvm?'Login':'Lasts'}</span><span>${CLF[k][way][1]}</span></div>`:''}
+  ${on?`<div class="kv"><span>${CLN[k]}</span><span class="mono">${esc(aws?S.awsId||'1234-5678-9012':c.id)}</span>${kvm?'':`<span>Region</span><span>${aws?S.loc:`<select class="in clr" data-c="clr${k}" aria-label="Region: ${PROV[k][1]}">${CLR[k].map(r=>`<option${r===clLoc(k)?' selected':''}>${r}</option>`).join('')}</select>`}</span>`}${kvm?'':`<span>Way to sign in</span><span>${way==='key'?'Key for permanent use':'Browser login'}</span>`}<span>${kvm?'Login':'Lasts'}</span><span>${CLF[k][way][1]}</span></div>`:''}
   ${pend?clCode(k):S.clf===k?clForm(k):`<div class="row">${aws&&!S.awsKey?`<button class="btn${on?'':' pri'}" data-a="sso">${on?'Renew login':'Log in with AWS SSO'}</button>`:''}<button class="btn" data-a="clOpen" data-k="${k}" aria-label="${on?'Change':'Set up'}: ${PROV[k][1]}">${on||aws?'Change':'Set up'}</button>${on?`<button class="btn" data-a="${aws?'logout':'clOut'}" data-k="${k}" aria-label="${kvm?'Disconnect':'Log out'}: ${PROV[k][1]}">${kvm?'Disconnect':'Log out'}</button>`:''}</div>`}</div>`}
 function vLogins(){const n=clAll().length,V=VS();
   return header('Logins and credentials')+planned('logins')+`<div class="two">
@@ -1233,6 +1237,7 @@ const mMem=(eng,where)=>{const r=HW()[where];return r?(eng==='strata'?r.sfit||r.
 const mFits=(C,n)=>{const m=mMem(C.eng,C.where);return m==null||mInfo(C.eng,n)[1]<=m};
 function mPick(C){const L=mInst(C);if(!L.includes(C.model))C.model=L.find(n=>mFits(C,n))||L[0]||''}
 const mPulling=()=>S.jobs.find(j=>j.kind==='mpull'&&j.st==='running');
+const pOff=k=>clOn(k)?'labs planned':'planned';
 const PICKS={
  chatEng:{l:'Model engine',cur:()=>CS().eng,set:v=>{const C=CS();C.eng=v;C.pq=null;mPick(C)},
   opts:()=>[{v:'ollama',i:LG('llm-ollama.svg'),t:'Ollama'},{v:'strata',i:LG('llm-strata.svg'),t:'Strata',off:hwOk('strata',CS().where)?'':'not possible'},{v:'suseai',i:LG('os-suse.svg'),t:'SUSE AI cluster (Ollama or vLLM)',off:'planned'},
@@ -1246,7 +1251,7 @@ const PICKS={
  hwVm:{l:'Simulation: sample VM',cur:()=>HW().vsample||'vbox',set:v=>{HW().vsample=v},opts:()=>Object.entries(HWV).map(([k,v])=>({v:k,i:LG(HWVI[k],1),t:v.t}))},
  hwHost:{l:'Simulation: sample host',cur:()=>HW().sample||'780m',set:v=>{HW().sample=v},opts:()=>Object.entries(HWS).map(([k,v])=>({v:k,i:LG(HWSI[k],1),t:v.t}))},
  provider:{l:'Provider',cur:()=>'aws',set:()=>{},
-  opts:()=>[{v:'aws',i:pv('AWS',1),t:'AWS'},{v:'gcp',i:pv('GCP',1),t:'Google Cloud',off:'planned'},{v:'azure',i:pv('Azure',1),t:'Microsoft Azure',off:'planned'},{v:'kvm',i:pv('KVM',1),t:'Local KVM (libvirt)',off:'planned'}]}};
+  opts:()=>[{v:'aws',i:pv('AWS',1),t:'AWS'},{v:'gcp',i:pv('GCP',1),t:'Google Cloud',off:pOff('GCP')},{v:'azure',i:pv('Azure',1),t:'Microsoft Azure',off:pOff('Azure')},{v:'kvm',i:pv('KVM',1),t:'Local KVM (libvirt)',off:pOff('KVM')}]}};
 const PK={on:null};
 const CHEV='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 let pkN=0;function pickBtn(k,lab){const P=PICKS[k],O=P.opts(),o=O.find(x=>x.v===P.cur())||O[0],id='pkv'+(++pkN);return `<button type="button" class="in pkbtn" data-a="pick" data-k="${k}" aria-haspopup="menu" aria-expanded="${PK.on===k}"${lab?` aria-labelledby="${lab} ${id}"`:''}>${o.i}<span id="${id}">${o.t}</span>${CHEV}</button>`}
@@ -1669,7 +1674,7 @@ const A={
   mclose:()=>{S.modal=null;$('modal').innerHTML=''},
   mok:()=>{const M=S.modal;S.modal=null;$('modal').innerHTML='';A[M.act]?.(M)}
 };
-const C={clWay:v=>{S.clv.way=v},vkeep:v=>{S.vkeep=v;toast('Setting saved')},look:v=>{S.look=v;store.set('suse-labs-sim-look',v)},budAmt:v=>{bud().amt=Math.max(10,Math.round(+v)||300);toast('Budget alarm saved')},budWarn:v=>{bud().warn=+v;toast('Budget alarm saved')},speed:v=>S.speed=+v,provider:v=>S.provider=v,loc:v=>switchLoc(v),ttl:v=>S.ttl=+v,life:v=>S.comp.life=v,clife:v=>S.comp.life=v,agents:v=>S.comp.agents=+v,n:v=>S.comp.n=+v,size:v=>S.comp.size=+v,res:v=>S.comp.res=v,
+const clrSet=k=>v=>{(S.clr||(S.clr={}))[k]=v},C={clrGCP:clrSet('GCP'),clrAzure:clrSet('Azure'),clWay:v=>{S.clv.way=v},vkeep:v=>{S.vkeep=v;toast('Setting saved')},look:v=>{S.look=v;store.set('suse-labs-sim-look',v)},budAmt:v=>{bud().amt=Math.max(10,Math.round(+v)||300);toast('Budget alarm saved')},budWarn:v=>{bud().warn=+v;toast('Budget alarm saved')},speed:v=>S.speed=+v,provider:v=>S.provider=v,loc:v=>switchLoc(v),ttl:v=>S.ttl=+v,life:v=>S.comp.life=v,clife:v=>S.comp.life=v,agents:v=>S.comp.agents=+v,n:v=>S.comp.n=+v,size:v=>S.comp.size=+v,res:v=>S.comp.res=v,
   flab:v=>S.fleet.lab=v,seats:v=>S.fleet.seats=+v,fttl:v=>S.fleet.ttl=+v,mode:v=>S.mode=v};
 document.addEventListener('click',e=>{if(!e.target.closest('#side')&&!e.target.closest('[data-a=menu]'))$('app').classList.remove('open');const el=e.target.closest('[data-a]');if(!el)return;const fn=A[el.dataset.a];if(!fn)return;
   if(el.tagName==='A'&&el.dataset.a!=='tab'&&el.dataset.a!=='loadRecipe')e.preventDefault();
@@ -1799,7 +1804,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-25a',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-25b',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
