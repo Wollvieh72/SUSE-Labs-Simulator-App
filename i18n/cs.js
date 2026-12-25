@@ -309,6 +309,69 @@ SIM_LANG("cs", {
   "Compared with the last hardware check.": "Porovnáno s poslední kontrolou hardwaru.",
   "Compared with sample values: check the hardware first.": "Porovnáno s ukázkovými hodnotami: nejdřív zkontrolujte hardware.",
   "Labs on local KVM are still planned.": "Laby na lokálním KVM jsou zatím plánované.",
+  "Many seats of one lab for an event. Every participant gets a sandbox and a link of their own. AWS allows up to 20 seats per workshop.": "Mnoho míst jednoho labu pro akci. Každý účastník dostane vlastní sandbox a vlastní odkaz. AWS umožňuje až 20 míst na workshop.",
+  "Name": "Název",
+  "Small letters, digits and hyphens, starting with a letter.": "Malá písmena, číslice a pomlčky, na začátku písmeno.",
+  "All seats end together, counted from now. Four seats are built at a time, so start early enough.": "Všechna místa skončí společně, počítáno od teď. Staví se vždy čtyři místa najednou, začněte tedy včas.",
+  "Building time": "Doba stavby",
+  "A portal on which participants take a seat with a code comes later: it needs a domain in Route 53. Until then you hand out the links.": "Portál, na kterém si účastníci kódem zaberou místo, přijde později: potřebuje doménu v Route 53. Do té doby odkazy rozdáváte vy.",
+  "being built": "staví se",
+  "checks are red": "kontroly červené",
+  "failed": "selhalo",
+  "ended": "skončilo",
+  "being removed": "odstraňuje se",
+  "not removed": "neodstraněno",
+  "Paused": "Pozastaveno",
+  "Being removed": "Odstraňuje se",
+  "Workshop": "Workshop",
+  "No further seats are started.": "Další místa se nespouštějí.",
+  "Go on": "Pokračovat",
+  "{n} of {n} ready": "{n} z {n} připraveno",
+  "Participants": "Účastníci",
+  "can get in": "mají přístup",
+  "cannot get in yet": "zatím bez přístupu",
+  "Open access": "Otevřít přístup",
+  "Close access": "Zavřít přístup",
+  "Show links": "Zobrazit odkazy",
+  "Hide links": "Skrýt odkazy",
+  "Extend all seats": "Prodloužit všechna místa",
+  "Open access opens only the lab player for everyone, not SSH. Before that only your own address gets in.": "„Otevřít přístup“ zpřístupní všem jen přehrávač labu, ne SSH. Předtím se dostane dovnitř jen vaše vlastní adresa.",
+  "Remove unclaimed seats": "Odstranit nepřidělená místa",
+  "Links for the participants": "Odkazy pro účastníky",
+  "Copy all": "Kopírovat vše",
+  "Whoever has a link gets into that seat. Give everyone only their own.": "Kdo má odkaz, dostane se na dané místo. Dejte každému jen ten jeho.",
+  "Copy the link": "Kopírovat odkaz",
+  "no link yet": "zatím bez odkazu",
+  "Action": "Akce",
+  "Enter a name": "Zadat jméno",
+  "Build again": "Postavit znovu",
+  "Names stay on the lab VM and are deleted with the workshop.": "Jména zůstávají na lab VM a smažou se s workshopem.",
+  "The lab players are open for everyone": "Přehrávače labů jsou otevřené pro všechny",
+  "The lab players are closed again": "Přehrávače labů jsou zase zavřené",
+  "Remove this seat?": "Odstranit toto místo?",
+  "Remove the workshop?": "Odstranit workshop?",
+  "Its sandbox is deleted with everything the participant did in it.": "Sandbox se smaže se vším, co v něm účastník udělal.",
+  "Remove seat": "Odstranit místo",
+  "Remove unclaimed seats?": "Odstranit nepřidělená místa?",
+  "Removes every seat without a name.": "Odstraní všechna místa beze jména.",
+  "Removes every seat with everything the participants did.": "Odstraní všechna místa se vším, co účastníci udělali.",
+  "Workshop built, seats that failed": "Workshop postaven, místa s chybou",
+  "AWS has no free capacity for this instance type right now. Try again later or in another region.": "AWS teď nemá volnou kapacitu pro tento typ instance. Zkuste to později nebo v jiném regionu.",
+  "Checks the vCPU quota, the instance type, images, credentials and how long your login lasts. Nothing is created.": "Zkontroluje kvótu vCPU, typ instance, image, přihlašovací údaje a jak dlouho platí vaše přihlášení. Nic se nevytvoří.",
+  "vCPU quota": "Kvóta vCPU",
+  "not enough": "nestačí",
+  "The quota could not be read.": "Kvótu se nepodařilo zjistit.",
+  "{n} + {n} of {n} vCPU": "{n} + {n} z {n} vCPU",
+  "This workshop fits.": "Tento workshop se vejde.",
+  "It cannot be started like this.": "Takto ho nelze spustit.",
+  "Not extended": "Neprodlouženo",
+  "All checks are green": "Všechny kontroly jsou zelené",
+  "The workshop ends too soon. Extend it first.": "Workshop končí příliš brzy. Nejdřív ho prodlužte.",
+  "There is a workshop already. Remove it first.": "Workshop už existuje. Nejdřív ho odstraňte.",
+  "A workshop uses the images of this lab.": "Image tohoto labu používá workshop.",
+  "The instance type this lab needs is not offered in this region.": "Typ instance, který tento lab potřebuje, se v tomto regionu nenabízí.",
+  "Credentials of this lab are missing.": "Chybí přihlašovací údaje pro tento lab.",
+  "Only a seat that failed can be built again.": "Znovu postavit lze jen místo, které selhalo.",
   "Take over from the terminal menus": "Převzít z terminálových nabídek",
   "Found on the lab VM": "Nalezeno na lab VM",
   "not stored yet": "zatím neuloženo",
@@ -549,7 +612,7 @@ SIM_LANG("cs", {
   "install blocks": "nainstalovat bloky",
   "Planned · Logins and credentials": "Plánováno · Přihlášení a přístupové údaje",
   "Planned · Fleet": "Plánováno · Fleet",
-  "(roadmap project {n}). Workshops with many seats and a claim portal do not exist yet for these labs: today every lab starts one sandbox.": "(projekt roadmapy {n}). Workshopy s mnoha místy a portálem pro přidělování pro tyto laby zatím neexistují: dnes každý lab spouští jeden sandbox.",
+  "(roadmap project {n}). Building and removing the seats is written and works with simulated labs. The claim portal needs a domain and comes later.": "(projekt roadmapy {n}). Stavba a odstraňování míst jsou napsané a fungují se simulovanými laby. Portál pro přidělování míst potřebuje doménu a přijde později.",
   "Many seats of one lab for an event, with a claim portal. AWS allows up to {n} seats per workshop.": "Mnoho míst jednoho labu pro jednu akci, s portálem pro přidělování. AWS umožňuje až {n} míst na workshop.",
   "New workshop": "Nový workshop",
   "Seats:": "Místa:",
@@ -1420,8 +1483,12 @@ SIM_LANG("cs", {
     "Co právě běží, kolik to stojí za hodinu a kolik zatím stál tento měsíc. Hned pod tím jsou samotné laby."
    ],
    [
-    "Přihlásit se jednou",
-    "Jedno přihlášení k AWS platí pro všechny laby. Dostanete kód a potvrdíte ho na libovolném zařízení, třeba i v telefonu."
+    "Přihlášení k více cloudům",
+    "Každý cloud má vlastní přihlášení a aktivních jich může být několik najednou. Kód potvrdíte na libovolném zařízení, i na telefonu."
+   ],
+   [
+    "Přihlašovací údaje zadáte jen jednou",
+    "SCC, Application Collection, Docker Hub: jednou uloženo, používají je všechny laby. Co už znají terminálové nabídky, převezmete jedním klepnutím."
    ],
    [
     "Sestavit obrazy",
@@ -1436,28 +1503,48 @@ SIM_LANG("cs", {
     "Kapitoly, terminál a rozhraní produktu: celý lab v jedné kartě prohlížeče. Na počítači vedle sebe, na telefonu přepínáte mezi zobrazeními."
    ],
    [
+    "Prodloužit nebo vypnout",
+    "Má-li lab běžet déle, prodloužíte ho tady. Časovač je přímo na hostitelích a funguje, i když je tato konzole vypnutá."
+   ],
+   [
     "Úlohy běží dál",
     "Sestavení a spouštění běží na serveru. Prohlížeč můžete zavřít, log tu po návratu pořád bude."
    ],
    [
-    "Poskládat vlastní lab",
-    "Vyberete balíček a upravíte ho. Velikost a odhadované náklady se hned přepočítají."
+    "Naplánovat workshop",
+    "Vyberte lab a až 20 míst. Předběžná kontrola ukáže, zda stačí vaše kvóta, jak dlouho trvá stavba a kolik stojí."
    ],
    [
-    "Workshopy s mnoha místy",
-    "Jeden lab až pro 20 účastníků. Kontrola předem ukáže, zda vaše kvóta stačí."
+    "Každé místo se postaví samo",
+    "Vždy čtyři najednou. Když některé selže, postavíte znovu jen to jedno a ostatních se to nedotkne. Příkladem je místo 3."
+   ],
+   [
+    "Jeden odkaz na osobu",
+    "Otevřete přístup, rozdejte odkazy a je hotovo. Potom odstraníte prázdná místa nebo celý workshop najednou. Portál s kódem přijde později."
+   ],
+   [
+    "Zůstaňte aktuální",
+    "Konzole ukazuje, jaké máte verze a co je novějšího. Kdyby se po aktualizaci nespustila, sama se vrátí zpět."
+   ],
+   [
+    "Náklady pod kontrolou",
+    "Nastavíte měsíční rozpočet a včas dostanete varování. Vedle najdete zbytky po přerušených startech a odstraníte je."
+   ],
+   [
+    "Cloud, nebo vlastní počítač",
+    "Každý lab říká, co potřebuje. Kontrola hardwaru ukáže, zda by mohl běžet i na místním KVM. Plánují se laby Edge, Telco a AI Factory."
+   ],
+   [
+    "Sestavte si vlastní lab",
+    "Vyberete balíček a upravíte ho. Velikost i odhad nákladů se hned mění. Malé scénáře přibudou později jako kapitoly."
    ],
    [
     "Zeptejte se asistenta",
-    "Chat o vašich labech. Vyberete engine, Ollama nebo Strata, a kde poběží: ve VM labu nebo na vašem počítači, později také ve službě modelů vašeho cloudu nebo na clusteru SUSE AI. Nejprve si vše ověří svými nástroji a každou akci potvrzujete sami."
-   ],
-   [
-    "Zkontrolujte hardware",
-    "„Zkontrolovat hardware“ načte CPU, GPU a paměť na vašem počítači nebo ve VM labu, včetně GPU passthrough. Konzole pak doporučí engine a zašedí, co tam fungovat nemůže."
+    "Chat o vašich labech s místním modelem, Ollama nebo Strata. Nejdřív si věci vyhledá svými nástroji a každou akci potvrzujete vy."
    ],
    [
     "Chat na každé stránce",
-    "Jakmile projde kontrola připojení, toto tlačítko vpravo nahoře otevře chat vedle libovolné stránky: jako boční panel, plovoucí okno nebo na celou obrazovku. Na telefonu leží plovoucí okno přes spodní část obrazovky. Konverzace zůstává stejná."
+    "Toto tlačítko otevře chat vedle libovolné stránky: jako postranní panel, plovoucí okno nebo na celou obrazovku. Konverzace zůstává stejná."
    ]
   ]
  }

@@ -309,6 +309,69 @@ SIM_LANG("ja", {
   "Compared with the last hardware check.": "前回のハードウェアチェックとの比較です。",
   "Compared with sample values: check the hardware first.": "サンプル値との比較です：先にハードウェアを確認してください。",
   "Labs on local KVM are still planned.": "ローカル KVM 上のラボはまだ計画中です。",
+  "Many seats of one lab for an event. Every participant gets a sandbox and a link of their own. AWS allows up to 20 seats per workshop.": "イベント用に 1 つのラボを多数の席で提供します。参加者ごとに専用のサンドボックスとリンクがあります。AWS ではワークショップあたり最大 20 席です。",
+  "Name": "名前",
+  "Small letters, digits and hyphens, starting with a letter.": "小文字、数字、ハイフンのみ。先頭は文字にしてください。",
+  "All seats end together, counted from now. Four seats are built at a time, so start early enough.": "すべての席は今から数えて同時に終了します。4 席ずつ構築するため、早めに開始してください。",
+  "Building time": "構築時間",
+  "A portal on which participants take a seat with a code comes later: it needs a domain in Route 53. Until then you hand out the links.": "参加者がコードで席を取るポータルは後日提供します。Route 53 のドメインが必要です。それまではリンクを配布してください。",
+  "being built": "構築中",
+  "checks are red": "チェックに失敗",
+  "failed": "失敗",
+  "ended": "終了",
+  "being removed": "削除中",
+  "not removed": "削除できません",
+  "Paused": "一時停止",
+  "Being removed": "削除中",
+  "Workshop": "ワークショップ",
+  "No further seats are started.": "これ以上席は開始されません。",
+  "Go on": "続ける",
+  "{n} of {n} ready": "{n} / {n} 準備完了",
+  "Participants": "参加者",
+  "can get in": "アクセス可能",
+  "cannot get in yet": "まだアクセス不可",
+  "Open access": "アクセスを開放",
+  "Close access": "アクセスを閉じる",
+  "Show links": "リンクを表示",
+  "Hide links": "リンクを隠す",
+  "Extend all seats": "全席を延長",
+  "Open access opens only the lab player for everyone, not SSH. Before that only your own address gets in.": "「アクセスを開放」で全員に開放されるのはラボプレーヤーのみで、SSH は含まれません。それまではご自身のアドレスのみ接続できます。",
+  "Remove unclaimed seats": "未割り当ての席を削除",
+  "Links for the participants": "参加者用リンク",
+  "Copy all": "すべてコピー",
+  "Whoever has a link gets into that seat. Give everyone only their own.": "リンクを知っている人はその席に入れます。各自に本人のリンクだけを渡してください。",
+  "Copy the link": "リンクをコピー",
+  "no link yet": "リンクはまだありません",
+  "Action": "操作",
+  "Enter a name": "名前を入力",
+  "Build again": "再構築",
+  "Names stay on the lab VM and are deleted with the workshop.": "名前はラボ VM にのみ保存され、ワークショップと一緒に削除されます。",
+  "The lab players are open for everyone": "ラボプレーヤーを全員に開放しました",
+  "The lab players are closed again": "ラボプレーヤーを再び閉じました",
+  "Remove this seat?": "この席を削除しますか？",
+  "Remove the workshop?": "ワークショップを削除しますか？",
+  "Its sandbox is deleted with everything the participant did in it.": "サンドボックスは参加者の作業内容ごと削除されます。",
+  "Remove seat": "席を削除",
+  "Remove unclaimed seats?": "未割り当ての席を削除しますか？",
+  "Removes every seat without a name.": "名前のない席をすべて削除します。",
+  "Removes every seat with everything the participants did.": "参加者の作業内容ごと全席を削除します。",
+  "Workshop built, seats that failed": "ワークショップを構築しました。失敗した席",
+  "AWS has no free capacity for this instance type right now. Try again later or in another region.": "現在 AWS にはこのインスタンスタイプの空き容量がありません。後で、または別のリージョンで試してください。",
+  "Checks the vCPU quota, the instance type, images, credentials and how long your login lasts. Nothing is created.": "vCPU クォータ、インスタンスタイプ、イメージ、認証情報、ログインの残り時間を確認します。何も作成されません。",
+  "vCPU quota": "vCPU クォータ",
+  "not enough": "不足",
+  "The quota could not be read.": "クォータを取得できませんでした。",
+  "{n} + {n} of {n} vCPU": "{n} + {n} / {n} vCPU",
+  "This workshop fits.": "このワークショップは実行できます。",
+  "It cannot be started like this.": "この条件では開始できません。",
+  "Not extended": "延長できませんでした",
+  "All checks are green": "すべてのチェックに合格しました",
+  "The workshop ends too soon. Extend it first.": "ワークショップの終了が近すぎます。先に延長してください。",
+  "There is a workshop already. Remove it first.": "すでにワークショップがあります。先に削除してください。",
+  "A workshop uses the images of this lab.": "ワークショップがこのラボのイメージを使用しています。",
+  "The instance type this lab needs is not offered in this region.": "このラボに必要なインスタンスタイプは、このリージョンでは提供されていません。",
+  "Credentials of this lab are missing.": "このラボの認証情報がありません。",
+  "Only a seat that failed can be built again.": "再構築できるのは失敗した席のみです。",
   "Take over from the terminal menus": "ターミナルメニューから引き継ぐ",
   "Found on the lab VM": "ラボ VM で見つかったもの",
   "not stored yet": "未保存",
@@ -551,7 +614,7 @@ SIM_LANG("ja", {
   "install blocks": "ブロックをインストール",
   "Planned · Logins and credentials": "計画中 · ログインと認証情報",
   "Planned · Fleet": "計画中 · フリート",
-  "(roadmap project {n}). Workshops with many seats and a claim portal do not exist yet for these labs: today every lab starts one sandbox.": "（ロードマップ プロジェクト {n}）。多数の席と受け取りポータルを備えたワークショップは、これらのラボにはまだありません。現在は各ラボで 1 つのサンドボックスを起動します。",
+  "(roadmap project {n}). Building and removing the seats is written and works with simulated labs. The claim portal needs a domain and comes later.": "（ロードマップ プロジェクト {n}）。席の構築と削除は実装済みで、シミュレートしたラボで動作します。席を割り当てるポータルにはドメインが必要なため、後日提供します。",
   "Many seats of one lab for an event, with a claim portal. AWS allows up to {n} seats per workshop.": "イベント向けに同じラボを多数の席で用意し、受け取りポータルを提供します。AWS ではワークショップごとに最大 {n} 席です。",
   "New workshop": "新しいワークショップ",
   "Seats:": "席数：",
@@ -1425,8 +1488,12 @@ SIM_LANG("ja", {
     "稼働中のもの、1 時間あたりのコスト、今月のこれまでのコストを表示します。ラボはすぐ下にあります。"
    ],
    [
-    "ログインは 1 回だけ",
-    "1 回の AWS ログインですべてのラボを使えます。表示されたコードを、スマートフォンなど任意のデバイスで確認します。"
+    "複数のクラウドにログイン",
+    "クラウドごとにログインがあり、同時に複数を有効にできます。コードはスマートフォンを含むどの端末でも確認できます。"
+   ],
+   [
+    "認証情報の入力は一度だけ",
+    "SCC、Application Collection、Docker Hub を一度保存すれば、すべてのラボで使えます。ターミナルメニューが保存済みのものはワンタップで引き継げます。"
    ],
    [
     "イメージをビルド",
@@ -1441,28 +1508,48 @@ SIM_LANG("ja", {
     "章、ターミナル、製品 UI。ラボ全体が 1 つのブラウザータブに収まります。コンピューターでは並べて表示し、スマートフォンでは表示を切り替えます。"
    ],
    [
+    "延長またはオフ",
+    "ラボを長く使うときはここで延長します。タイマーはホスト自体にあり、このコンソールが停止していても動作します。"
+   ],
+   [
     "ジョブは動き続けます",
     "ビルドと起動はサーバー上で実行されます。ブラウザーを閉じても、戻ってきたときにログは残っています。"
    ],
    [
+    "ワークショップを計画する",
+    "ラボと最大 20 席を選びます。事前チェックで、クォータが足りるか、構築時間と費用がわかります。"
+   ],
+   [
+    "各席は自動で構築",
+    "4 席ずつ同時に構築します。失敗した席だけを再構築でき、ほかの席には影響しません。席 3 がその例です。"
+   ],
+   [
+    "1 人に 1 つのリンク",
+    "アクセスを開放し、リンクを配れば完了です。その後は空席だけ、またはワークショップ全体をまとめて削除できます。コード式のポータルは後日提供します。"
+   ],
+   [
+    "常に最新の状態に",
+    "コンソールは現在のバージョンと新しいバージョンを表示します。更新後に起動できない場合は自動で元に戻ります。"
+   ],
+   [
+    "費用を管理",
+    "月間予算を設定すると、適切なタイミングで警告されます。中断した起動の残りもここで見つけて削除できます。"
+   ],
+   [
+    "クラウドでも自分のコンピューターでも",
+    "各ラボに必要な条件が表示されます。ハードウェアチェックで、ローカル KVM でも動かせるかがわかります。Edge、Telco、AI Factory のラボも計画中です。"
+   ],
+   [
     "自分だけのラボを組み立てる",
-    "バンドルを選んで調整します。サイズと推定コストはすぐに更新されます。"
+    "バンドルを選んで調整します。サイズと見積もり費用はすぐに変わります。小さなシナリオは後日、章として追加されます。"
    ],
    [
-    "多数の席を備えたワークショップ",
-    "1 つのラボを最大 20 人で使えます。クォータが足りるかどうかは事前チェックで確認できます。"
+    "アシスタントに質問",
+    "ローカルモデル（Ollama または Strata）でラボについてチャットできます。まずツールで調べ、すべての操作はご自身で確認します。"
    ],
    [
-    "アシスタントに聞く",
-    "ラボについてのチャットです。エンジン（Ollama または Strata）と実行場所を選べます：ラボ VM かあなたのコンピューター、のちにクラウドのモデルサービスや SUSE AI クラスターも。まずツールで調べ、操作はすべてあなた自身が確認します。"
-   ],
-   [
-    "ハードウェアを確認",
-    "「ハードウェアを確認」は、あなたのコンピューターまたはラボ VM の CPU、GPU、メモリーを読み取ります（GPU パススルーを含む）。その後コンソールがエンジンを推奨し、動かない組み合わせをグレー表示にします。"
-   ],
-   [
-    "どのページからでもチャット",
-    "接続チェックが通ると、右上のこのボタンでどのページの横にもチャットを開けます：サイドパネル、フローティングウィンドウ、または全画面で。スマートフォンではフローティングウィンドウが画面の下部に重なります。会話はそのまま続きます。"
+    "どのページでもチャット",
+    "このボタンで、どのページの横にもチャットを開けます。サイドパネル、フローティングウィンドウ、全画面から選べ、会話はそのまま続きます。"
    ]
   ]
  }

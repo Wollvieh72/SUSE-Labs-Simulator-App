@@ -309,6 +309,69 @@ SIM_LANG("nl", {
   "Compared with the last hardware check.": "Vergeleken met de laatste hardwarecontrole.",
   "Compared with sample values: check the hardware first.": "Vergeleken met voorbeeldwaarden: controleer eerst de hardware.",
   "Labs on local KVM are still planned.": "Labs op lokale KVM zijn nog gepland.",
+  "Many seats of one lab for an event. Every participant gets a sandbox and a link of their own. AWS allows up to 20 seats per workshop.": "Veel plaatsen van één lab voor een evenement. Elke deelnemer krijgt een eigen sandbox en een eigen link. AWS staat tot 20 plaatsen per workshop toe.",
+  "Name": "Naam",
+  "Small letters, digits and hyphens, starting with a letter.": "Kleine letters, cijfers en koppeltekens, beginnend met een letter.",
+  "All seats end together, counted from now. Four seats are built at a time, so start early enough.": "Alle plaatsen eindigen tegelijk, gerekend vanaf nu. Er worden vier plaatsen tegelijk gebouwd, dus begin op tijd.",
+  "Building time": "Bouwtijd",
+  "A portal on which participants take a seat with a code comes later: it needs a domain in Route 53. Until then you hand out the links.": "Een portaal waarop deelnemers met een code een plaats nemen, komt later: het heeft een domein in Route 53 nodig. Tot dan deel je de links uit.",
+  "being built": "wordt gebouwd",
+  "checks are red": "controles rood",
+  "failed": "mislukt",
+  "ended": "afgelopen",
+  "being removed": "wordt verwijderd",
+  "not removed": "niet verwijderd",
+  "Paused": "Gepauzeerd",
+  "Being removed": "Wordt verwijderd",
+  "Workshop": "Workshop",
+  "No further seats are started.": "Er worden geen verdere plaatsen gestart.",
+  "Go on": "Doorgaan",
+  "{n} of {n} ready": "{n} van {n} klaar",
+  "Participants": "Deelnemers",
+  "can get in": "kunnen erin",
+  "cannot get in yet": "kunnen er nog niet in",
+  "Open access": "Toegang openen",
+  "Close access": "Toegang sluiten",
+  "Show links": "Links tonen",
+  "Hide links": "Links verbergen",
+  "Extend all seats": "Alle plaatsen verlengen",
+  "Open access opens only the lab player for everyone, not SSH. Before that only your own address gets in.": "\"Toegang openen\" opent alleen de labplayer voor iedereen, niet SSH. Daarvoor komt alleen je eigen adres erin.",
+  "Remove unclaimed seats": "Niet-toegewezen plaatsen verwijderen",
+  "Links for the participants": "Links voor de deelnemers",
+  "Copy all": "Alles kopiëren",
+  "Whoever has a link gets into that seat. Give everyone only their own.": "Wie een link heeft, komt op die plaats. Geef iedereen alleen de eigen link.",
+  "Copy the link": "Link kopiëren",
+  "no link yet": "nog geen link",
+  "Action": "Actie",
+  "Enter a name": "Naam invoeren",
+  "Build again": "Opnieuw bouwen",
+  "Names stay on the lab VM and are deleted with the workshop.": "Namen blijven op de lab-VM en worden met de workshop verwijderd.",
+  "The lab players are open for everyone": "De labplayers zijn voor iedereen open",
+  "The lab players are closed again": "De labplayers zijn weer gesloten",
+  "Remove this seat?": "Deze plaats verwijderen?",
+  "Remove the workshop?": "De workshop verwijderen?",
+  "Its sandbox is deleted with everything the participant did in it.": "De sandbox wordt verwijderd met alles wat de deelnemer erin heeft gedaan.",
+  "Remove seat": "Plaats verwijderen",
+  "Remove unclaimed seats?": "Niet-toegewezen plaatsen verwijderen?",
+  "Removes every seat without a name.": "Verwijdert alle plaatsen zonder naam.",
+  "Removes every seat with everything the participants did.": "Verwijdert alle plaatsen met alles wat de deelnemers hebben gedaan.",
+  "Workshop built, seats that failed": "Workshop gebouwd, mislukte plaatsen",
+  "AWS has no free capacity for this instance type right now. Try again later or in another region.": "AWS heeft nu geen vrije capaciteit voor dit instantietype. Probeer het later of in een andere regio.",
+  "Checks the vCPU quota, the instance type, images, credentials and how long your login lasts. Nothing is created.": "Controleert het vCPU-quotum, het instantietype, images, inloggegevens en hoe lang je login geldig is. Er wordt niets aangemaakt.",
+  "vCPU quota": "vCPU-quotum",
+  "not enough": "niet genoeg",
+  "The quota could not be read.": "Het quotum kon niet worden gelezen.",
+  "{n} + {n} of {n} vCPU": "{n} + {n} van {n} vCPU",
+  "This workshop fits.": "Deze workshop past.",
+  "It cannot be started like this.": "Zo kan hij niet worden gestart.",
+  "Not extended": "Niet verlengd",
+  "All checks are green": "Alle controles zijn groen",
+  "The workshop ends too soon. Extend it first.": "De workshop eindigt te snel. Verleng hem eerst.",
+  "There is a workshop already. Remove it first.": "Er is al een workshop. Verwijder die eerst.",
+  "A workshop uses the images of this lab.": "Een workshop gebruikt de images van dit lab.",
+  "The instance type this lab needs is not offered in this region.": "Het instantietype dat dit lab nodig heeft, wordt in deze regio niet aangeboden.",
+  "Credentials of this lab are missing.": "Er ontbreken inloggegevens voor dit lab.",
+  "Only a seat that failed can be built again.": "Alleen een mislukte plaats kan opnieuw worden gebouwd.",
   "Take over from the terminal menus": "Overnemen uit de terminalmenu's",
   "Found on the lab VM": "Gevonden op de lab-VM",
   "not stored yet": "nog niet opgeslagen",
@@ -316,7 +379,7 @@ SIM_LANG("nl", {
   "replaces the stored one": "vervangt de opgeslagen versie",
   "user name missing": "gebruikersnaam ontbreekt",
   "Other users can read this file: chmod 600 closes it.": "Andere gebruikers kunnen dit bestand lezen: chmod 600 sluit het af.",
-  "Only one place for each credential. The files stay as they are, the terminal menus go on using them.": "Per inloggegeven maar één plek. De bestanden blijven zoals ze zijn, de terminalmenu's gebruiken ze verder.",
+  "Only one place for each credential. The files stay as they are, the terminal menus go on using them.": "Per inloggegeven maar één plaats. De bestanden blijven zoals ze zijn, de terminalmenu's gebruiken ze verder.",
   "The terminal menus have kept nothing here.": "De terminalmenu's hebben hier niets opgeslagen.",
   "Take over": "Overnemen",
   "Credentials taken over": "Inloggegevens overgenomen",
@@ -551,7 +614,7 @@ SIM_LANG("nl", {
   "install blocks": "blokken installeren",
   "Planned · Logins and credentials": "Gepland · Logins en inloggegevens",
   "Planned · Fleet": "Gepland · Fleet",
-  "(roadmap project {n}). Workshops with many seats and a claim portal do not exist yet for these labs: today every lab starts one sandbox.": "(roadmapproject {n}). Workshops met veel plaatsen en een claimportaal bestaan nog niet voor deze labs: vandaag start elk lab één sandbox.",
+  "(roadmap project {n}). Building and removing the seats is written and works with simulated labs. The claim portal needs a domain and comes later.": "(roadmapproject {n}). Het bouwen en verwijderen van de plaatsen is geschreven en werkt met gesimuleerde labs. Het claimportaal heeft een domein nodig en komt later.",
   "Many seats of one lab for an event, with a claim portal. AWS allows up to {n} seats per workshop.": "Veel plaatsen van één lab voor een evenement, met een claimportaal. Op AWS tot {n} plaatsen per workshop.",
   "New workshop": "Nieuwe workshop",
   "Seats:": "Plaatsen:",
@@ -1425,8 +1488,12 @@ SIM_LANG("nl", {
     "Wat er draait, wat het per uur kost en wat de maand tot nu toe heeft gekost. De labs staan er direct onder."
    ],
    [
-    "Eén keer inloggen",
-    "Eén AWS-login geldt voor alle labs. Je krijgt een code en bevestigt die op elk apparaat, ook op je telefoon."
+    "Aangemeld bij meerdere clouds",
+    "Elke cloud heeft een eigen login en er kunnen er meerdere tegelijk actief zijn. Je bevestigt een code op elk apparaat, ook op je telefoon."
+   ],
+   [
+    "Inloggegevens maar één keer invoeren",
+    "SCC, Application Collection, Docker Hub: één keer opgeslagen, door alle labs gebruikt. Wat de terminalmenu's al kennen, neem je met één tik over."
    ],
    [
     "Images bouwen",
@@ -1441,28 +1508,48 @@ SIM_LANG("nl", {
     "Hoofdstukken, terminal en productinterface: het hele lab in één browsertab. Op de computer naast elkaar, op de telefoon wissel je van weergave."
    ],
    [
+    "Verlengen of uitschakelen",
+    "Moet een lab langer draaien, dan verleng je het hier. De timer zit op de hosts zelf en werkt ook als deze console uit staat."
+   ],
+   [
     "Taken lopen door",
     "Builds en starts draaien op de server. Je kunt de browser sluiten; het log staat er nog als je terugkomt."
    ],
    [
-    "Je eigen lab samenstellen",
-    "Kies een bundel en pas die aan. Grootte en geschatte kosten veranderen meteen mee."
+    "Een workshop plannen",
+    "Kies een lab en tot 20 plaatsen. De controle vooraf laat zien of je quotum genoeg is, hoe lang het bouwen duurt en wat het kost."
    ],
    [
-    "Workshops met veel plaatsen",
-    "Eén lab voor maximaal 20 deelnemers. De controle vooraf laat zien of je quotum genoeg is."
+    "Elke plaats bouwt zichzelf",
+    "Steeds vier tegelijk. Mislukt er een, dan bouw je alleen die opnieuw en blijven de andere onaangeroerd. Plaats 3 is zo'n geval."
+   ],
+   [
+    "Eén link per persoon",
+    "Toegang openen, links uitdelen, klaar. Daarna verwijder je lege plaatsen of de hele workshop in één keer. Een portaal met code komt later."
+   ],
+   [
+    "Up-to-date blijven",
+    "De console toont welke versies je hebt en wat er nieuwer is. Zou ze na een update niet starten, dan gaat ze vanzelf terug."
+   ],
+   [
+    "Kosten onder controle",
+    "Je stelt een maandbudget in en wordt op tijd gewaarschuwd. Ernaast vind je resten van afgebroken starts en verwijder je ze."
+   ],
+   [
+    "Cloud of je eigen computer",
+    "Elk lab zegt wat het nodig heeft. De hardwarecheck laat zien of het ook op lokale KVM zou kunnen draaien. Labs voor Edge, Telco en AI Factory zijn gepland."
+   ],
+   [
+    "Je eigen lab samenstellen",
+    "Je kiest een bundel en past die aan. Grootte en geschatte kosten veranderen meteen mee. Kleine scenario's komen er later als hoofdstukken bij."
    ],
    [
     "Vraag het de assistent",
-    "Een chat over je labs. Je kiest de engine, Ollama of Strata, en waar die draait: in de lab-VM of op je computer, later ook in de modeldienst van je cloud of op een SUSE AI-cluster. Hij zoekt eerst op met zijn tools, en elke actie bevestig je zelf."
+    "Een chat over je labs met een lokaal model, Ollama of Strata. Hij zoekt eerst dingen op met zijn tools, en elke actie bevestig je zelf."
    ],
    [
-    "Controleer je hardware",
-    "‘Hardware controleren’ leest CPU, GPU en geheugen op je computer of in de lab-VM uit, inclusief GPU-passthrough. De console raadt daarna een engine aan en grijst uit wat daar niet kan werken."
-   ],
-   [
-    "Chat vanaf elke pagina",
-    "Zodra de verbindingscontrole gelukt is, opent deze knop rechtsboven de chat naast elke pagina: als zijpaneel, zwevend venster of schermvullend. Op een telefoon ligt het zwevende venster over het onderste deel van het scherm. Het gesprek blijft hetzelfde."
+    "Chat op elke pagina",
+    "Deze knop opent de chat naast elke pagina: als zijpaneel, zwevend venster of op volledig scherm. Het gesprek blijft hetzelfde."
    ]
   ]
  }

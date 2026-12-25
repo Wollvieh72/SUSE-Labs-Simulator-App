@@ -309,6 +309,69 @@ SIM_LANG("de", {
   "Compared with the last hardware check.": "Verglichen mit dem letzten Hardware-Check.",
   "Compared with sample values: check the hardware first.": "Verglichen mit Beispielwerten: Prüfe zuerst die Hardware.",
   "Labs on local KVM are still planned.": "Labs auf lokalem KVM sind noch geplant.",
+  "Many seats of one lab for an event. Every participant gets a sandbox and a link of their own. AWS allows up to 20 seats per workshop.": "Viele Plätze eines Labs für ein Event. Alle Teilnehmer bekommen eine eigene Sandbox und einen eigenen Link. Auf AWS sind bis zu 20 Plätze pro Workshop möglich.",
+  "Name": "Name",
+  "Small letters, digits and hyphens, starting with a letter.": "Kleinbuchstaben, Ziffern und Bindestriche, am Anfang ein Buchstabe.",
+  "All seats end together, counted from now. Four seats are built at a time, so start early enough.": "Alle Plätze enden gemeinsam, gerechnet ab jetzt. Es werden immer vier Plätze gleichzeitig gebaut, starte also früh genug.",
+  "Building time": "Bauzeit",
+  "A portal on which participants take a seat with a code comes later: it needs a domain in Route 53. Until then you hand out the links.": "Ein Portal, auf dem Teilnehmer mit einem Code einen Platz nehmen, kommt später: Es braucht eine Domain in Route 53. Bis dahin verteilst du die Links.",
+  "being built": "wird gebaut",
+  "checks are red": "Prüfungen rot",
+  "failed": "fehlgeschlagen",
+  "ended": "beendet",
+  "being removed": "wird entfernt",
+  "not removed": "nicht entfernt",
+  "Paused": "Angehalten",
+  "Being removed": "Wird entfernt",
+  "Workshop": "Workshop",
+  "No further seats are started.": "Es werden keine weiteren Plätze gestartet.",
+  "Go on": "Weitermachen",
+  "{n} of {n} ready": "{n} von {n} bereit",
+  "Participants": "Teilnehmer",
+  "can get in": "haben Zugang",
+  "cannot get in yet": "noch kein Zugang",
+  "Open access": "Zugang öffnen",
+  "Close access": "Zugang schließen",
+  "Show links": "Links anzeigen",
+  "Hide links": "Links verbergen",
+  "Extend all seats": "Alle Plätze verlängern",
+  "Open access opens only the lab player for everyone, not SSH. Before that only your own address gets in.": "„Zugang öffnen“ gibt nur den Lab-Player für alle frei, nicht SSH. Vorher kommt nur deine eigene Adresse hinein.",
+  "Remove unclaimed seats": "Nicht vergebene Plätze entfernen",
+  "Links for the participants": "Links für die Teilnehmer",
+  "Copy all": "Alle kopieren",
+  "Whoever has a link gets into that seat. Give everyone only their own.": "Wer einen Link hat, kommt auf diesen Platz. Gib allen nur ihren eigenen.",
+  "Copy the link": "Link kopieren",
+  "no link yet": "noch kein Link",
+  "Action": "Aktion",
+  "Enter a name": "Name eintragen",
+  "Build again": "Neu bauen",
+  "Names stay on the lab VM and are deleted with the workshop.": "Die Namen bleiben auf der Lab-VM und werden mit dem Workshop gelöscht.",
+  "The lab players are open for everyone": "Die Lab-Player sind für alle offen",
+  "The lab players are closed again": "Die Lab-Player sind wieder geschlossen",
+  "Remove this seat?": "Diesen Platz entfernen?",
+  "Remove the workshop?": "Den Workshop entfernen?",
+  "Its sandbox is deleted with everything the participant did in it.": "Die Sandbox wird gelöscht, mit allem, was dort gemacht wurde.",
+  "Remove seat": "Platz entfernen",
+  "Remove unclaimed seats?": "Nicht vergebene Plätze entfernen?",
+  "Removes every seat without a name.": "Entfernt alle Plätze ohne Namen.",
+  "Removes every seat with everything the participants did.": "Entfernt alle Plätze mit allem, was die Teilnehmer gemacht haben.",
+  "Workshop built, seats that failed": "Workshop gebaut, fehlgeschlagene Plätze",
+  "AWS has no free capacity for this instance type right now. Try again later or in another region.": "AWS hat für diesen Instanztyp gerade keine freie Kapazität. Versuche es später oder in einer anderen Region.",
+  "Checks the vCPU quota, the instance type, images, credentials and how long your login lasts. Nothing is created.": "Prüft vCPU-Kontingent, Instanztyp, Images, Zugangsdaten und wie lange dein Login noch gilt. Es wird nichts angelegt.",
+  "vCPU quota": "vCPU-Kontingent",
+  "not enough": "reicht nicht",
+  "The quota could not be read.": "Das Kontingent ließ sich nicht abfragen.",
+  "{n} + {n} of {n} vCPU": "{n} + {n} von {n} vCPU",
+  "This workshop fits.": "Dieser Workshop passt.",
+  "It cannot be started like this.": "So lässt er sich nicht starten.",
+  "Not extended": "Nicht verlängert",
+  "All checks are green": "Alle Prüfungen sind grün",
+  "The workshop ends too soon. Extend it first.": "Der Workshop endet zu bald. Verlängere ihn zuerst.",
+  "There is a workshop already. Remove it first.": "Es gibt schon einen Workshop. Entferne ihn zuerst.",
+  "A workshop uses the images of this lab.": "Ein Workshop nutzt die Images dieses Labs.",
+  "The instance type this lab needs is not offered in this region.": "Der Instanztyp, den dieses Lab braucht, wird in dieser Region nicht angeboten.",
+  "Credentials of this lab are missing.": "Zugangsdaten für dieses Lab fehlen.",
+  "Only a seat that failed can be built again.": "Nur ein fehlgeschlagener Platz lässt sich neu bauen.",
   "Take over from the terminal menus": "Aus den Terminal-Menüs übernehmen",
   "Found on the lab VM": "Auf der Lab-VM gefunden",
   "not stored yet": "noch nicht gespeichert",
@@ -551,7 +614,7 @@ SIM_LANG("de", {
   "install blocks": "Bausteine installieren",
   "Planned · Logins and credentials": "Geplant · Logins und Zugangsdaten",
   "Planned · Fleet": "Geplant · Fleet",
-  "(roadmap project {n}). Workshops with many seats and a claim portal do not exist yet for these labs: today every lab starts one sandbox.": "(Roadmap-Projekt {n}). Workshops mit vielen Plätzen und Claim-Portal gibt es für diese Labs noch nicht: Heute startet jedes Lab eine Sandbox.",
+  "(roadmap project {n}). Building and removing the seats is written and works with simulated labs. The claim portal needs a domain and comes later.": "(Roadmap-Projekt {n}). Das Bauen und Entfernen der Plätze ist geschrieben und funktioniert mit simulierten Labs. Das Claim-Portal braucht eine Domain und kommt später.",
   "Many seats of one lab for an event, with a claim portal. AWS allows up to {n} seats per workshop.": "Viele Plätze eines Labs für ein Event, mit Claim-Portal. Auf AWS bis zu {n} Plätze pro Workshop.",
   "New workshop": "Neuer Workshop",
   "Seats:": "Plätze:",
@@ -1425,8 +1488,12 @@ SIM_LANG("de", {
     "Was gerade läuft, was es pro Stunde kostet und was der Monat bisher gekostet hat. Direkt darunter stehen die Labs."
    ],
    [
-    "Einmal anmelden",
-    "Ein AWS-Login gilt für alle Labs. Du bekommst einen Code und bestätigst ihn auf einem beliebigen Gerät, auch auf dem Handy."
+    "In mehreren Clouds angemeldet",
+    "Jede Cloud hat ihren eigenen Login, und mehrere können gleichzeitig aktiv sein. Du bestätigst einen Code auf einem beliebigen Gerät, auch auf dem Handy."
+   ],
+   [
+    "Zugangsdaten nur einmal eingeben",
+    "SCC, Application Collection, Docker Hub: einmal gespeichert, von allen Labs genutzt. Was die Terminal-Menüs schon kennen, übernimmst du mit einem Tipp."
    ],
    [
     "Images bauen",
@@ -1441,28 +1508,48 @@ SIM_LANG("de", {
     "Kapitel, Terminal und Produktoberfläche: das ganze Lab in einem Browser-Tab. Am Rechner nebeneinander, am Handy wechselst du zwischen den Ansichten."
    ],
    [
+    "Verlängern oder abschalten",
+    "Soll ein Lab länger laufen, verlängerst du es hier. Der Timer sitzt auf den Hosts selbst und wirkt auch, wenn diese Konsole aus ist."
+   ],
+   [
     "Jobs laufen weiter",
     "Builds und Starts laufen auf dem Server. Du kannst den Browser schließen, das Log ist beim Zurückkommen noch da."
    ],
    [
-    "Eigenes Lab zusammenstellen",
-    "Du wählst ein Bundle und passt es an. Größe und geschätzte Kosten ändern sich sofort mit."
+    "Einen Workshop planen",
+    "Lab wählen, bis zu 20 Plätze. Die Vorabprüfung zeigt, ob dein Kontingent reicht, wie lange das Bauen dauert und was es kostet."
    ],
    [
-    "Workshops mit vielen Plätzen",
-    "Ein Lab für bis zu 20 Teilnehmer. Die Vorabprüfung zeigt, ob dein Kontingent dafür reicht."
+    "Jeder Platz baut sich selbst",
+    "Immer vier gleichzeitig. Schlägt einer fehl, baust du nur diesen neu, die anderen bleiben unberührt. Platz 3 ist so ein Fall."
+   ],
+   [
+    "Ein Link pro Person",
+    "Zugang öffnen, Links verteilen, fertig. Danach entfernst du leere Plätze oder den ganzen Workshop auf einmal. Ein Portal mit Code kommt später."
+   ],
+   [
+    "Aktuell bleiben",
+    "Die Konsole zeigt, welche Versionen du hast und was es Neueres gibt. Würde sie nach einem Update nicht starten, geht sie von selbst zurück."
+   ],
+   [
+    "Kosten im Griff",
+    "Du legst ein Monatsbudget fest und wirst rechtzeitig gewarnt. Daneben findest du Reste abgebrochener Starts und entfernst sie."
+   ],
+   [
+    "Cloud oder eigener Rechner",
+    "Jedes Lab sagt, was es braucht. Der Hardware-Check zeigt, ob es auch auf lokalem KVM laufen könnte. Edge-, Telco- und AI-Factory-Labs sind geplant."
+   ],
+   [
+    "Eigenes Lab zusammenstellen",
+    "Du wählst ein Bundle und passt es an. Größe und geschätzte Kosten ändern sich sofort mit. Kleine Szenarien kommen später als Kapitel dazu."
    ],
    [
     "Den Assistenten fragen",
-    "Ein Chat über deine Labs. Du wählst die Engine, Ollama oder Strata, und wo sie läuft: in der Lab-VM oder auf deinem Rechner, später auch im Modelldienst deiner Cloud oder auf einem SUSE AI Cluster. Er schlägt zuerst mit seinen Werkzeugen nach, und jede Aktion bestätigst du selbst."
-   ],
-   [
-    "Hardware prüfen",
-    "„Hardware prüfen“ liest CPU, GPU und Speicher auf deinem Rechner oder in der Lab-VM aus, GPU-Passthrough eingeschlossen. Die Console empfiehlt dann eine Engine und graut aus, was dort nicht laufen kann."
+    "Ein Chat über deine Labs mit einem lokalen Modell, Ollama oder Strata. Er schlägt zuerst mit seinen Werkzeugen nach, und jede Aktion bestätigst du selbst."
    ],
    [
     "Chat auf jeder Seite",
-    "Sobald die Verbindungsprüfung geklappt hat, öffnet dieser Knopf oben rechts den Chat neben jeder Seite: als Seitenleiste, schwebendes Fenster oder im Vollbild. Auf dem Handy liegt das schwebende Fenster über dem unteren Teil des Bildschirms. Das Gespräch bleibt dasselbe."
+    "Dieser Knopf öffnet den Chat neben jeder Seite: als Seitenleiste, schwebendes Fenster oder im Vollbild. Das Gespräch bleibt dasselbe."
    ]
   ]
  }

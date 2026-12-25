@@ -309,6 +309,69 @@ SIM_LANG("zh", {
   "Compared with the last hardware check.": "与上次硬件检查比较。",
   "Compared with sample values: check the hardware first.": "与示例值比较：请先检查硬件。",
   "Labs on local KVM are still planned.": "本地 KVM 上的实验仍在计划中。",
+  "Many seats of one lab for an event. Every participant gets a sandbox and a link of their own. AWS allows up to 20 seats per workshop.": "为活动提供同一实验室的多个席位。每位参与者都有自己的沙箱和链接。AWS 上每个工作坊最多 20 个席位。",
+  "Name": "名称",
+  "Small letters, digits and hyphens, starting with a letter.": "小写字母、数字和连字符，以字母开头。",
+  "All seats end together, counted from now. Four seats are built at a time, so start early enough.": "所有席位从现在算起同时结束。每次构建四个席位，请尽早开始。",
+  "Building time": "构建时间",
+  "A portal on which participants take a seat with a code comes later: it needs a domain in Route 53. Until then you hand out the links.": "参与者用代码领取席位的门户将稍后推出：它需要 Route 53 中的域名。在此之前由您分发链接。",
+  "being built": "正在构建",
+  "checks are red": "检查未通过",
+  "failed": "失败",
+  "ended": "已结束",
+  "being removed": "正在删除",
+  "not removed": "未能删除",
+  "Paused": "已暂停",
+  "Being removed": "正在删除",
+  "Workshop": "工作坊",
+  "No further seats are started.": "不再启动其他席位。",
+  "Go on": "继续",
+  "{n} of {n} ready": "{n} / {n} 就绪",
+  "Participants": "参与者",
+  "can get in": "可以进入",
+  "cannot get in yet": "暂时无法进入",
+  "Open access": "开放访问",
+  "Close access": "关闭访问",
+  "Show links": "显示链接",
+  "Hide links": "隐藏链接",
+  "Extend all seats": "延长所有席位",
+  "Open access opens only the lab player for everyone, not SSH. Before that only your own address gets in.": "“开放访问”仅向所有人开放实验室播放器，不包括 SSH。在此之前只有您自己的地址可以进入。",
+  "Remove unclaimed seats": "删除未分配的席位",
+  "Links for the participants": "参与者的链接",
+  "Copy all": "全部复制",
+  "Whoever has a link gets into that seat. Give everyone only their own.": "任何拥有链接的人都能进入该席位。请只给每个人自己的链接。",
+  "Copy the link": "复制链接",
+  "no link yet": "尚无链接",
+  "Action": "操作",
+  "Enter a name": "输入姓名",
+  "Build again": "重新构建",
+  "Names stay on the lab VM and are deleted with the workshop.": "姓名保留在实验室虚拟机上，并随工作坊一起删除。",
+  "The lab players are open for everyone": "实验室播放器已向所有人开放",
+  "The lab players are closed again": "实验室播放器已重新关闭",
+  "Remove this seat?": "删除此席位？",
+  "Remove the workshop?": "删除此工作坊？",
+  "Its sandbox is deleted with everything the participant did in it.": "其沙箱将连同参与者所做的一切一起删除。",
+  "Remove seat": "删除席位",
+  "Remove unclaimed seats?": "删除未分配的席位？",
+  "Removes every seat without a name.": "删除所有没有姓名的席位。",
+  "Removes every seat with everything the participants did.": "删除所有席位以及参与者所做的一切。",
+  "Workshop built, seats that failed": "工作坊已构建，失败的席位",
+  "AWS has no free capacity for this instance type right now. Try again later or in another region.": "AWS 目前没有此实例类型的可用容量。请稍后重试或换一个区域。",
+  "Checks the vCPU quota, the instance type, images, credentials and how long your login lasts. Nothing is created.": "检查 vCPU 配额、实例类型、镜像、凭据以及登录有效期。不会创建任何内容。",
+  "vCPU quota": "vCPU 配额",
+  "not enough": "不足",
+  "The quota could not be read.": "无法读取配额。",
+  "{n} + {n} of {n} vCPU": "{n} + {n} / {n} vCPU",
+  "This workshop fits.": "此工作坊可以运行。",
+  "It cannot be started like this.": "目前无法这样启动。",
+  "Not extended": "未延长",
+  "All checks are green": "所有检查均通过",
+  "The workshop ends too soon. Extend it first.": "工作坊结束得太早。请先延长。",
+  "There is a workshop already. Remove it first.": "已有一个工作坊。请先将其删除。",
+  "A workshop uses the images of this lab.": "有工作坊正在使用此实验室的镜像。",
+  "The instance type this lab needs is not offered in this region.": "此区域不提供该实验室所需的实例类型。",
+  "Credentials of this lab are missing.": "缺少此实验室的凭据。",
+  "Only a seat that failed can be built again.": "只有失败的席位才能重新构建。",
   "Take over from the terminal menus": "从终端菜单接管",
   "Found on the lab VM": "在实验室虚拟机上找到",
   "not stored yet": "尚未保存",
@@ -551,7 +614,7 @@ SIM_LANG("zh", {
   "install blocks": "安装组件",
   "Planned · Logins and credentials": "规划中 · 登录与凭据",
   "Planned · Fleet": "规划中 · 批量部署",
-  "(roadmap project {n}). Workshops with many seats and a claim portal do not exist yet for these labs: today every lab starts one sandbox.": "（路线图项目 {n}）。这些实验室尚不支持多席位工作坊和领取门户：目前每个实验室只启动一个沙箱。",
+  "(roadmap project {n}). Building and removing the seats is written and works with simulated labs. The claim portal needs a domain and comes later.": "（路线图项目 {n}）。席位的构建和删除已编写完成，可在模拟实验室中使用。领取门户需要域名，将稍后推出。",
   "Many seats of one lab for an event, with a claim portal. AWS allows up to {n} seats per workshop.": "为活动提供同一实验室的多个席位，并带领取门户。AWS 上每个工作坊最多 {n} 个席位。",
   "New workshop": "新建工作坊",
   "Seats:": "席位：",
@@ -1425,8 +1488,12 @@ SIM_LANG("zh", {
     "正在运行的内容、每小时费用以及本月累计费用。各个实验就在下方。"
    ],
    [
-    "只需登录一次",
-    "一次 AWS 登录即可用于所有实验。您会收到一个代码，可在任意设备上确认，手机也可以。"
+    "同时登录多个云",
+    "每个云都有自己的登录，可以同时启用多个。您可以在任何设备上确认代码，包括手机。"
+   ],
+   [
+    "凭据只需输入一次",
+    "SCC、Application Collection、Docker Hub：保存一次，所有实验室通用。终端菜单已有的内容，点一下即可接管。"
    ],
    [
     "构建镜像",
@@ -1441,28 +1508,48 @@ SIM_LANG("zh", {
     "章节、终端和产品界面：整个实验都在一个浏览器标签页中。在电脑上并排显示，在手机上可切换视图。"
    ],
    [
+    "延长或关闭",
+    "如果实验室需要运行更久，可在此延长。计时器位于主机本身，即使此控制台已关闭也会生效。"
+   ],
+   [
     "任务持续运行",
     "构建和启动都在服务器上运行。您可以关闭浏览器，回来时日志仍然保留。"
    ],
    [
-    "组建自己的实验",
-    "选择一个组合包并进行调整。规模和预估费用会立即更新。"
+    "规划工作坊",
+    "选择实验室和最多 20 个席位。预检会显示配额是否足够、构建需要多长时间以及费用。"
    ],
    [
-    "多席位研讨会",
-    "一个实验最多支持 20 名参与者。预检查会显示您的配额是否足够。"
+    "每个席位自动构建",
+    "每次同时构建四个。如果某个失败，只需重新构建这一个，其他席位不受影响。席位 3 就是这样的例子。"
+   ],
+   [
+    "每人一个链接",
+    "开放访问，分发链接，即可开始。之后可以删除空席位，或一次性删除整个工作坊。带代码的门户将稍后推出。"
+   ],
+   [
+    "保持最新",
+    "控制台会显示您拥有的版本以及更新的版本。如果更新后无法启动，它会自动恢复。"
+   ],
+   [
+    "控制费用",
+    "设置每月预算，及时收到提醒。旁边还能找到中断启动留下的资源并将其删除。"
+   ],
+   [
+    "云端或自己的电脑",
+    "每个实验室都会说明所需条件。硬件检查会显示它能否在本地 KVM 上运行。Edge、Telco 和 AI Factory 实验室已在计划中。"
+   ],
+   [
+    "组建自己的实验室",
+    "选择一个套件并进行调整，规模和预估费用会立即变化。小型场景稍后将作为章节加入。"
    ],
    [
     "询问助手",
-    "一个关于你的实验室的聊天。你可以选择引擎（Ollama 或 Strata）以及运行位置：实验室虚拟机或你的电脑，以后还可以是你所用云的模型服务或 SUSE AI 集群。它会先用工具查询，每个操作都由你亲自确认。"
+    "使用本地模型（Ollama 或 Strata）就您的实验室进行对话。它会先用工具查询，每个操作都由您亲自确认。"
    ],
    [
-    "检查硬件",
-    "“检查硬件”会读取你电脑或实验室虚拟机上的 CPU、GPU 和内存，包括 GPU 直通。随后控制台会推荐一个引擎，并把无法运行的选项置灰。"
-   ],
-   [
-    "在任何页面聊天",
-    "连接检查通过后，右上角的这个按钮可在任何页面旁打开聊天：侧边栏、浮动窗口或全屏。在手机上，浮动窗口覆盖屏幕下半部分。对话内容保持不变。"
+    "每个页面都能聊天",
+    "此按钮可在任意页面旁打开聊天：侧边栏、浮动窗口或全屏。对话始终保持不变。"
    ]
   ]
  }

@@ -85,8 +85,12 @@ SIM_LANG("en", {
     "What is running, what it costs per hour and what the month has cost so far. The labs themselves are right below."
    ],
    [
-    "Log in once",
-    "One AWS login covers all labs. You get a code and confirm it on any device, your phone included."
+    "Signed in to several clouds",
+    "Every cloud has its own login, and several can be active at once. You confirm a code on any device, even your phone."
+   ],
+   [
+    "Enter credentials once",
+    "SCC, Application Collection, Docker Hub: stored once, used by all labs. What the terminal menus already know, you take over with one tap."
    ],
    [
     "Build images",
@@ -101,28 +105,48 @@ SIM_LANG("en", {
     "Chapters, terminal and product interface: the whole lab in one browser tab. Side by side on a computer; on a phone you switch between the views."
    ],
    [
+    "Extend or switch off",
+    "If a lab has to run longer, extend it here. The timer sits on the hosts themselves and works even if this console is off."
+   ],
+   [
     "Jobs keep running",
     "Builds and starts run on the server. Close the browser and the log is still there when you come back."
    ],
    [
-    "Put your own lab together",
-    "Pick a bundle and adjust it. Size and estimated cost are updated straight away."
+    "Plan a workshop",
+    "Pick a lab and up to 20 seats. The preflight shows whether your quota is enough, how long building takes and what it costs."
    ],
    [
-    "Workshops with many seats",
-    "One lab for up to 20 participants. The check shows beforehand whether your quota is enough."
+    "Every seat builds itself",
+    "Four at a time. If one fails, you build only that one again, the others are not touched. Seat 3 is such a case."
+   ],
+   [
+    "One link per person",
+    "Open access, hand out the links, done. Afterwards remove empty seats or the whole workshop at once. A portal with a code comes later."
+   ],
+   [
+    "Stay up to date",
+    "The console shows which versions you have and what is newer. If it would not start after an update, it goes back by itself."
+   ],
+   [
+    "Keep costs under control",
+    "Set a monthly budget and get warned in time. Next to it you find leftovers of aborted starts and remove them."
+   ],
+   [
+    "Cloud or your own computer",
+    "Every lab says what it needs. The hardware check tells you whether it could also run on local KVM. Edge, Telco and AI Factory labs are planned."
+   ],
+   [
+    "Put together your own lab",
+    "You pick a bundle and adjust it. Size and estimated cost change right away. Small scenarios will be added as chapters later."
    ],
    [
     "Ask the assistant",
-    "A chat about your labs. You choose the engine, Ollama or Strata, and where it runs: in the lab VM or on your computer, later also your cloud's model service or a SUSE AI cluster. It looks things up with its tools first, and you confirm every action yourself."
+    "A chat about your labs with a local model, Ollama or Strata. It looks things up with its tools first, and you confirm every action yourself."
    ],
    [
-    "Check your hardware",
-    "Check hardware reads CPU, GPU and memory on your computer or in the lab VM, GPU passthrough included. The console then recommends an engine and greys out what cannot work there."
-   ],
-   [
-    "Chat from any page",
-    "Once the connection check has passed, this button at the top right opens the chat next to any page: as a side panel, a floating window or full screen. On a phone the floating window sits over the lower part of the screen. The conversation stays the same."
+    "Chat on every page",
+    "This button opens the chat next to any page: as a side panel, a floating window or full screen. The conversation stays the same."
    ]
   ]
  }
