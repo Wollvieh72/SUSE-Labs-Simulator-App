@@ -244,7 +244,7 @@ SIM_LANG("es", {
   "{m} for {n} h": "{m} por {n} h",
   "Clean up the cloud accounts": "Limpiar las cuentas de nube",
   "The search covers every cloud you are signed in to.": "La búsqueda abarca todas las nubes en las que has iniciado sesión.",
-  "One budget for all clouds. Each cloud only knows its own costs, so the console adds them up and also sets the alarm in AWS Budgets, Google Cloud Billing and Azure Cost Management where you are signed in. It only warns: the dead-man switch is what stops sandboxes.": "Un presupuesto para todas las nubes. Cada nube solo conoce sus propios costes, por eso la consola los suma y además configura la alarma en AWS Budgets, Google Cloud Billing y Azure Cost Management donde hayas iniciado sesión. Solo avisa: quien detiene los sandboxes es el dead-man switch.",
+  "The budget counts for each cloud on its own. The console also sets the alarm in AWS Budgets, Google Cloud Billing and Azure Cost Management where you are signed in. It only warns: the dead-man switch is what stops sandboxes.": "El presupuesto se aplica a cada nube por separado. La consola también configura la alarma en AWS Budgets, Google Cloud Billing y Azure Cost Management donde hayas iniciado sesión. Solo avisa: lo que detiene los sandboxes es el dead-man switch.",
   "The host does not have enough free vCPUs.": "El host no tiene suficientes vCPU libres.",
   "The vCPU quota is not sufficient in this region.": "La cuota de vCPU no es suficiente en esta región.",
   "1 resource is left on the host": "Queda 1 recurso en el host",
@@ -290,7 +290,7 @@ SIM_LANG("es", {
   "Not every lab could be asked": "No se pudo consultar a todos los labs",
   "The search covers the regions this console has used.": "La búsqueda abarca las regiones que ha usado esta consola.",
   "The console warns on the overview. It does not send mails yet. It only warns: the dead-man switch is what stops sandboxes.": "La consola avisa en el resumen. Aún no envía correos. Solo avisa: quien detiene los sandboxes es el dead-man switch.",
-  "Estimate from running times and list prices, without storage and data transfer.": "Estimación a partir de tiempos de ejecución y precios de lista, sin almacenamiento ni transferencia de datos.",
+  "Estimate from running times, stored images and list prices, without data transfer.": "Estimación a partir de tiempos de ejecución, imágenes almacenadas y precios de lista, sin transferencia de datos.",
   "User names and passwords": "Usuarios y contraseñas",
   "Show": "Mostrar",
   "Hide": "Ocultar",
@@ -310,6 +310,9 @@ SIM_LANG("es", {
   "Compared with the last hardware check.": "Comparado con la última comprobación de hardware.",
   "Compared with sample values: check the hardware first.": "Comparado con valores de ejemplo: comprueba primero el hardware.",
   "Labs on local KVM are still planned.": "Los labs en KVM local aún están planificados.",
+  "Sandboxes and builds": "Sandboxes y compilaciones",
+  "Images cost about {m} per month, even when nothing runs.": "Las imágenes cuestan unos {m} al mes, aunque no se ejecute nada.",
+  "There is no image of this version yet. Everything is installed fresh, so the start takes longer.": "Todavía no hay imagen de esta versión. Todo se instala desde cero, por eso el inicio tarda más.",
   "new in the newest version": "nuevo en la última versión",
   "no longer experimental": "ya no es experimental",
   "version unknown": "versión desconocida",
@@ -1356,9 +1359,9 @@ SIM_LANG("es", {
   "Track tested with": "Track probado con",
   "Switch to light mode": "Cambiar al modo claro",
   "Switch to dark mode": "Cambiar al modo oscuro",
-  "of {m} budget": "de un presupuesto de {m}",
+  "Budget of {m} per cloud": "Presupuesto de {m} por nube",
   "Budget alarm": "Alerta de presupuesto",
-  "Monthly budget": "Presupuesto mensual",
+  "Monthly budget per cloud": "Presupuesto mensual por nube",
   "Warn at": "Avisar al",
   "Mail to": "Correo a",
   "your SUSE address": "tu dirección de SUSE",
@@ -1556,6 +1559,8 @@ SIM_LANG("es", {
   "based_h": "Se basa en",
   "based": "Tracks de labs de <a href=\"https://github.com/SUSE-Technical-Marketing\" target=\"_blank\" rel=\"noopener\">SUSE Technical Marketing</a>. El reproductor de labs se basa en <a href=\"https://github.com/avaleror/rodeo-cli\" target=\"_blank\" rel=\"noopener\">rodeo-cli</a>.",
   "legal_h": "Aviso legal",
+  "legal_lf": "Harbor, K3s y Kubewarden son marcas de The Linux Foundation.",
+  "legal_src": "Fuentes y licencias de todos los logotipos",
   "legal": [
    "Proyecto interno: no es un producto de SUSE, SUSE no le da soporte y se ofrece sin garantía.",
    "Esta página es una simulación. Todos los valores son datos de ejemplo; no se inicia nada y nada cuesta dinero.",
@@ -1651,7 +1656,7 @@ SIM_LANG("es", {
    ],
    [
     "Costes bajo control",
-    "Fijas un presupuesto mensual y recibes un aviso a tiempo. Al lado encuentras restos de inicios cancelados y los eliminas."
+    "Fijas un presupuesto mensual y recibes un aviso a tiempo. Se aplica a cada nube, y las imágenes almacenadas aparecen separadas de los sandboxes. Al lado encuentras restos de inicios cancelados y los eliminas."
    ],
    [
     "La nube o tu propio equipo",

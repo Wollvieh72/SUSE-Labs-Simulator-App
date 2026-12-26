@@ -244,7 +244,7 @@ SIM_LANG("cs", {
   "{m} for {n} h": "{m} za {n} h",
   "Clean up the cloud accounts": "Uklidit cloudové účty",
   "The search covers every cloud you are signed in to.": "Hledání zahrnuje každý cloud, ke kterému jste přihlášeni.",
-  "One budget for all clouds. Each cloud only knows its own costs, so the console adds them up and also sets the alarm in AWS Budgets, Google Cloud Billing and Azure Cost Management where you are signed in. It only warns: the dead-man switch is what stops sandboxes.": "Jeden rozpočet pro všechny cloudy. Každý cloud zná jen své vlastní náklady, proto je konzole sčítá a navíc nastaví upozornění v AWS Budgets, Google Cloud Billing a Azure Cost Management tam, kde jste přihlášeni. Jen varuje: sandboxy zastavuje dead-man switch.",
+  "The budget counts for each cloud on its own. The console also sets the alarm in AWS Budgets, Google Cloud Billing and Azure Cost Management where you are signed in. It only warns: the dead-man switch is what stops sandboxes.": "Rozpočet platí pro každý cloud zvlášť. Konzole nastaví upozornění také v AWS Budgets, Google Cloud Billing a Azure Cost Management tam, kde jste přihlášeni. Pouze varuje: sandboxy zastavuje dead-man switch.",
   "The host does not have enough free vCPUs.": "Hostitel nemá dost volných vCPU.",
   "The vCPU quota is not sufficient in this region.": "Kvóta vCPU v tomto regionu nestačí.",
   "1 resource is left on the host": "Na hostiteli zbyl 1 prostředek",
@@ -290,7 +290,7 @@ SIM_LANG("cs", {
   "Not every lab could be asked": "Ne každého labu se podařilo zeptat",
   "The search covers the regions this console has used.": "Hledání zahrnuje regiony, které tato konzole použila.",
   "The console warns on the overview. It does not send mails yet. It only warns: the dead-man switch is what stops sandboxes.": "Konzole varuje na přehledu. E-maily zatím neposílá. Jen varuje: sandboxy zastavuje dead-man switch.",
-  "Estimate from running times and list prices, without storage and data transfer.": "Odhad z doby běhu a ceníkových cen, bez úložiště a přenosu dat.",
+  "Estimate from running times, stored images and list prices, without data transfer.": "Odhad podle doby běhu, uložených imagí a ceníkových cen, bez přenosu dat.",
   "User names and passwords": "Uživatelská jména a hesla",
   "Show": "Zobrazit",
   "Hide": "Skrýt",
@@ -310,6 +310,9 @@ SIM_LANG("cs", {
   "Compared with the last hardware check.": "Porovnáno s poslední kontrolou hardwaru.",
   "Compared with sample values: check the hardware first.": "Porovnáno s ukázkovými hodnotami: nejdřív zkontrolujte hardware.",
   "Labs on local KVM are still planned.": "Laby na lokálním KVM jsou zatím plánované.",
+  "Sandboxes and builds": "Sandboxy a sestavení",
+  "Images cost about {m} per month, even when nothing runs.": "Image stojí asi {m} měsíčně, i když nic neběží.",
+  "There is no image of this version yet. Everything is installed fresh, so the start takes longer.": "Pro tuto verzi zatím neexistuje image. Vše se nainstaluje od začátku, proto start trvá déle.",
   "new in the newest version": "nové v nejnovější verzi",
   "no longer experimental": "už není experimentální",
   "version unknown": "neznámá verze",
@@ -1351,9 +1354,9 @@ SIM_LANG("cs", {
   "Track tested with": "Track otestován s",
   "Switch to light mode": "Přepnout na světlý režim",
   "Switch to dark mode": "Přepnout na tmavý režim",
-  "of {m} budget": "z rozpočtu {m}",
+  "Budget of {m} per cloud": "Rozpočet {m} na cloud",
   "Budget alarm": "Upozornění na rozpočet",
-  "Monthly budget": "Měsíční rozpočet",
+  "Monthly budget per cloud": "Měsíční rozpočet na cloud",
   "Warn at": "Upozornit při",
   "Mail to": "E-mail na",
   "your SUSE address": "vaši adresu SUSE",
@@ -1551,6 +1554,8 @@ SIM_LANG("cs", {
   "based_h": "Vychází z",
   "based": "Tracky labů od <a href=\"https://github.com/SUSE-Technical-Marketing\" target=\"_blank\" rel=\"noopener\">SUSE Technical Marketing</a>. Přehrávač labů vychází z <a href=\"https://github.com/avaleror/rodeo-cli\" target=\"_blank\" rel=\"noopener\">rodeo-cli</a>.",
   "legal_h": "Právní informace",
+  "legal_lf": "Harbor, K3s a Kubewarden jsou ochranné známky The Linux Foundation.",
+  "legal_src": "Zdroje a licence všech log",
   "legal": [
    "Interní projekt: nejde o produkt SUSE, SUSE ho nepodporuje a je poskytován bez záruky.",
    "Tato stránka je simulace. Všechny hodnoty jsou ukázková data; nic se nespouští a nic nestojí peníze.",
@@ -1646,7 +1651,7 @@ SIM_LANG("cs", {
    ],
    [
     "Náklady pod kontrolou",
-    "Nastavíte měsíční rozpočet a včas dostanete varování. Vedle najdete zbytky po přerušených startech a odstraníte je."
+    "Nastavíte měsíční rozpočet a včas dostanete varování. Platí pro každý cloud zvlášť a uložené image jsou uvedeny odděleně od sandboxů. Vedle najdete zbytky po přerušených startech a odstraníte je."
    ],
    [
     "Cloud, nebo vlastní počítač",

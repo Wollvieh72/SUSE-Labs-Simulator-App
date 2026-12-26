@@ -1,0 +1,56 @@
+SUSE Labs console simulator: where logos, pictures and fonts come from
+State: 26 December 2026. A licence of a collection covers the drawing, not the trademark. All names and logos
+belong to their owners; they are shown only to name the product or service that is meant.
+
+SUSE
+  suse-*, t-*, ti-*, geeko-*, mascot-*, footer-*, season/*    SUSE brand material
+  rancher-icon, harvester-icon, rke2-icon, uyuni-icon         projects carried by SUSE
+  fonts/*                                                     SUSE and SUSE Mono, SIL Open Font License 1.1 (fonts/OFL.txt)
+
+The Linux Foundation / CNCF
+  harbor-icon, k3s-icon, kubewarden-icon                      github.com/cncf/artwork
+  Harbor, K3s and Kubewarden are trademarks of The Linux Foundation.
+  Rules: https://www.linuxfoundation.org/legal/trademark-usage
+
+Cloud providers
+  prov-aws                                                    drawing from the AWS architecture icons
+  prov-gcp, prov-azure                                        drawings of Google Cloud and Microsoft Azure; collection not proven
+  prov-libvirt                                                logo of the libvirt project; source not proven
+
+Simple Icons (CC0 1.0, simpleicons.org)
+  dep-mcp, dep-podman, gpu-amd, gpu-apple, gpu-nvidia, hv-proxmox, hv-virtualbox, hv-vmware, llm-ollama,
+  os-centos, os-suse, os-ubuntu
+
+Devicon (MIT, devicon.dev; licence below)
+  dep-ansible, dep-git, dep-packer, dep-python
+  The Git logo is by Jason Long, CC BY 3.0 (creativecommons.org/licenses/by/3.0).
+
+Strata
+  llm-strata                                                  from the Strata repository (MIT)
+
+Drawn for this project
+  app/*, flag-* (simplified flags; they stand for languages, not for countries or states)
+
+----------------------------------------------------------------------------------------------------
+Devicon
+
+The MIT License (MIT)
+
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

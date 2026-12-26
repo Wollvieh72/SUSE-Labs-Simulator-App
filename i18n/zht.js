@@ -244,7 +244,7 @@ SIM_LANG("zht", {
   "{m} for {n} h": "{n} 小時 {m}",
   "Clean up the cloud accounts": "清理雲端帳戶",
   "The search covers every cloud you are signed in to.": "搜尋涵蓋你已登入的所有雲端。",
-  "One budget for all clouds. Each cloud only knows its own costs, so the console adds them up and also sets the alarm in AWS Budgets, Google Cloud Billing and Azure Cost Management where you are signed in. It only warns: the dead-man switch is what stops sandboxes.": "所有雲端共用一個預算。每個雲端只知道自己的費用，因此主控台會將它們相加，並在你已登入的 AWS Budgets、Google Cloud Billing 和 Azure Cost Management 中同時設定提醒。它只會發出警告：真正停止沙箱的是自動關閉。",
+  "The budget counts for each cloud on its own. The console also sets the alarm in AWS Budgets, Google Cloud Billing and Azure Cost Management where you are signed in. It only warns: the dead-man switch is what stops sandboxes.": "預算分別適用於每個雲端。對於您已登入的雲端，主控台還會在 AWS Budgets、Google Cloud Billing 和 Azure Cost Management 中設定警示。它只發出警告：停止沙箱的是 dead-man switch。",
   "The host does not have enough free vCPUs.": "主機沒有足夠的閒置 vCPU。",
   "The vCPU quota is not sufficient in this region.": "此區域的 vCPU 配額不足。",
   "1 resource is left on the host": "主機上還剩 1 個資源",
@@ -290,7 +290,7 @@ SIM_LANG("zht", {
   "Not every lab could be asked": "無法查詢所有實驗室",
   "The search covers the regions this console has used.": "搜尋涵蓋此主控台使用過的區域。",
   "The console warns on the overview. It does not send mails yet. It only warns: the dead-man switch is what stops sandboxes.": "主控台會在總覽中發出警告，目前還不會寄送郵件。它只會警告：真正停止沙箱的是自動關閉。",
-  "Estimate from running times and list prices, without storage and data transfer.": "根據執行時間和定價估算，不含儲存與資料傳輸。",
+  "Estimate from running times, stored images and list prices, without data transfer.": "根據執行時間、已儲存的映像和定價估算，不含資料傳輸。",
   "User names and passwords": "使用者名稱和密碼",
   "Show": "顯示",
   "Hide": "隱藏",
@@ -310,6 +310,9 @@ SIM_LANG("zht", {
   "Compared with the last hardware check.": "與上次硬體檢查比較。",
   "Compared with sample values: check the hardware first.": "與範例值比較：請先檢查硬體。",
   "Labs on local KVM are still planned.": "本機 KVM 上的實驗室仍在計劃中。",
+  "Sandboxes and builds": "沙箱和建置",
+  "Images cost about {m} per month, even when nothing runs.": "即使沒有任何執行，映像每月也約需 {m}。",
+  "There is no image of this version yet. Everything is installed fresh, so the start takes longer.": "此版本還沒有映像。所有內容都將全新安裝，因此啟動需要更長時間。",
   "new in the newest version": "最新版本新增",
   "no longer experimental": "不再是實驗性功能",
   "version unknown": "版本未知",
@@ -1356,9 +1359,9 @@ SIM_LANG("zht", {
   "Track tested with": "課程已測試版本：",
   "Switch to light mode": "切換為淺色模式",
   "Switch to dark mode": "切換為深色模式",
-  "of {m} budget": "預算 {m}",
+  "Budget of {m} per cloud": "每個雲端的預算為 {m}",
   "Budget alarm": "預算提醒",
-  "Monthly budget": "每月預算",
+  "Monthly budget per cloud": "每個雲端的每月預算",
   "Warn at": "提醒門檻",
   "Mail to": "郵件寄至",
   "your SUSE address": "你的 SUSE 信箱",
@@ -1556,6 +1559,8 @@ SIM_LANG("zht", {
   "based_h": "基於",
   "based": "實驗室課程來自 <a href=\"https://github.com/SUSE-Technical-Marketing\" target=\"_blank\" rel=\"noopener\">SUSE Technical Marketing</a>。實驗室播放器以 <a href=\"https://github.com/avaleror/rodeo-cli\" target=\"_blank\" rel=\"noopener\">rodeo-cli</a> 為基礎。",
   "legal_h": "法律資訊",
+  "legal_lf": "Harbor、K3s 和 Kubewarden 是 Linux 基金會的商標。",
+  "legal_src": "所有標誌的來源與授權",
   "legal": [
    "內部專案：並非 SUSE 產品，不受 SUSE 支援，且不提供任何保證。",
    "本頁面為模擬。所有數值均為範例資料；不會啟動任何內容，也不會產生費用。",
@@ -1651,7 +1656,7 @@ SIM_LANG("zht", {
    ],
    [
     "控制費用",
-    "設定每月預算，及時收到提醒。旁邊還能找到中斷啟動留下的資源並將其移除。"
+    "設定每月預算，及時收到提醒。預算按每個雲端計算，已儲存的映像與沙箱分開列出。旁邊還能找到中斷啟動留下的資源並將其移除。"
    ],
    [
     "雲端或自己的電腦",

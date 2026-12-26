@@ -244,7 +244,7 @@ SIM_LANG("ja", {
   "{m} for {n} h": "{n} 時間で {m}",
   "Clean up the cloud accounts": "クラウドアカウントを整理",
   "The search covers every cloud you are signed in to.": "サインイン中のすべてのクラウドを検索します。",
-  "One budget for all clouds. Each cloud only knows its own costs, so the console adds them up and also sets the alarm in AWS Budgets, Google Cloud Billing and Azure Cost Management where you are signed in. It only warns: the dead-man switch is what stops sandboxes.": "すべてのクラウドで 1 つの予算です。各クラウドは自分の費用しか把握できないため、コンソールが合計し、サインイン中の AWS Budgets、Google Cloud Billing、Azure Cost Management にもアラームを設定します。警告するだけで、サンドボックスを止めるのは自動停止です。",
+  "The budget counts for each cloud on its own. The console also sets the alarm in AWS Budgets, Google Cloud Billing and Azure Cost Management where you are signed in. It only warns: the dead-man switch is what stops sandboxes.": "予算はクラウドごとに適用されます。サインインしている AWS Budgets、Google Cloud Billing、Azure Cost Management にもコンソールがアラームを設定します。警告のみで、サンドボックスを停止するのは dead-man switch です。",
   "The host does not have enough free vCPUs.": "ホストの空き vCPU が足りません。",
   "The vCPU quota is not sufficient in this region.": "このリージョンの vCPU クォータが足りません。",
   "1 resource is left on the host": "ホストに 1 個のリソースが残っています",
@@ -290,7 +290,7 @@ SIM_LANG("ja", {
   "Not every lab could be asked": "問い合わせできなかったラボがあります",
   "The search covers the regions this console has used.": "このコンソールが使ったリージョンを検索します。",
   "The console warns on the overview. It does not send mails yet. It only warns: the dead-man switch is what stops sandboxes.": "コンソールは概要で警告します。メールはまだ送信しません。警告するだけで、サンドボックスを止めるのは自動停止です。",
-  "Estimate from running times and list prices, without storage and data transfer.": "稼働時間と定価からの推定で、ストレージとデータ転送は含みません。",
+  "Estimate from running times, stored images and list prices, without data transfer.": "稼働時間、保存されたイメージ、定価に基づく見積もりです。データ転送は含みません。",
   "User names and passwords": "ユーザー名とパスワード",
   "Show": "表示",
   "Hide": "隠す",
@@ -310,6 +310,9 @@ SIM_LANG("ja", {
   "Compared with the last hardware check.": "前回のハードウェアチェックとの比較です。",
   "Compared with sample values: check the hardware first.": "サンプル値との比較です：先にハードウェアを確認してください。",
   "Labs on local KVM are still planned.": "ローカル KVM 上のラボはまだ計画中です。",
+  "Sandboxes and builds": "サンドボックスとビルド",
+  "Images cost about {m} per month, even when nothing runs.": "イメージは、何も動いていなくても月に約 {m} かかります。",
+  "There is no image of this version yet. Everything is installed fresh, so the start takes longer.": "このバージョンのイメージはまだありません。すべて新規にインストールするため、起動に時間がかかります。",
   "new in the newest version": "最新バージョンの新機能",
   "no longer experimental": "試験的機能ではなくなりました",
   "version unknown": "バージョン不明",
@@ -1356,9 +1359,9 @@ SIM_LANG("ja", {
   "Track tested with": "トラックのテスト済みバージョン：",
   "Switch to light mode": "ライトモードに切り替え",
   "Switch to dark mode": "ダークモードに切り替え",
-  "of {m} budget": "予算 {m} のうち",
+  "Budget of {m} per cloud": "クラウドごとの予算 {m}",
   "Budget alarm": "予算アラート",
-  "Monthly budget": "月の予算",
+  "Monthly budget per cloud": "クラウドごとの月の予算",
   "Warn at": "通知のしきい値",
   "Mail to": "メール送信先",
   "your SUSE address": "あなたの SUSE アドレス",
@@ -1556,6 +1559,8 @@ SIM_LANG("ja", {
   "based_h": "基盤",
   "based": "ラボトラックは <a href=\"https://github.com/SUSE-Technical-Marketing\" target=\"_blank\" rel=\"noopener\">SUSE Technical Marketing</a> によるものです。ラボプレーヤーは <a href=\"https://github.com/avaleror/rodeo-cli\" target=\"_blank\" rel=\"noopener\">rodeo-cli</a> をベースにしています。",
   "legal_h": "法的情報",
+  "legal_lf": "Harbor、K3s、Kubewarden は The Linux Foundation の商標です。",
+  "legal_src": "すべてのロゴの出典とライセンス",
   "legal": [
    "社内プロジェクトです。SUSE の製品ではなく、SUSE のサポート対象外であり、無保証で提供されます。",
    "このページはシミュレーションです。値はすべてサンプルデータで、何も起動されず、費用も発生しません。",
@@ -1651,7 +1656,7 @@ SIM_LANG("ja", {
    ],
    [
     "費用を管理",
-    "月間予算を設定すると、適切なタイミングで警告されます。中断した起動の残りもここで見つけて削除できます。"
+    "月間予算を設定すると、適切なタイミングで警告されます。予算はクラウドごとで、保存されたイメージはサンドボックスと分けて表示されます。中断した起動の残りもここで見つけて削除できます。"
    ],
    [
     "クラウドでも自分のコンピューターでも",

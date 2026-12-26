@@ -244,7 +244,7 @@ SIM_LANG("de", {
   "{m} for {n} h": "{m} für {n} h",
   "Clean up the cloud accounts": "Cloud-Konten aufräumen",
   "The search covers every cloud you are signed in to.": "Die Suche umfasst jede Cloud, in der du angemeldet bist.",
-  "One budget for all clouds. Each cloud only knows its own costs, so the console adds them up and also sets the alarm in AWS Budgets, Google Cloud Billing and Azure Cost Management where you are signed in. It only warns: the dead-man switch is what stops sandboxes.": "Ein Budget für alle Clouds. Jede Cloud kennt nur ihre eigenen Kosten, deshalb zählt die Konsole sie zusammen und richtet den Alarm zusätzlich in AWS Budgets, Google Cloud Billing und Azure Cost Management ein, wo du angemeldet bist. Er warnt nur: Sandboxes stoppt der Dead-Man-Switch.",
+  "The budget counts for each cloud on its own. The console also sets the alarm in AWS Budgets, Google Cloud Billing and Azure Cost Management where you are signed in. It only warns: the dead-man switch is what stops sandboxes.": "Das Budget gilt für jede Cloud einzeln. Die Konsole richtet den Alarm zusätzlich in AWS Budgets, Google Cloud Billing und Azure Cost Management ein, wo du angemeldet bist. Er warnt nur: Sandboxes stoppt der Dead-Man-Switch.",
   "The host does not have enough free vCPUs.": "Der Host hat nicht genug freie vCPUs.",
   "The vCPU quota is not sufficient in this region.": "Das vCPU-Kontingent reicht in dieser Region nicht aus.",
   "1 resource is left on the host": "1 Ressource ist auf dem Host übrig",
@@ -290,7 +290,7 @@ SIM_LANG("de", {
   "Not every lab could be asked": "Nicht jedes Lab konnte gefragt werden",
   "The search covers the regions this console has used.": "Die Suche umfasst die Regionen, die diese Konsole benutzt hat.",
   "The console warns on the overview. It does not send mails yet. It only warns: the dead-man switch is what stops sandboxes.": "Die Konsole warnt auf der Übersicht. Mails verschickt sie noch nicht. Sie warnt nur: Sandboxes stoppt der Dead-Man-Switch.",
-  "Estimate from running times and list prices, without storage and data transfer.": "Schätzung aus Laufzeiten und Listenpreisen, ohne Speicher und Datenverkehr.",
+  "Estimate from running times, stored images and list prices, without data transfer.": "Schätzung aus Laufzeiten, gespeicherten Images und Listenpreisen, ohne Datenverkehr.",
   "User names and passwords": "Benutzernamen und Passwörter",
   "Show": "Anzeigen",
   "Hide": "Verbergen",
@@ -310,6 +310,9 @@ SIM_LANG("de", {
   "Compared with the last hardware check.": "Verglichen mit dem letzten Hardware-Check.",
   "Compared with sample values: check the hardware first.": "Verglichen mit Beispielwerten: Prüfe zuerst die Hardware.",
   "Labs on local KVM are still planned.": "Labs auf lokalem KVM sind noch geplant.",
+  "Sandboxes and builds": "Sandboxes und Builds",
+  "Images cost about {m} per month, even when nothing runs.": "Images kosten etwa {m} im Monat, auch wenn nichts läuft.",
+  "There is no image of this version yet. Everything is installed fresh, so the start takes longer.": "Von dieser Version gibt es noch kein Image. Alles wird frisch installiert, deshalb dauert der Start länger.",
   "new in the newest version": "neu in der neuesten Version",
   "no longer experimental": "nicht mehr experimentell",
   "version unknown": "Version unbekannt",
@@ -1356,9 +1359,9 @@ SIM_LANG("de", {
   "Track tested with": "Track getestet mit",
   "Switch to light mode": "In den hellen Modus wechseln",
   "Switch to dark mode": "In den dunklen Modus wechseln",
-  "of {m} budget": "von {m} Budget",
+  "Budget of {m} per cloud": "Budget von {m} je Cloud",
   "Budget alarm": "Budget-Alarm",
-  "Monthly budget": "Monatsbudget",
+  "Monthly budget per cloud": "Monatsbudget je Cloud",
   "Warn at": "Warnen bei",
   "Mail to": "Mail an",
   "your SUSE address": "deine SUSE-Adresse",
@@ -1556,6 +1559,8 @@ SIM_LANG("de", {
   "based_h": "Grundlage",
   "based": "Lab-Tracks von <a href=\"https://github.com/SUSE-Technical-Marketing\" target=\"_blank\" rel=\"noopener\">SUSE Technical Marketing</a>. Der Lab-Player baut auf <a href=\"https://github.com/avaleror/rodeo-cli\" target=\"_blank\" rel=\"noopener\">rodeo-cli</a> auf.",
   "legal_h": "Rechtliches",
+  "legal_lf": "Harbor, K3s und Kubewarden sind Marken der Linux Foundation.",
+  "legal_src": "Quellen und Lizenzen aller Logos",
   "legal": [
    "Internes Projekt: kein SUSE-Produkt, ohne Support durch SUSE und ohne Gewähr.",
    "Diese Seite ist eine Simulation. Alle Werte sind Beispieldaten; es wird nichts gestartet und nichts kostet Geld.",
@@ -1651,7 +1656,7 @@ SIM_LANG("de", {
    ],
    [
     "Kosten im Griff",
-    "Du legst ein Monatsbudget fest und wirst rechtzeitig gewarnt. Daneben findest du Reste abgebrochener Starts und entfernst sie."
+    "Du legst ein Monatsbudget fest und wirst rechtzeitig gewarnt. Es gilt je Cloud, und gespeicherte Images stehen getrennt von den Sandboxes. Daneben findest du Reste abgebrochener Starts und entfernst sie."
    ],
    [
     "Cloud oder eigener Rechner",

@@ -244,7 +244,7 @@ SIM_LANG("nl", {
   "{m} for {n} h": "{m} voor {n} u",
   "Clean up the cloud accounts": "De cloudaccounts opruimen",
   "The search covers every cloud you are signed in to.": "De zoekactie omvat elke cloud waar je bent aangemeld.",
-  "One budget for all clouds. Each cloud only knows its own costs, so the console adds them up and also sets the alarm in AWS Budgets, Google Cloud Billing and Azure Cost Management where you are signed in. It only warns: the dead-man switch is what stops sandboxes.": "Eén budget voor alle clouds. Elke cloud kent alleen zijn eigen kosten, dus telt de console ze op en stelt ze ook het alarm in AWS Budgets, Google Cloud Billing en Azure Cost Management in waar je bent aangemeld. Het waarschuwt alleen: de dead-man switch stopt de sandboxes.",
+  "The budget counts for each cloud on its own. The console also sets the alarm in AWS Budgets, Google Cloud Billing and Azure Cost Management where you are signed in. It only warns: the dead-man switch is what stops sandboxes.": "Het budget geldt voor elke cloud apart. De console stelt het alarm ook in bij AWS Budgets, Google Cloud Billing en Azure Cost Management waar je bent aangemeld. Het waarschuwt alleen: de dead-man switch stopt sandboxes.",
   "The host does not have enough free vCPUs.": "De host heeft niet genoeg vrije vCPU's.",
   "The vCPU quota is not sufficient in this region.": "Het vCPU-quotum is in deze regio niet voldoende.",
   "1 resource is left on the host": "1 resource is over op de host",
@@ -290,7 +290,7 @@ SIM_LANG("nl", {
   "Not every lab could be asked": "Niet elk lab kon worden gevraagd",
   "The search covers the regions this console has used.": "De zoekactie omvat de regio's die deze console heeft gebruikt.",
   "The console warns on the overview. It does not send mails yet. It only warns: the dead-man switch is what stops sandboxes.": "De console waarschuwt op het overzicht. Ze verstuurt nog geen e-mails. Ze waarschuwt alleen: de dead-man switch stopt de sandboxes.",
-  "Estimate from running times and list prices, without storage and data transfer.": "Schatting op basis van looptijden en catalogusprijzen, zonder opslag en dataverkeer.",
+  "Estimate from running times, stored images and list prices, without data transfer.": "Schatting op basis van looptijden, opgeslagen images en lijstprijzen, zonder dataverkeer.",
   "User names and passwords": "Gebruikersnamen en wachtwoorden",
   "Show": "Tonen",
   "Hide": "Verbergen",
@@ -310,6 +310,9 @@ SIM_LANG("nl", {
   "Compared with the last hardware check.": "Vergeleken met de laatste hardwarecontrole.",
   "Compared with sample values: check the hardware first.": "Vergeleken met voorbeeldwaarden: controleer eerst de hardware.",
   "Labs on local KVM are still planned.": "Labs op lokale KVM zijn nog gepland.",
+  "Sandboxes and builds": "Sandboxes en builds",
+  "Images cost about {m} per month, even when nothing runs.": "Images kosten ongeveer {m} per maand, ook als er niets draait.",
+  "There is no image of this version yet. Everything is installed fresh, so the start takes longer.": "Van deze versie is er nog geen image. Alles wordt vers geïnstalleerd, daarom duurt de start langer.",
   "new in the newest version": "nieuw in de nieuwste versie",
   "no longer experimental": "niet meer experimenteel",
   "version unknown": "versie onbekend",
@@ -1356,9 +1359,9 @@ SIM_LANG("nl", {
   "Track tested with": "Track getest met",
   "Switch to light mode": "Naar de lichte modus",
   "Switch to dark mode": "Naar de donkere modus",
-  "of {m} budget": "van {m} budget",
+  "Budget of {m} per cloud": "Budget van {m} per cloud",
   "Budget alarm": "Budgetalarm",
-  "Monthly budget": "Maandbudget",
+  "Monthly budget per cloud": "Maandbudget per cloud",
   "Warn at": "Waarschuwen bij",
   "Mail to": "Mail naar",
   "your SUSE address": "je SUSE-adres",
@@ -1556,6 +1559,8 @@ SIM_LANG("nl", {
   "based_h": "Gebaseerd op",
   "based": "Labtracks van <a href=\"https://github.com/SUSE-Technical-Marketing\" target=\"_blank\" rel=\"noopener\">SUSE Technical Marketing</a>. De labplayer is gebaseerd op <a href=\"https://github.com/avaleror/rodeo-cli\" target=\"_blank\" rel=\"noopener\">rodeo-cli</a>.",
   "legal_h": "Juridisch",
+  "legal_lf": "Harbor, K3s en Kubewarden zijn merken van The Linux Foundation.",
+  "legal_src": "Bronnen en licenties van alle logo's",
   "legal": [
    "Intern project: geen SUSE-product, geen ondersteuning door SUSE en zonder garantie.",
    "Deze pagina is een simulatie. Alle waarden zijn voorbeeldgegevens; er wordt niets gestart en niets kost geld.",
@@ -1651,7 +1656,7 @@ SIM_LANG("nl", {
    ],
    [
     "Kosten onder controle",
-    "Je stelt een maandbudget in en wordt op tijd gewaarschuwd. Ernaast vind je resten van afgebroken starts en verwijder je ze."
+    "Je stelt een maandbudget in en wordt op tijd gewaarschuwd. Het geldt per cloud, en opgeslagen images staan apart van de sandboxes. Ernaast vind je resten van afgebroken starts en verwijder je ze."
    ],
    [
     "Cloud of je eigen computer",

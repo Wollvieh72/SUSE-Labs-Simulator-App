@@ -40,6 +40,8 @@ SIM_LANG("en", {
   "based_h": "Built on",
   "based": "Lab tracks by <a href=\"https://github.com/SUSE-Technical-Marketing\" target=\"_blank\" rel=\"noopener\">SUSE Technical Marketing</a>. Lab player based on <a href=\"https://github.com/avaleror/rodeo-cli\" target=\"_blank\" rel=\"noopener\">rodeo-cli</a>.",
   "legal_h": "Legal",
+  "legal_lf": "Harbor, K3s and Kubewarden are trademarks of The Linux Foundation.",
+  "legal_src": "Sources and licences of all logos",
   "legal": [
    "Internal project: not a SUSE product, not supported by SUSE and provided without warranty.",
    "This page is a simulation. All values are sample data; nothing is started and nothing costs money.",
@@ -135,7 +137,7 @@ SIM_LANG("en", {
    ],
    [
     "Keep costs under control",
-    "Set a monthly budget and get warned in time. Next to it you find leftovers of aborted starts and remove them."
+    "Set a monthly budget and get warned in time. It counts for each cloud, and stored images are listed apart from sandboxes. Next to it you find leftovers of aborted starts and remove them."
    ],
    [
     "Cloud or your own computer",
