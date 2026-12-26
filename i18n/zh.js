@@ -29,6 +29,7 @@ SIM_LANG("zh", {
   "Signed off.": "已退出登录。",
   "Back in port.": "已返回港口。",
   "You can close the app now.": "现在可以关闭应用了。",
+  "You can close this page now.": "现在可以关闭页面了。",
   "Back to the app": "返回应用",
   "Reset simulation": "重置模拟",
   "Simulation reset, everything is back to the start": "模拟已重置，一切恢复到初始状态",

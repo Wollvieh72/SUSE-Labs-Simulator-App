@@ -29,6 +29,7 @@ SIM_LANG("cs", {
   "Signed off.": "Odhlášeno.",
   "Back in port.": "Zpět v přístavu.",
   "You can close the app now.": "Aplikaci teď můžete zavřít.",
+  "You can close this page now.": "Stránku teď můžete zavřít.",
   "Back to the app": "Zpět do aplikace",
   "Reset simulation": "Resetovat simulaci",
   "Simulation reset, everything is back to the start": "Simulace resetována, vše je zpět na začátku",

@@ -29,6 +29,7 @@ SIM_LANG("fr", {
   "Signed off.": "Déconnecté.",
   "Back in port.": "De retour au port.",
   "You can close the app now.": "Vous pouvez maintenant fermer l'application.",
+  "You can close this page now.": "Vous pouvez maintenant fermer la page.",
   "Back to the app": "Revenir à l'application",
   "Reset simulation": "Réinitialiser la simulation",
   "Simulation reset, everything is back to the start": "Simulation réinitialisée, tout est revenu au point de départ",

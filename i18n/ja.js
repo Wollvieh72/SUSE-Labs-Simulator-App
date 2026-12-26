@@ -29,6 +29,7 @@ SIM_LANG("ja", {
   "Signed off.": "サインオフしました。",
   "Back in port.": "港に戻りました。",
   "You can close the app now.": "アプリを閉じても大丈夫です。",
+  "You can close this page now.": "ページを閉じても大丈夫です。",
   "Back to the app": "アプリに戻る",
   "Reset simulation": "シミュレーションをリセット",
   "Simulation reset, everything is back to the start": "シミュレーションをリセットしました。すべて最初の状態に戻りました",

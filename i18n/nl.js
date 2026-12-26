@@ -29,6 +29,7 @@ SIM_LANG("nl", {
   "Signed off.": "Afgemeld.",
   "Back in port.": "Terug in de haven.",
   "You can close the app now.": "Je kunt de app nu sluiten.",
+  "You can close this page now.": "Je kunt de pagina nu sluiten.",
   "Back to the app": "Terug naar de app",
   "Reset simulation": "Simulatie resetten",
   "Simulation reset, everything is back to the start": "Simulatie gereset, alles staat weer aan het begin",
