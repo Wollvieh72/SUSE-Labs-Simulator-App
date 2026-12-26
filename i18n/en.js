@@ -130,6 +130,10 @@ SIM_LANG("en", {
     "The console shows which versions you have and what is newer. If it would not start after an update, it goes back by itself."
    ],
    [
+    "New content, by itself",
+    "At every start the console looks for new chapters and new labs from Technical Marketing. You decide whether your labs use them."
+   ],
+   [
     "Keep costs under control",
     "Set a monthly budget and get warned in time. Next to it you find leftovers of aborted starts and remove them."
    ],
