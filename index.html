@@ -993,6 +993,13 @@ function deadCard(id,sb){return `<section class="card dead"><div class="row sp">
     <div class="seg" role="group" aria-label="Extend">${[1,2,4,8].map(h=>`<button data-a="extend" data-id="${id}" data-h="${h}">+${h} h</button>`).join('')}</div>
     <div class="row"><button class="btn sm" data-a="askDeadOff" data-id="${id}">Switch off</button></div>`}
    <p class="note" style="margin:0">${isKvm(id)?'A timer on the host shuts the VMs of the lab down and removes them. It works even if this console is not running.':'A timer on the hosts of the lab shuts them down and the cloud deletes them. It works even if this console is not running.'}</p></section>`}
+/* the budget counts for each cloud: what is left where, before something new is started */
+function leftCard(id){const k0=provOf(id);if(k0==='KVM')return '';
+  const perm=S.comp.life==='perm',cost=L=>L.rate*(perm?24:+S.ttl||6),left=k=>Math.max(0,bud().amt-(spentBy()[k]||0)),ks=['AWS','GCP','Azure'].filter(k=>!LIVE||clOn(k)||k===k0||S.lcp?.[id]?.includes(k)),top=ks.reduce((a,k)=>left(k)>left(a)?k:a),c=cost(lab(id));
+  return `<section class="card" id="leftcard"><h2>Left of the budget this month ${LIVE?'':tag('budget')}</h2>${ks.map(k=>`<div class="lft"><div class="row sp"><span class="cst">${pv(k,1)}<b>${PROV[k][1]}</b></span><span>${k===top&&ks.length>1?'<span class="tag ok">most room</span> ':''}<b class="mono">${money(left(k))}</b></span></div><div class="prog bud${left(k)<c&&k===k0?' wa':''}" aria-hidden="true"><i style="width:${left(k)/bud().amt*100}%"></i></div></div>`).join('')}
+   ${LIVE?'':`<div class="row sp lft"><span class="cst">${pv('KVM',1)}<b>${PROV.KVM[1]}</b></span><span class="k">only disk space on your computer</span></div>`}
+   <p class="note" style="margin:0">${perm?`Running for a day costs about ${money(c)}.`:`This start costs about ${money(c)}.`}</p>${left(k0)<c?'<div class="banner wa">This start does not fit into what is left. Delete images you do not need, or choose a shorter time.</div>':''}
+   ${LIVE||!LABS[id]?'':'<p class="note" style="margin:0">This lab runs on AWS today. The other places are planned; an image has to be built there once.</p>'}</section>`}
 function tSandbox(id,L,st,j){const sb=st.sb;const other=sbOther(id),imgOK=other||imgReady(id);
   if(j&&(j.kind==='start'||j.kind==='destroy'||j.kind==='custom'))return `<div class="two"><section class="card"><h2>${j.kind==='destroy'?'Removing the sandbox':'Starting the sandbox'}</h2><div class="prog w"><i style="width:${(j.i+j.t/j.steps[Math.min(j.i,j.steps.length-1)][1])/j.steps.length*100}%"></i></div><p class="note">Step ${Math.min(j.i+1,j.steps.length)} of ${j.steps.length}: ${esc(j.steps[Math.min(j.i,j.steps.length-1)][0])}</p></section>${logPanel(j)}</div>`;
   if(sb?.st==='running')return `<div class="two"><section class="card hi"><div class="row sp"><h2>Sandbox running</h2>${LIVE?'':'<span class="tag ok">Health green</span>'}</div>
@@ -1007,7 +1014,7 @@ function tSandbox(id,L,st,j){const sb=st.sb;const other=sbOther(id),imgOK=other|
    <div class="radio"><label><input type="radio" name="life" value="temp" data-c="life"${S.comp.life!=='perm'?' checked':''}> Temporary · dead-man switch after <select class="in" id="ttl" data-c="ttl" style="min-height:36px">${[2,4,6,8,12,24].map(h=>`<option${(S.ttl||6)==h?' selected':''}>${h}</option>`).join('')}</select> h</label>
    <label><input type="radio" name="life" value="perm" data-c="life"${S.comp.life==='perm'?' checked':''}> ${isKvm(id)?'Permanent, no dead-man switch':`Permanent, no dead-man switch · about ${money(L.rate*24)} per day`}</label></div>
    <button class="btn pri" data-a="start" data-id="${id}"${imgOK&&loggedIn()&&!j?'':' disabled'}>Start sandbox</button>${other&&!Object.keys(st.img).some(r=>amiOk(id,other.v,r))?'':`<p class="note">Starts from the images in ${locOf(id)}, then re-homing and a health check.</p>`}</section>
-   <section class="card"><h2>What you get</h2>${L.inst.map(i=>`<div class="row sp"><span>${i[0]}</span><span class="mono">${i[1]}</span></div>`).join('')}<span class="k">${costH(id)}</span></section>${NEEDS[id]?specCard(NEEDS[id]):''}</div>`}
+   ${leftCard(id)}<section class="card"><h2>What you get</h2>${L.inst.map(i=>`<div class="row sp"><span>${i[0]}</span><span class="mono">${i[1]}</span></div>`).join('')}<span class="k">${costH(id)}</span></section>${NEEDS[id]?specCard(NEEDS[id]):''}</div>`}
 /* user names and passwords the lab made up; the console fetches them only when asked */
 function pwCard(id){const p=S.pw?.id===id?S.pw.l:null;if(labState(id).sb?.st!=='running')return '';
   return `<section class="card pwc"><div class="row sp"><h2>User names and passwords</h2><button class="btn sm" data-a="${p?'pwHide':'pwShow'}" data-id="${id}">${p?'Hide':'Show'}</button></div>
@@ -2018,7 +2025,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-26f',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-26g',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
