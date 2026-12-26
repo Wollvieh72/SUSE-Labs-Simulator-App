@@ -875,7 +875,7 @@ function vOverview(){const rb=rateBy();
     <div class="card"><span class="k">Sandboxes</span><span class="big">${running().length}<small> running</small></span></div>
     <div class="card"><span class="k">Jobs</span><span class="big">${jobsRun.length}<small> running</small></span></div>${clOn('KVM')||S.custom.some(c=>c.prov==='KVM'&&c.sb)?`<div class="card hostc"><span class="cst">${pv('KVM')}<span class="k">Local host</span></span>${LIVE?'':useBars(hostUse())+hostNote()}<span class="k">Local labs cost no cloud money. What counts here is how much of the host is in use.</span></div>`:''}</section>${X()?'</div>':''}
   ${cntCard(0)}<section class="grid" aria-label="Labs">${allLabs().map(labCard).join('')}</section>
-  ${LIVE?'':lcOverview()}<section class="card" aria-label="Recent jobs"><div class="row sp"><h2>Recent jobs</h2><a href="#jobs">All jobs</a></div>${jobsTable(S.jobs.slice(0,5))}</section>`}
+  ${lcOverview()}<section class="card" aria-label="Recent jobs"><div class="row sp"><h2>Recent jobs</h2><a href="#jobs">All jobs</a></div>${jobsTable(S.jobs.slice(0,5))}</section>`}
 function labCard(id){const L=lab(id),st=labState(id),j=activeJob(id),sb=st.sb;
   const tag=sb?.st==='running'?'<span class="tag ok">Running</span>':j?`<span class="tag wa">${j.kind==='build'?'Image building':j.kind==='start'?'Starting':j.kind==='destroy'?'Removing':'Working'}</span>`:'<span class="tag ne">Idle</span>';
   let body='';
@@ -959,7 +959,7 @@ function vLogins(){const n=clAll().length,V=VS();
 
 /* ---------- lab page ---------- */
 function vLab(id){const L=lab(id),st=labState(id);if(!L)return '<p>Unknown lab.</p>';
-  const tabs=[['images','Images'],['sandbox','Sandbox'],['access','Access'],['infra','Infrastructure'],['cred','Credentials'],['scen','Scenarios'+tag('scen')],...(LC[id]?[['life','Lifecycle'+tag('life')]]:[])];
+  const tabs=[['images','Images'],['sandbox','Sandbox'],['access','Access'],['infra','Infrastructure'],['cred','Credentials'],['scen','Scenarios'+tag('scen')],...(LC[id]?[['life','Lifecycle'+lifeTag()]]:[])];
   const j=activeJob(id);
   return `<div class="note"><a href="#overview">Overview</a> / Labs / ${esc(L.name)}</div>`+header(esc(L.name))+(LABS[id]?'':planned('composer'))+needLogin()+labNote(id)+
   `${X()?'<div class="tlab"><div>':''}${L.logo?plogo(L.logo):''}<div class="k">${esc(L.sub)} · ${whereTxt(id)}</div><div class="plrow">${plTag(plOf(id))}</div>${X()?'</div>'+art(id)+'</div>':''}${provOf(id)==='AWS'&&st.sb&&st.sb.loc&&st.sb.loc!==S.loc?`<div class="banner ba">The sandbox of this lab runs in ${st.sb.loc}. Switch the location back to see its images; the sandbox itself is managed here as usual.</div>`:''}
@@ -973,7 +973,7 @@ function tImages(id,L,st,j){const anyB=S.jobs.find(x=>x.lab===id&&x.kind==='buil
    <div class="row"><span class="tag ${v==='OK'?'ok':v==='STALE'||v==='NONE'?'ba':'wa'}">${b&&b.role===r&&!b.bundle?'BUILDING':v}</span>${b&&b.role===r&&!b.bundle?'':`<button class="btn sm" data-a="build" data-id="${id}" data-r="${esc(r)}"${loggedIn()&&!anyB&&typeOK(id)?'':' disabled'}>Build</button>`}</div></div>`).join('')}
   ${(IVB[id]||[]).slice(1).filter(x=>ivHas(id,x.id)||b?.bundle===x.id).map(x=>`<div class="row sp" style="padding:12px;border:1px solid var(--line);border-radius:8px"><div><b>host</b><div class="k">candidate, not tested yet</div><div class="k mono" translate="no">${x.v} · ${x.c}</div></div><span class="tag ${ivHas(id,x.id)?'ok':'wa'}">${ivHas(id,x.id)?'OK':'BUILDING'}</span></div>`).join('')}
   <div class="kv"><span>Cost of a build</span>${cst(provOf(id),'about '+money(L.rate*.9))}<span>Duration</span><span>${dur((BUILD[id==='mlm'?'host':'def']).reduce((a,s)=>a+s[1],0))}</span></div><p class="note">A build replaces the image only when its checks pass.</p></section>
-  ${b?logPanel(b):`<section class="card">${geeko('coffee',say('<h2>No build running</h2><p class="note" style="margin:4px 0 0">Builds run on the server and survive closing the browser.</p>','<h2>Nothing cooking</h2><p class="note" style="margin:4px 0 0">Tea break. Builds run on the server, so you can close the browser any time.</p>'))}</section>`}</div>${LIVE?'':amiCard(id)}`}
+  ${b?logPanel(b):`<section class="card">${geeko('coffee',say('<h2>No build running</h2><p class="note" style="margin:4px 0 0">Builds run on the server and survive closing the browser.</p>','<h2>Nothing cooking</h2><p class="note" style="margin:4px 0 0">Tea break. Builds run on the server, so you can close the browser any time.</p>'))}</section>`}</div>${amiCard(id)}`}
 /* the timer on the hosts that ends a sandbox: extend, switch off, switch on again */
 function deadCard(id,sb){return `<section class="card dead"><div class="row sp"><h2>Dead-man switch</h2><span class="tag ${sb.perm?'wa':'ok'}">${sb.perm?'off':'on'}</span></div>
    ${sb.perm?`<p class="note" style="margin:0">${isKvm(id)?permText(id):'This sandbox runs and costs money until you remove it.'}</p>
@@ -1085,29 +1085,35 @@ function tScen(id,L,st){const run=st.sb?.st==='running';const fit=SCEN.filter(s=
 /* ---------- interview (custom labs) ----------
    Everything here is data: a new lab only adds its bundles and needs. Versions and maturity as of Dec 2026, from the
    Harvester release notes and docs; the images and the track status are samples. m: ga | exp | std (long established). */
+const lifeTag=()=>LIVE?'':tag('life');
 const IVB={harvester:[{id:'1.8',v:'Harvester 1.8.2',c:'Kube-OVN 1.15.4',st:'tested'},{id:'1.9',v:'Harvester 1.9.1',c:'Kube-OVN 1.16.2',st:'candidate'}],
  rancher:[{id:'2.15',v:'Rancher Prime 2.15.3',c:'',st:'tested'}],mlm:[{id:'5.2',v:'SUSE Multi-Linux Manager 5.2',c:'',st:'tested'}]};
-const IVN={harvester:[['nsx','Network like VMware NSX',{'1.8':'exp','1.9':'ga'},'Load balancer, VPN, IDS/IPS',1],['net','Overlay networks and VPC',{'1.8':'exp','1.9':'ga'}],['nat','VPC NAT gateway',{'1.8':'exp','1.9':'ga'}],
-   ['guest','Guest clusters on overlay networks',{'1.9':'exp'},'Load balancer and shared storage are not validated'],['live','Live-migrate a VM',{'1.8':'std','1.9':'std'}],['snap','Snapshots and restore',{'1.8':'std','1.9':'std'}]],
+const IVN={harvester:[['guest','Guest clusters on overlay networks',{'1.9':'exp'},'Load balancer and shared storage are not validated'],
+   ['nsx','Network like VMware NSX',{'1.8':'exp','1.9':'ga'},'Load balancer, VPN, IDS/IPS',1],['net','Overlay networks and VPC',{'1.8':'exp','1.9':'ga'}],['nat','VPC NAT gateway',{'1.8':'exp','1.9':'ga'}],['live','Live-migrate a VM',{'1.8':'std','1.9':'std'}],['snap','Snapshots and restore',{'1.8':'std','1.9':'std'}]],
  rancher:[['down','Downstream clusters',{'2.15':'std'}],['zero','Zero trust with SUSE Security',{'2.15':'std'}],['obs','Observability: find the noisy pod',{'2.15':'std'}]],
  mlm:[['patch','Patch 40 servers in one go',{'5.2':'std'}],['lib','Liberate a RHEL or CentOS instance',{'5.2':'std'}],['clm','Content lifecycle: dev to prod',{'5.2':'std'}]]};
 
 const IVKIT={harvester:'harv',rancher:'prime',mlm:'mlm'},IVTRACK={harvester:{'1.8':1,'1.9':'chapters 1 and 6 need a check'},rancher:{'2.15':1},mlm:{'5.2':1}};
 const IVNEW={aws:'You need a new AMI',gcp:'You need a new GCP image',azure:'You need a new Azure image',kvm:'You need a new local image'};
+/* what the newest version changes about a topic */
+const verCmp=(a,b)=>a.localeCompare(b,'en',{numeric:true});
+function ivNews(p,n){const v=IVB[p].map(b=>b.id).sort(verCmp);if(v.length<2)return '';const x=n[2][v.at(-1)],y=n[2][v.at(-2)];return x&&!y?'new in the newest version':x==='ga'&&y==='exp'?'no longer experimental':''}
+/* where a lab can run already */
+const ivRuns=(p,w)=>LIVE?!!S.lcp?.[p]?.includes(w):w==='aws',ivPlan=(a,w)=>ivRuns(a.product,w)?'':'planned';
 const IVQ={
  goal:['What is the reason for this lab?','Reason',()=>[['feature','Try a feature'],['compare','Compare with another product'],['poc','Customer proof of concept'],['bug','Reproduce a problem'],['track','Build a new track'],['train','Training']]],
  product:['Which product is it about?','Product',()=>[['harvester','<span translate="no">Harvester</span>'],['rancher','<span translate="no">Rancher</span>'],['mlm','<span translate="no">Multi-Linux Manager</span>']]],
- need:['What do you want to show?','Need',a=>IVN[a.product].filter(n=>a.goal!=='compare'||n[4]).map(n=>[n[0],n[1],n[4]?'comparison profile':''])],
+ need:['What do you want to show?','Need',a=>IVN[a.product].filter(n=>a.goal!=='compare'||n[4]).map(n=>[n[0],n[1],[n[4]?'comparison profile':'',ivNews(a.product,n)].filter(Boolean).join(' · ')])],
  mat:['Which maturity do you accept?','Maturity',()=>[['ga','GA only','ready for production use'],['exp','Experimental too','fine for a first look']]],
  ver:['Does it have to be a certain version?','Version',a=>[['auto','Let the interview decide'],...IVB[a.product].map(b=>[b.id,`<span translate="no">${b.v}</span>`,b.st==='tested'?'tested':'candidate, not tested yet'])]],
- where:['Where should it run?','Where',()=>[['aws',pv('AWS',1)+' <span translate="no">AWS</span>'],['gcp',pv('GCP',1)+' <span translate="no">Google Cloud</span>','planned'],['azure',pv('Azure',1)+' <span translate="no">Microsoft Azure</span>','planned'],['kvm',pv('KVM',1)+' Local KVM','planned']]],
+ where:['Where should it run?','Where',a=>[['aws',pv('AWS',1)+' <span translate="no">AWS</span>',ivPlan(a,'aws')],['gcp',pv('GCP',1)+' <span translate="no">Google Cloud</span>',ivPlan(a,'gcp')],['azure',pv('Azure',1)+' <span translate="no">Microsoft Azure</span>',ivPlan(a,'azure')],['kvm',pv('KVM',1)+' Local KVM',ivPlan(a,'kvm')]]],
  player:['Do you want to use the lab player?','Lab player',()=>[['no','Without lab player'],['yes','With the existing track'],['new','As the basis for a new track']]]};
 const iv=()=>S.iv||(S.iv={on:1,i:0,a:{}});
 const ivNeed=a=>IVN[a.product]?.find(n=>n[0]===a.need);
 /* only ask what is still open: one product with a profile, no maturity without experimental parts, one version, new track */
 function ivSteps(){const a=iv().a,q=['goal'];if(a.goal==='compare'){const p=Object.keys(IVN).filter(k=>IVN[k].some(n=>n[4]));if(p.length===1)a.product=p[0];else q.push('product')}else q.push('product');
   q.push('need');const n=ivNeed(a);if(!n||Object.values(n[2]).includes('exp'))q.push('mat');if(!a.product||IVB[a.product].length>1)q.push('ver');q.push('where');if(a.goal!=='track')q.push('player');return q}
-/* AMIs per lab and region (sample data; snapshot storage at a sample $0.05 per GB and month) */
+/* images per lab and region (sample data; snapshot storage at a sample $0.05 per GB and month) */
 const AMI_GB=.05,AMIS0={harvester:[['ami-0c41e9a7d2f1b8350','1.8','host','Harvester 1.8.2','2026-12-14',180,'current',1],['ami-07d2b6e1f9a3c4410','1.8','host','Harvester 1.8.1','2026-10-02',176,'replaced'],['ami-0f83a1c5e7b2d9614','1.7','host','Harvester 1.7.3','2026-08-21',171,'retiring']],
  rancher:[['ami-0a9d3c7e1b5f2846d','2.15','manager','Rancher Prime 2.15.3','2026-12-11',60,'current'],['ami-0e5b7f2a9c1d3864b','2.15','ops','Rancher Prime 2.15.3','2026-12-11',120,'current'],['ami-03c8e1d6a4b9f2705','2.15','production','Rancher Prime 2.15.3','2026-12-11',90,'current'],['ami-0b6f4a2c8e3d1957a','2.14','production','Rancher Prime 2.14.5','2026-09-10',88,'kept',0,'PoC for customer X until March 2027']],
  mlm:[['ami-0d2e8b4f6a1c7935e','5.2','host','SUSE Multi-Linux Manager 5.2','2026-12-16',310,'current'],['ami-09a1f5c3e7d2b4806','5.1','host','SUSE Multi-Linux Manager 5.1','2026-07-30',290,'replaced'],['ami-06e3b9d1f8a2c5417','5.0','host','SUSE Multi-Linux Manager 5.0','2026-02-12',275,'retiring']]};
@@ -1116,60 +1122,62 @@ function amis(id,loc=S.loc){if(!S.amis)S.amis=amisInit();return S.amis[id+'|'+lo
 const amiId=()=>'ami-0'+Array.from({length:16},()=>'0123456789abcdef'[Math.floor(Math.random()*16)]).join('');
 function amiAdd(j){if(!IVB[j.lab])return;const loc=j.loc||S.loc,l=amis(j.lab,loc),b=j.bundle||IVB[j.lab][0].id,B=IVB[j.lab].find(x=>x.id===b),old=l.find(a=>a.role===j.role);
   l.forEach(a=>{if(a.role===j.role&&a.b===b&&a.st==='current')a.st='replaced'});l.unshift({id:amiId(),b,role:j.role,v:B.v,date:'2026-12-22',gb:old?old.gb:150,st:'current'})}
-function amiUsed(id,a){if(a.st!=='current')return [];const u=[],sb=labState(id).sb;if(IVTRACK[id]?.[a.b]===1)u.push('the track');if(a.rec)u.push('a recipe');if(sb?.st==='running'&&a.b===IVB[id][0].id&&(sb.loc||S.loc)===S.loc)u.push('the running sandbox');return u}
+function amiUsed(id,a){if(a.used)return a.used;if(a.st!=='current')return [];const u=[],sb=labState(id).sb;if(IVTRACK[id]?.[a.b]===1)u.push('the track');if(a.rec)u.push('a recipe');if(sb?.st==='running'&&a.b===IVB[id][0].id&&(sb.loc||S.loc)===S.loc)u.push('the running sandbox');return u}
 const amiOk=(p,v,role)=>amis(p).some(a=>a.v===v&&(!role||a.role===role)&&(a.st==='current'||a.st==='kept'));
 const ivHas=(p,b)=>{const B=IVB[p].find(x=>x.id===b);return Object.keys(S.labs[p].img).every(r=>amiOk(p,B.v,r))};
-function amiCard(id){if(!IVB[id])return '';const l=amis(id),cost=a=>a.gb*AMI_GB,old=l.filter(a=>a.st==='replaced'||a.st==='retiring'),save=old.reduce((x,a)=>x+cost(a),0);
-  const tag={current:['ok','current'],kept:['kp','kept'],replaced:['ne','replaced'],retiring:['ba','retiring']};
-  return `<section class="card" id="amicard" aria-label="Manage AMIs"><div class="row sp"><h2>Manage AMIs</h2><span class="k">${S.loc}</span></div>
-   <p class="note" style="margin:0">AMIs cost money even when unused, because their snapshots stay stored. On GCP, Azure and local KVM the same applies to their images.</p>
+function amiCard(id){if(!IVB[id])return '';const l=amis(id),cost=a=>a.cost??a.gb*AMI_GB,who=l.filter(a=>a.st==='unknown'),old=l.filter(a=>a.st==='replaced'||a.st==='retiring'),save=old.reduce((x,a)=>x+cost(a),0);
+  const tag={current:['ok','current'],kept:['kp','kept'],replaced:['ne','replaced'],retiring:['ba','retiring'],unknown:['wa','version unknown']};
+  return `<section class="card" id="amicard" aria-label="Manage images"><div class="row sp"><h2>Manage images</h2><span class="k">${S.loc}</span></div>
+   <p class="note" style="margin:0">Images cost money even when unused, because they stay stored. On local KVM they take disk space instead.</p>
+   ${who.length?`<div class="banner wa"><div>These images do not say which version they contain, so they are not used for recommendations. Which one is it?</div><div class="row" style="margin-top:8px">${IVB[id].map(b=>`<button class="btn sm" data-a="amiKnow" data-id="${id}" data-k="${b.id}">${`<span translate="no">${esc(b.v)}</span>`}</button>`).join('')}</div></div>`:''}
    ${l.length?l.map(a=>{const u=amiUsed(id,a),ed=S.amiEdit===a.id;return `<div class="row sp ami"><div style="flex:1 1 240px;display:flex;flex-direction:column;gap:3px">
      <div class="row" style="gap:8px"><b>${esc(a.role)}</b><span class="tag ${tag[a.st][0]}">${tag[a.st][1]}</span></div>
-     <div class="k mono" translate="no">${esc(a.v)} · ${a.id}</div>
-     <div class="k"><span>Built</span> <span class="mono">${a.date}</span> · <span class="mono">${a.gb} GB</span> · <span>${money(cost(a))} per month</span></div>
+     <div class="k mono" translate="no">${a.v?esc(a.v)+' · ':''}${esc(a.id)}</div>
+     <div class="k"><span>Built</span> <span class="mono">${a.date}</span> · <span class="mono">${a.gb??'–'} GB</span> · <span>${money(cost(a))} per month</span></div>
      ${u.length?`<div class="k"><span>Used by</span>: ${u.map(x=>`<span>${x}</span>`).join(', ')}</div>`:''}${a.st==='kept'?`<div class="k"><span>Reason</span>: <span>${esc(a.why||'')}</span></div>`:''}
-     ${ed?`<div class="row" style="margin-top:6px"><label for="amiwhy" style="position:absolute;left:-9999px">Reason</label><input class="in" id="amiwhy" autocomplete="off" placeholder="Reason, e.g. customer PoC until March 2027" style="flex:1 1 220px"><button class="btn sm pri" data-a="amiKeepSave" data-k="${a.id}">Save</button><button class="btn sm" data-a="amiKeepCancel">Cancel</button></div>`:''}</div>
-    <div class="row">${a.st==='kept'?`<button class="btn sm" data-a="amiRelease" data-k="${a.id}">Release</button>`:ed?'':`<button class="btn sm" data-a="amiKeep" data-k="${a.id}">Keep</button>`}<button class="btn sm dan" data-a="amiDel" data-k="${a.id}" data-id="${id}">Delete</button></div></div>`}).join('')
-   :'<p class="note" style="margin:0">No AMIs in this region yet.</p>'}
-   <div class="row sp"><span class="cst k">${pv('AWS')}<span>${`Storage: ${money(l.reduce((x,a)=>x+cost(a),0))} per month`}</span></span>${old.length?`<div class="row"><span class="k">${`Possible saving: ${money(save)} per month`}</span><button class="btn sm" data-a="amiClean" data-id="${id}">Clean up</button></div>`:''}</div>
-   <p class="sample" style="margin:0">Sample price: ${money(AMI_GB)} per GB and month.</p></section>`}
+     ${ed?`<div class="row" style="margin-top:6px"><label for="amiwhy" style="position:absolute;left:-9999px">Reason</label><input class="in" id="amiwhy" autocomplete="off" placeholder="Reason, e.g. customer PoC until March 2027" style="flex:1 1 220px"><button class="btn sm pri" data-a="amiKeepSave" data-id="${id}" data-k="${a.id}">Save</button><button class="btn sm" data-a="amiKeepCancel">Cancel</button></div>`:''}</div>
+    <div class="row">${a.st==='kept'?`<button class="btn sm" data-a="amiRelease" data-id="${id}" data-k="${a.id}">Release</button>`:ed?'':`<button class="btn sm" data-a="amiKeep" data-k="${a.id}">Keep</button>`}<button class="btn sm dan" data-a="amiDel" data-k="${a.id}" data-id="${id}">Delete</button></div></div>`}).join('')
+   :'<p class="note" style="margin:0">No images here yet.</p>'}
+   <div class="row sp"><span class="cst k">${pv(provOf(id))}<span>${`Storage: ${money(l.reduce((x,a)=>x+cost(a),0))} per month`}</span></span>${old.length?`<div class="row"><span class="k">${`Possible saving: ${money(save)} per month`}</span><button class="btn sm" data-a="amiClean" data-id="${id}">Clean up</button></div>`:''}</div>
+   ${LIVE?'<p class="note" style="margin:0">At most: only the used part of an image is billed.</p>':`<p class="sample" style="margin:0">Sample price: ${money(AMI_GB)} per GB and month.</p>`}</section>`}
 const ivBuilding=(p,b)=>S.jobs.some(j=>j.st==='running'&&j.lab===p&&j.bundle===b&&(j.loc||S.loc)===S.loc);
-function ivResult(){const a=iv().a,p=a.product,n=ivNeed(a),B=IVB[p],ok=(b,ver)=>n[2][b.id]&&!(a.mat==='ga'&&n[2][b.id]==='exp')&&(!ver||ver==='auto'||ver===b.id);
+function ivResult(){if(LIVE)return LIVE.interview(iv());const a=iv().a,p=a.product,n=ivNeed(a),B=IVB[p],ok=(b,ver)=>n[2][b.id]&&!(a.mat==='ga'&&n[2][b.id]==='exp')&&(!ver||ver==='auto'||ver===b.id);
   const fit=B.filter(b=>ok(b,a.ver)),aws=a.where==='aws',have=aws?B.filter(b=>ivHas(p,b.id)):[],r={p,n,have,aws};
   if(!fit.length){r.k='ba';const any=B.some(b=>ok(b));r.t=any?'Your answers do not go together':'No GA version yet';r.s=any?'The version you picked does not cover this. Let the interview decide, or change the request.':'This feature is still experimental in every known version.';return r}
   const mine=[...fit].reverse().find(b=>have.includes(b)),last=l=>l[l.length-1];r.b=mine||last(fit.filter(b=>b.st==='tested'))||last(fit);
-  if(mine){r.k='ok';r.t='You can use your AMI';r.s=n[2][mine.id]==='exp'?'What you asked for is included, but it is still experimental in this version.':'Your AMI contains everything you asked for.'}
-  else{r.k='wa';r.t=IVNEW[a.where];r.s=!aws?'An image only works on its own provider. Your AMI cannot be used there.':!have.length?'There is no AMI for this lab in this region yet.':have.some(b=>n[2][b.id]==='exp')&&a.mat==='ga'?'Your AMI has it only as an experimental feature.':'The version in your AMI does not cover this.'}
+  if(mine){r.k='ok';r.t='You can use your image';r.s=n[2][mine.id]==='exp'?'What you asked for is included, but it is still experimental in this version.':'Your image contains everything you asked for.'}
+  else{r.k='wa';r.t=IVNEW[a.where];r.s=!aws?'An image only works on its own provider. The one you have cannot be used there.':!have.length?'There is no image for this lab here yet.':have.some(b=>n[2][b.id]==='exp')&&a.mat==='ga'?'Your image has it only as an experimental feature.':'The version in your image does not cover this.'}
   return r}
 function ivCard(){const I=iv(),Q=ivSteps();
-  if(!I.on)return `<section class="card ivbar"><div><h2>Interview${tag('life')}</h2><span class="note">Finds out whether the AMIs of existing labs can still be used or whether one or more new ones have to be built.</span></div><button class="btn" data-a="ivOpen">Start the interview</button></section>`;
-  const top=x=>`<div class="row sp"><h2>Interview${tag('life')}</h2><span class="stepn">${x}</span></div>`;
-  if(I.i<Q.length){const [t,,f]=IVQ[Q[I.i]];return `<section class="card" id="ivcard" aria-label="Interview">${top(`Question ${I.i+1} of ${Q.length}`)}${I.i?'':'<p class="note" style="margin:0">Finds out whether the AMIs of existing labs can still be used or whether one or more new ones have to be built.</p><p class="note" style="margin:0">A few questions about the purpose. You do not need to know any version numbers.</p>'}
+  if(!I.on)return `<section class="card ivbar"><div><h2>Interview${lifeTag()}</h2><span class="note">Finds out whether the images of existing labs can still be used or whether one or more new ones have to be built.</span></div><button class="btn" data-a="ivOpen">Start the interview</button></section>`;
+  const top=x=>`<div class="row sp"><h2>Interview${lifeTag()}</h2><span class="stepn">${x}</span></div>`;
+  if(I.i<Q.length){const [t,,f]=IVQ[Q[I.i]];return `<section class="card" id="ivcard" aria-label="Interview">${top(`Question ${I.i+1} of ${Q.length}`)}${I.i?'':'<p class="note" style="margin:0">Finds out whether the images of existing labs can still be used or whether one or more new ones have to be built.</p><p class="note" style="margin:0">A few questions about the purpose. You do not need to know any version numbers.</p>'}
    <div class="prog"><i style="width:${I.i/Q.length*100}%"></i></div><h3 style="font-size:17px">${t}</h3>
    <div class="opt iv">${f(I.a).map(o=>`<button aria-pressed="${I.a[Q[I.i]]===o[0]}" data-a="ivSet" data-k="${Q[I.i]}" data-v="${o[0]}"><strong>${o[1]}</strong>${o[2]?`<span>${o[2]}</span>`:''}</button>`).join('')}</div>
    <div class="row sp">${I.i?'<button class="btn sm" data-a="ivBack">Back</button>':'<span></span>'}<button class="lnk" data-a="ivSkip">Skip the interview</button></div></section>`}
-  const a=I.a,r=ivResult(),no=v=>`<span translate="no">${v}</span>`,mt={ga:no('GA'),exp:'<span>experimental</span>',std:no('GA')},busy=r.b&&ivBuilding(r.p,r.b.id),player=a.goal==='track'?'new':a.player;
+  const a=I.a,r=ivResult();if(!r)return `<section class="card" id="ivcard" aria-label="Interview">${top('Result')}<p class="note" style="margin:0">Checking…</p></section>`;
+  const no=v=>`<span translate="no">${v}</span>`,mt={ga:no('GA'),exp:'<span>experimental</span>',std:no('GA')},busy=!LIVE&&r.b&&ivBuilding(r.p,r.b.id),player=a.goal==='track'?'new':a.player;
   const pl=player==='no'?'not used':player==='new'?'new track, starts empty':!r.b?'none':IVTRACK[r.p][r.b.id]===1?'the track works with this version':IVTRACK[r.p][r.b.id];
   const first=r.b&&r.b.id===IVB[r.p][0].id,labels=Q.map(k=>[IVQ[k][1],IVQ[k][2](a).find(o=>o[0]===a[k])?.[1]||'']);
   return `<section class="card" id="ivcard" aria-label="Interview">${top('Result')}<div class="ivres ${r.k}"><b>${r.t}</b><span>${r.s}</span></div>
-   <div class="kv">${r.aws?`<span>Your AMI</span><span>${r.have.length?no(r.have.map(b=>b.v+(b.c?' · '+b.c:'')).join('<br>')):'none'}</span>`:''}${r.b?`<span>Needed</span><span>${no(r.b.v+(r.b.c?' · '+r.b.c:''))}</span><span>Maturity</span>${mt[r.n[2][r.b.id]]}`:''}
-    ${r.k==='wa'&&r.aws&&!busy?`<span>New AMIs</span><span>1 AMI · host · about ${BUILD.def.reduce((x,y)=>x+y[1],0)} min</span><span>Cost</span>${cst('AWS','about '+money(lab(r.p).rate*.9))}`:''}<span>Lab player</span><span>${pl}</span>${r.n[3]?`<span>Open points</span><span>${r.n[3]}</span>`:''}</div>
+   <div class="kv">${r.aws?`<span>Your image</span><span>${r.have.length?no(r.have.map(b=>b.v+(b.c?' · '+b.c:'')).join('<br>')):'none'}</span>`:''}${r.b?`<span>Needed</span><span>${no(r.b.v+(r.b.c?' · '+r.b.c:''))}</span><span>Maturity</span>${mt[r.n[2][r.b.id]]}`:''}
+    ${r.k==='wa'&&r.aws&&!busy&&!LIVE?`<span>New images</span><span>1 image · host · about ${BUILD.def.reduce((x,y)=>x+y[1],0)} min</span><span>Cost</span>${cst('AWS','about '+money(lab(r.p).rate*.9))}`:''}<span>Lab player</span><span>${pl}</span>${r.n[3]?`<span>Open points</span><span>${r.n[3]}</span>`:''}</div>
    ${r.n[4]?'<p class="note" style="margin:0">The comparison is a basis for discussion, not proof of equivalence.</p>':''}
-   ${r.b&&!r.aws?'<div class="banner ne">This provider is still planned.</div>':''}${busy?'<div class="banner wa">The AMI is being built. You can follow it under Jobs.</div>':''}
-   <div class="row">${r.k==='ok'?'<button class="btn pri" data-a="ivUse">Set up this lab</button>':''}${r.k==='wa'&&r.aws&&!busy?`<button class="btn pri" data-a="ivBuild"${loggedIn()&&!activeJob(r.p,'build')?'':' disabled'}>Build the new AMI</button>${r.p==='harvester'?'<button class="btn" data-a="ivUse">Start fresh without an AMI</button>':''}`:''}
+   ${r.b&&!r.aws?'<div class="banner ne">This provider is still planned.</div>':''}${busy?'<div class="banner wa">The image is being built. You can follow it under Jobs.</div>':''}
+   <div class="row">${r.k==='ok'?`<button class="btn pri" data-a="ivUse">${LIVE?'Open the lab':'Set up this lab'}</button>`:''}${r.k==='wa'&&r.aws&&!busy&&(!LIVE||r.build)?`<button class="btn pri" data-a="ivBuild"${loggedIn()&&!activeJob(r.p,'build')?'':' disabled'}>Build the new image</button>${(LIVE?r.fresh:r.p==='harvester')?'<button class="btn" data-a="ivUse">Start fresh without an image</button>':''}`:''}
     <button class="btn" data-a="ivBack">Back</button><button class="btn" data-a="ivOpen">Start over</button></div>
    <details><summary class="note" style="cursor:pointer;min-height:32px">Your answers</summary><div class="kv">${labels.map(l=>`<span>${l[0]}</span><span>${l[1]}</span>`).join('')}</div></details></section>`}
 
 /* ---------- lifecycle (plan 4): lab release, upstream sources, product support, chapter status ----------
    Stands as of 22 Dec 2026, looked up in the lab repositories, upstream and the SUSE lifecycle page; the actions are simulated. */
-const LCD='2026-12-22',lcDays=d=>Math.round((Date.parse(d)-Date.parse(LCD))/864e5);
+const LCD='2026-12-22',lcDays=d=>Math.round((Date.parse(d)-Date.parse(LIVE?new Date().toISOString().slice(0,10):LCD))/864e5);
 const HCH=['The arrival: welcome','The subterranean divide: cluster prep','The flash crash: first VM','The rising tide: live migration','The invisible intruder: networking','The unthinkable error: snapshots','The stampede: automation','A new horizon: what is next'];
 const MCH=['Intro','Managing Linux distributions','Extended support','Simplify the SLES upgrade','Content lifecycle','Security','Automation','What next'];
 const LC={
  harvester:{rel:'2026.12',src:[['Player track','SUSE-Technical-Marketing/suse-virt-rodeo','1f3c7a2','1f3c7a2'],['Workshop guide','avaleror/suse-virt-workshop','0775416','0775416'],['Lab player','avaleror/rodeo-cli','v0.47.0','v0.51.0']],
   prod:[['SUSE Virtualization','1.8.2','2026-12-29','2027-12-29'],['SUSE Rancher Prime, inside the lab','2.14.5','2026-10-30','2027-10-10']],
   upd:[{k:'cli',t:'rodeo-cli v0.47.0 → v0.51.0',st:2,why:'Four releases since the pin. The lab player changes, the infrastructure does not.',next:'prep'},
-       {k:'h19',t:'SUSE Virtualization 1.9.1',st:3,why:'Maintenance of 1.8 ends on 2026-12-29. A new bundle needs a new AMI.',next:'iv'}],
+       {k:'h19',t:'SUSE Virtualization 1.9.1',st:3,why:'Maintenance of 1.8 ends on 2026-12-29. A new bundle needs a new image.',next:'iv'}],
   ch:{'1.8':HCH.map((t,i)=>[t,i<7?'ok':'vis']),'1.9':HCH.map((t,i)=>[t,i===0?'chk':i===5?'chk':i<7?'new':'vis',i===0?'The setup pins the UI extension to 1.8.1':i===5?'Restored VMs no longer start by themselves':''])},
   chNote:'Chapter 8 has no check scripts.'},
  rancher:{rel:'2026.12',src:[['Player track','SUSE-Technical-Marketing/instruqt-rodeo-platform','a6315d0',null],['Lab player','Wollvieh72/rodeo-cli (player-multihost)','fork',null]],
@@ -1185,31 +1193,31 @@ const CHS={ok:['ok','works'],chk:['wa','check needed'],new:['ne','untested'],vis
 const prodState=p=>{const d=lcDays(p[2]);return d<0?['ba','maintenance ended']:d<=60?['wa','maintenance ends soon']:['ok','supported']};
 const lcCount=id=>{const C=lcSt(id);return [C.upd.filter(u=>u.st).length,C.prod.filter(p=>prodState(p)[0]!=='ok').length,C.upd.filter(u=>!u.st).length]};
 const no=v=>`<span translate="no">${v}</span>`,mono=v=>`<span class="mono" translate="no">${v}</span>`;
-function tLife(id,L,st){const C=lcSt(id),run=S.jobs.find(j=>j.lab===id&&j.st==='running'&&/^lc/.test(j.kind)),b=amis(id).find(a=>a.st==='current'&&a.v===IVB[id][0].v);
+function tLife(id,L,st){if(LIVE&&!S.lc?.[id])return '';const C=lcSt(id),run=S.jobs.find(j=>j.lab===id&&j.st==='running'&&/^lc/.test(j.kind)),b=amis(id).find(a=>a.st==='current'&&a.v===IVB[id][0].v);
   const chk=Object.keys(C.ch),cv=chk.includes(S.lcV?.[id])?S.lcV[id]:chk[0];
-  return planned('life')+`<div class="two"><section class="card"><div class="row sp"><h2>Lab release</h2>${mono(id+'-rodeo '+C.rel)}</div>
-   <p class="note" style="margin:0">One release names every source with its commit, the product versions and the infrastructure. Interview, AMI check and chapter status all compare against it.</p>
-   <div class="kv">${C.src.map(x=>`<span>${x[0]}</span>${mono(x[2])}`).join('')}<span>Bundle</span>${no(IVB[id][0].v)}<span>Infrastructure</span><span>unchanged since the last release</span><span>AMI</span>${b?mono(b.id):'<span>none</span>'}</div></section>
+  return (LIVE?'':planned('life'))+`<div class="two"><section class="card"><div class="row sp"><h2>Lab release</h2>${mono(id+'-rodeo '+C.rel)}</div>
+   <p class="note" style="margin:0">One release names every source with its commit, the product versions and the infrastructure. Interview, image check and chapter status all compare against it.</p>
+   <div class="kv">${C.src.map(x=>`<span>${x[0]}</span>${mono(x[2])}`).join('')}<span>Bundle</span>${no(IVB[id][0].v)}${LIVE?'':'<span>Infrastructure</span><span>unchanged since the last release</span>'}<span>Image</span>${b?mono(b.id):'<span>none</span>'}</div></section>
   <section class="card"><div class="row sp"><h2>Updates</h2><span class="k">${C.upd.length?C.upd.length+(C.upd.length>1?' open':' open'):''}</span></div>
-   ${C.upd.length?C.upd.map(u=>{const busy=run&&run.upd===u.k;return `<div class="row sp lcrow"><div style="flex:1 1 220px;display:flex;flex-direction:column;gap:4px"><b>${u.k==='tmm'?u.t:mono(u.t)}</b><span class="tag ${STG[u.st][0]}" style="width:fit-content">${STG[u.st][1]}</span><span class="k">${u.why}</span>
+   ${C.upd.length?C.upd.map(u=>{const busy=run&&run.upd===u.k;return `<div class="row sp lcrow"><div style="flex:1 1 220px;display:flex;flex-direction:column;gap:4px"><b>${u.k==='tmm'||u.k==='cnt'?u.t:mono(u.t)}</b><span class="tag ${STG[u.st][0]}" style="width:fit-content">${STG[u.st][1]}</span><span class="k">${u.why}</span>
      ${S.lcCmd===id&&u.next==='vm'?`<pre class="lcpre mono" translate="no">git remote add tmm https://github.com/SUSE-Technical-Marketing/instruqt-rodeo-platform.git
 git fetch tmm
 git log --oneline a6315d0..tmm/main
 git diff --stat a6315d0 tmm/main -- tracks/ modules/ challenges.yml</pre>`:''}${busy?'<span class="k">The update is being prepared. You can follow it under Jobs.</span>':''}</div>
      <div class="row">${u.next==='prep'?(u.ready?`<button class="btn sm pri" data-a="lcRelease" data-id="${id}" data-k="${u.k}">Release</button>`:`<button class="btn sm" data-a="lcPrep" data-id="${id}" data-k="${u.k}"${busy||!loggedIn()?' disabled':''}>Prepare update</button>`)
-      :u.next==='iv'?`<button class="btn sm" data-a="lcIv" data-id="${id}">Check in the interview</button>`:`<button class="btn sm" data-a="lcCmd" data-id="${id}">${S.lcCmd===id?'Hide the commands':'Show the commands'}</button>`}</div></div>`}).join('')
+      :u.next==='cnt'?'<a class="btn sm" style="display:grid;place-items:center;text-decoration:none" href="#system">Show the new content</a>':!u.next?'':u.next==='iv'?`<button class="btn sm" data-a="lcIv" data-id="${id}">Check in the interview</button>`:`<button class="btn sm" data-a="lcCmd" data-id="${id}">${S.lcCmd===id?'Hide the commands':'Show the commands'}</button>`}</div></div>`}).join('')
     :`<p class="note" style="margin:0">No open updates.</p>`}
-   <div class="row sp"><span class="k">${C.at!=null?`Last check at ${clockStr(C.at)}`:'Checked weekly'}</span><button class="btn sm" data-a="lcCheck" data-id="${id}"${run||!loggedIn()?' disabled':''}>Check now</button></div>
-   <p class="sample" style="margin:0">Stage 1 content · Stage 2 flow · Stage 3 infrastructure · Stage 4 rework. From stage 3 on, the AMI check decides whether a new AMI is needed.</p></section></div>
+   <div class="row sp"><span class="k">${LIVE?C.at?`Last check at ${LIVE.when(C.at)}`:'Not checked yet':C.at!=null?`Last check at ${clockStr(C.at)}`:'Checked weekly'}</span><button class="btn sm" data-a="lcCheck" data-id="${id}"${(LIVE?S.cnt?.checking:run||!loggedIn())?' disabled':''}>Check now</button></div>
+   <p class="sample" style="margin:0">Stage 1 content · Stage 2 flow · Stage 3 infrastructure · Stage 4 rework. From stage 3 on, the image check decides whether a new image is needed.</p></section></div>
   <div class="two"><section class="card"><h2>Sources</h2><div class="scroll"><table class="lcsrc"><thead><tr><th>Source</th><th>Pinned</th><th>Upstream</th></tr></thead><tbody>
    ${C.src.map(x=>`<tr><td>${x[0]}<div class="k mono" translate="no" style="font-size:12px">${x[1]}</div></td><td class="mono">${x[2]}</td><td>${x[3]==null?(x[2]==='fork'?'<span class="tag wa">issue #434 open</span>':'<span class="tag ne">not checked</span>'):x[3]===x[2]?'<span class="tag ok">up to date</span>':`<span class="mono">${x[3]}</span>`}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="card"><h2>Product support</h2><div class="scroll"><table><thead><tr><th>Product</th><th>End of maintenance</th><th>End of life</th></tr></thead><tbody>
    ${C.prod.map(p=>{const s_=prodState(p);return `<tr><td>${p[0]} ${mono(p[1])}<div><span class="tag ${s_[0]}">${s_[1]}</span></div></td><td class="mono">${p[2]}</td><td class="mono">${p[3]||'—'}</td></tr>`}).join('')}</tbody></table></div>
-   <span class="note"><a href="https://www.suse.com/lifecycle" target="_blank" rel="noopener">SUSE lifecycle</a>, as of ${LCD}</span></section></div>
+   <span class="note"><a href="https://www.suse.com/lifecycle" target="_blank" rel="noopener">SUSE lifecycle</a>, as of ${S.lcd||LCD}</span></section></div>
   <section class="card"><div class="row sp"><h2>Chapters in the lab player</h2>${chk.length>1?`<div class="seg" role="group" aria-label="Version">${chk.map(v=>`<button aria-pressed="${v===cv}" data-a="lcVer" data-id="${id}" data-v="${v}">${no(IVB[id].find(b=>b.id===v)?.v||v)}</button>`).join('')}</div>`:no(IVB[id][0].v)}</div>
    <div class="scroll"><table><thead><tr><th>Chapter</th><th>State</th></tr></thead><tbody>${C.ch[cv].map((c,i)=>`<tr><td><span class="mono">${i+1}</span> ${/^Chapter/.test(c[0])?c[0]:no(c[0])}</td><td><span class="tag ${CHS[c[1]][0]}">${CHS[c[1]][1]}</span>${c[2]?`<div class="k">${c[2]}</div>`:''}</td></tr>`).join('')}</tbody></table></div>
    <p class="note" style="margin:0">${C.chNote}</p></section>`}
-function lcOverview(){const ids=Object.keys(LC);return `<section class="card" aria-label="Lifecycle"><div class="row sp"><h2>Lifecycle${tag('life')}</h2></div>${ids.map(id=>{const [u,m,q]=lcCount(id);return `<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--soft)"><span class="row" style="gap:10px;flex-wrap:nowrap">${ico(lab(id))}<span>${esc(lab(id).name)}</span></span><div class="row">${u?`<span class="tag wa">${u} update${u>1?'s':''}</span>`:''}${m?`<span class="tag ba">${m} support warning${m>1?'s':''}</span>`:''}${q?'<span class="tag ne">not checked</span>':''}${!u&&!m&&!q?'<span class="tag ok">up to date</span>':''}<a class="btn sm" style="display:grid;place-items:center;text-decoration:none" href="#lab-${id}" data-a="tab" data-t="life">Open</a></div></div>`}).join('')}</section>`}
+function lcOverview(){const ids=Object.keys(LC).filter(i=>!LIVE||S.lc?.[i]);return !ids.length?'': `<section class="card" aria-label="Lifecycle"><div class="row sp"><h2>Lifecycle${lifeTag()}</h2></div>${ids.map(id=>{const [u,m,q]=lcCount(id);return `<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--soft)"><span class="row" style="gap:10px;flex-wrap:nowrap">${ico(lab(id))}<span>${esc(lab(id).name)}</span></span><div class="row">${u?`<span class="tag wa">${u} update${u>1?'s':''}</span>`:''}${m?`<span class="tag ba">${m} support warning${m>1?'s':''}</span>`:''}${q?'<span class="tag ne">not checked</span>':''}${!u&&!m&&!q?'<span class="tag ok">up to date</span>':''}<a class="btn sm" style="display:grid;place-items:center;text-decoration:none" href="#lab-${id}" data-a="tab" data-t="life">Open</a></div></div>`}).join('')}</section>`}
 
 /* ---------- assistant (plan 5): chat with a local model that answers through MCP tools ----------
    The answers are scripted samples in every language; the status answer is built from the simulation state. */
@@ -1824,14 +1832,14 @@ const A={
   lcCheck:d=>{job(d.id,'lccheck','Check upstream',[['ask upstream',.5],['compare',.5]])},
   lcPrep:d=>{const u=lcSt(d.id).upd.find(x=>x.k===d.k);job(d.id,'lcprep','Prepare update · '+(u.k==='cli'?'rodeo-cli':u.k),[['fetch upstream',1],['branch and apply',1],['player run, all chapters',6]],{upd:d.k})},
   lcRelease:d=>{const C=lcSt(d.id),u=C.upd.find(x=>x.k===d.k);if(d.k==='cli'){const r=C.src.find(x=>x[1].endsWith('rodeo-cli'));r[2]=r[3]}C.upd=C.upd.filter(x=>x!==u);C.rel=C.rel.split('.').length>2?C.rel.replace(/\d+$/,n=>+n+1):C.rel+'.1';toast('New lab release '+d.id+'-rodeo '+C.rel)},
-  lcIv:()=>{S.iv={on:1,i:2,a:{goal:'feature',product:'harvester'}};location.hash='composer';return false},
+  lcIv:d=>{S.iv={on:1,i:2,a:{goal:'feature',product:d.id}};location.hash='composer';return false},
   amiKeep:d=>{S.amiEdit=d.k},amiKeepCancel:()=>{S.amiEdit=null},
-  amiKeepSave:d=>{const w=$('amiwhy')?.value.trim();if(!w){toast('Enter a reason first');return false}for(const l of Object.values(S.amis))for(const a of l)if(a.id===d.k){a.prev=a.st;a.st='kept';a.why=w}S.amiEdit=null;toast('AMI kept')},
-  amiRelease:d=>{for(const l of Object.values(S.amis))for(const a of l)if(a.id===d.k){const newer=l.some(x=>x!==a&&x.role===a.role&&x.b===a.b&&x.st==='current');a.st=a.prev&&a.prev!=='current'?a.prev:newer?'replaced':'current';a.why=''}toast('AMI released')},
-  amiDel:d=>{const a=amis(d.id).find(x=>x.id===d.k);if(!a)return;ask({title:'Delete this AMI?',text:'The AMI is deregistered and its snapshots are deleted. This cannot be undone.',note:amiUsed(d.id,a).length?'Still in use. Starts that need it will need another AMI or a new build.':a.st==='kept'?'This AMI is kept on purpose.':'',word:'delete',ok:'Delete AMI',danger:1,act:'doAmiDel',id:d.id,k:d.k})},
-  doAmiDel:M=>{const l=amis(M.id),a=l.find(x=>x.id===M.k);if(!a)return;l.splice(l.indexOf(a),1);if(a.v===IVB[M.id][0].v&&!amiOk(M.id,a.v,a.role)&&labState(M.id).img[a.role])labState(M.id).img[a.role]='NONE';toast('AMI deleted')},
-  amiClean:d=>{const n=amis(d.id).filter(a=>a.st==='replaced'||a.st==='retiring').length;ask({title:'Clean up AMIs?',text:'Deletes the replaced and retiring AMIs of this lab in this region, together with their snapshots. Kept AMIs stay.',word:'delete',ok:n===1?'Delete AMI':'Delete '+n+' AMIs',danger:1,act:'doAmiClean',id:d.id})},
-  doAmiClean:M=>{const l=amis(M.id),gone=l.filter(a=>a.st==='replaced'||a.st==='retiring');S.amis[M.id+'|'+S.loc]=l.filter(a=>!gone.includes(a));const m=money(gone.reduce((x,a)=>x+a.gb*AMI_GB,0));toast(gone.length===1?'AMI deleted, '+m+' per month saved':gone.length+' AMIs deleted, '+m+' per month saved')},
+  amiKeepSave:d=>{const w=$('amiwhy')?.value.trim();if(!w){toast('Enter a reason first');return false}for(const l of Object.values(S.amis))for(const a of l)if(a.id===d.k){a.prev=a.st;a.st='kept';a.why=w}S.amiEdit=null;toast('Image kept')},
+  amiRelease:d=>{for(const l of Object.values(S.amis))for(const a of l)if(a.id===d.k){const newer=l.some(x=>x!==a&&x.role===a.role&&x.b===a.b&&x.st==='current');a.st=a.prev&&a.prev!=='current'?a.prev:newer?'replaced':'current';a.why=''}toast('Image released')},
+  amiDel:d=>{const a=amis(d.id).find(x=>x.id===d.k);if(!a)return;ask({title:'Delete this image?',text:'The image and its snapshots are deleted. This cannot be undone.',note:amiUsed(d.id,a).length?'Still in use. Starts that need it will need another image or a new build.':a.st==='kept'?'This image is kept on purpose.':'',word:'delete',ok:'Delete image',danger:1,act:'doAmiDel',id:d.id,k:d.k})},
+  doAmiDel:M=>{const l=amis(M.id),a=l.find(x=>x.id===M.k);if(!a)return;l.splice(l.indexOf(a),1);if(a.v===IVB[M.id][0].v&&!amiOk(M.id,a.v,a.role)&&labState(M.id).img[a.role])labState(M.id).img[a.role]='NONE';toast('Image deleted')},
+  amiClean:d=>{const n=amis(d.id).filter(a=>a.st==='replaced'||a.st==='retiring').length;ask({title:'Clean up images?',text:'Deletes the replaced and retiring images of this lab in this region, together with their snapshots. Kept images stay.',word:'delete',ok:n===1?'Delete image':'Delete '+n+' images',danger:1,act:'doAmiClean',id:d.id})},
+  doAmiClean:M=>{const l=amis(M.id),gone=l.filter(a=>a.st==='replaced'||a.st==='retiring');S.amis[M.id+'|'+S.loc]=l.filter(a=>!gone.includes(a));const m=money(gone.reduce((x,a)=>x+a.gb*AMI_GB,0));toast(gone.length===1?'Image deleted, '+m+' per month saved':gone.length+' images deleted, '+m+' per month saved')},
   set:d=>{S.comp[d.k]=d.v},
   saveRecipe:()=>{const c=S.comp;const name=c.name.trim()||compTitle();S.recipes.push({name,comp:JSON.parse(JSON.stringify(c))});toast('Recipe saved: '+name)},
   loadRecipe:d=>{const rc=S.recipes[d.i];if(rc)S.comp=JSON.parse(JSON.stringify(rc.comp))},
@@ -1995,7 +2003,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-26a',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-26c',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
@@ -2056,8 +2064,10 @@ function tourFleet(k){if(!k){if(TR.fl){S.fleet=TR.fl;TR.fl=null}return}
   if(k==='links')F.links=[1,2,4].map(n=>({seat:'student-0'+n,url:L+(19+n)+'.sslip.io/enter?t=sample-0'+n}))}
 function tourStart(){if($('intro'))closeIntro();if(PV.max)pvToggle(false);S.modal=null;$('modal').innerHTML='';$('app').classList.remove('open');TR.on=true;TR.from=document.activeElement;document.body.classList.add('touring');
   let o=$('tour');if(!o){o=document.createElement('div');o.id='tour';o.setAttribute('translate','no');document.body.append(o)}o.innerHTML='';tourGo(0)}
-function tourGo(i){if(!TR.on||i<0)return;if(i>=TSTEPS.length){tourEnd();location.hash='overview';return}
-  TR.i=i;const [h,tab,,,,fl]=TSTEPS[i];tourFleet(fl);if(tab)S.tab=tab;location.hash=h;render();clearTimeout(TR.t);TR.t=setTimeout(()=>{render();tourPaint(1)},90)}
+/* without an entry in the history: nobody wants to go back through the tour step by step */
+function goQuiet(h){if(location.hash==='#'+h)return;history.replaceState(history.state,'','#'+h);dispatchEvent(new Event('hashchange'))}
+function tourGo(i){if(!TR.on||i<0)return;if(i>=TSTEPS.length){tourEnd();goQuiet('overview');return}
+  TR.i=i;const [h,tab,,,,fl]=TSTEPS[i];tourFleet(fl);if(tab)S.tab=tab;goQuiet(h);render();clearTimeout(TR.t);TR.t=setTimeout(()=>{render();tourPaint(1)},90)}
 function tourEnd(){TR.on=false;tourFleet();S.tab='images';clearTimeout(TR.t);$('tour')?.remove();document.body.classList.remove('touring');render()}
 function tourPaint(focus){const o=$('tour');if(!o||!TR.on)return;const T=TOUR[LANG]||TOUR.en,[,,sel,pose,soon_]=TSTEPS[TR.i],[h,t]=T.s[TR.i],last=TR.i===TSTEPS.length-1;
   if(!o.firstChild)o.innerHTML='<div class="spot"></div><div class="tc" role="dialog" aria-modal="true" aria-labelledby="tourh" aria-describedby="tourp"></div>';
@@ -2158,21 +2168,26 @@ function farewell(force,fv){if($('splash'))return;const look=force||S.look,calm=
      ()=>`<div class="bye-ship"><img src="assets/t-rancher.svg" alt=""></div>${say('Back in port.','See you soon.')}`]};
   const o=document.createElement('div');o.id='splash';o.className='bye sp-'+look+(calm?' sp-calm':'')+' v'+v;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',tr('Goodbye!'));o.setAttribute('translate','no');
   o.innerHTML=M[look][v-1]()+`<div class="bye-end"><p>${esc(tr('You can close the app now.'))}</p><button class="btn">${esc(tr('Back to the app'))}</button></div>`+splFoot('');
-  document.body.append(o);const app=$('app');app.inert=true;$('buddy')?.setAttribute('hidden','');o.querySelector('h2').focus({preventScroll:true});let done=false;
-  const back=()=>{removeEventListener('keydown',key,true);app.inert=false;$('buddy')?.removeAttribute('hidden');o.classList.add('out');setTimeout(()=>o.remove(),350);$('app').classList.remove('open');byeArm(true)};
+  document.body.append(o);const app=$('app');app.inert=true;$('buddy')?.setAttribute('hidden','');o.querySelector('h2').focus({preventScroll:true});let done=false;const from=force?'':byeFirst();
+  const back=()=>{removeEventListener('keydown',key,true);app.inert=false;$('buddy')?.removeAttribute('hidden');o.classList.add('out');setTimeout(()=>o.remove(),350);$('app').classList.remove('open');byeArm(true,from)};
   const fin=()=>{if(done)return;done=true;o.classList.add('fin');if(!force){try{window.close()}catch(e){}}};
   const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();back()}};addEventListener('keydown',key,true);
   o.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))fin()});o.querySelector('button').onclick=back;setTimeout(fin,calm?900:3600)}
 /* going back from the first page: one extra history entry, set at the first tap (browsers skip entries made without one) */
-function byeArm(again){if(!isApp())return;try{if(!again&&sessionStorage.getItem('suse-labs-sim-bye'))return;sessionStorage.setItem('suse-labs-sim-bye','1');if(again&&!history.state?.bye)return;history.replaceState({bye:1},'');history.pushState(null,'',location.href)}catch(e){}}
+function byeArm(again,to){if(!isApp())return;try{if(!again&&sessionStorage.getItem('suse-labs-sim-bye'))return;sessionStorage.setItem('suse-labs-sim-bye','1');if(again&&!history.state?.bye)return;
+  history.replaceState({bye:1,n:0},'');history.pushState({n:HN=1},'',to||location.href);if(to)dispatchEvent(new Event('hashchange'))}catch(e){}}
+/* every entry of the history knows how far it is from that first one, so that the farewell can return to it: one press of "back" then leaves the app */
+let HN=0;
+function byeCount(){const n=history.state?.n;if(n!=null)HN=n;else if(sessionStorage.getItem('suse-labs-sim-bye'))history.replaceState({n:++HN},'')}
+function byeFirst(){if(!isApp()||history.state?.bye||!HN)return '';const h=location.hash;history.go(-HN);return h}
 function byeInit(){const q=new URLSearchParams(location.search),b=q.get('bye');if(['serious','playful','technical'].includes(b))farewell(b,q.get('v'));
-  if(!isApp())return;document.addEventListener('click',()=>byeArm(),{once:true,capture:true});addEventListener('popstate',e=>{if(e.state?.bye)farewell()})}
+  if(!isApp())return;document.addEventListener('click',()=>byeArm(),{once:true,capture:true});HN=history.state?.n||0;addEventListener('popstate',e=>{byeCount();if(e.state?.bye)farewell()})}
 function start(data){swInit();const fr=!(data&&data.labs);S=fr?fresh():data;{const sl=store.get('suse-labs-sim-look');if(fr&&['serious','playful','technical'].includes(sl))S.look=sl}S.look=S.look||'serious';S.modal=null;document.documentElement.lang=docLang(LANG);
   document.querySelector('.top').insertAdjacentHTML('beforeend',`<span class="langw">${GLOBE}${langBtn()}</span>${modeBtn()}${chatBtn()}${aboutBtn()}`);render();trTree(document.body);buddyInit();splash();byeInit();if(!store.get('suse-labs-sim-intro'))showIntro();
   hot?.snapshot(()=>({...S,modal:null}));
   setInterval(()=>{if(TR.on)return;LIVE?LIVE.tick():tick();const a=document.activeElement;const typing=a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a.type!=='radio'&&a.type!=='checkbox';
     if(!down&&!typing&&!S.modal&&!PV.anim)render();else if(!(a&&($('side').contains(a)||a.tagName==='SELECT')))side()},1000)}
-if(LIVE)LIVE.start({A,C,LABS,VAULT,VK,CLF,PROV,TIPS,OPTED,fresh,start,render,toast,ask,esc,tr,clockStr,dur,store,compTitle,cleanCard,budCard,pwCard,pwEnd,tkOpen,FST,header,planned,CS,PICKS,MCAT,CQ,CH,mKey,mBlock,mAsk,hwKvm,mInst,pickBtn,cPaint,dockRender,cClear});else hot?.ready?hot.ready(start):start(hot?.data??{});
+if(LIVE)LIVE.start({A,C,LABS,VAULT,VK,CLF,PROV,TIPS,OPTED,fresh,start,render,toast,ask,esc,tr,clockStr,dur,store,compTitle,IVB,IVN,IVTRACK,IVNEW,ivNeed,CLV,CWHY,CPR,LC,cleanCard,budCard,pwCard,pwEnd,tkOpen,FST,header,planned,CS,PICKS,MCAT,CQ,CH,mKey,mBlock,mAsk,hwKvm,mInst,pickBtn,cPaint,dockRender,cClear});else hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
 </body>

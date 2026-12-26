@@ -10,7 +10,7 @@ SIM_HUB({
   "aif": {"name": "AI Factory Rodeo", "status": "planned"},
   "composer": {"name": "Custom labs", "status": "planned"},
   "scen": {"name": "Scenarios", "status": "planned"},
-  "life": {"name": "Lifecycle and interview", "status": "planned"},
+  "life": {"name": "Lifecycle and interview", "status": "construction"},
   "fleet": {"name": "Fleet", "status": "construction"},
   "logins": {"name": "Logins and credentials", "status": "planned"},
   "assistant": {"name": "Assistant", "status": "construction"},
