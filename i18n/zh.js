@@ -59,7 +59,7 @@ SIM_LANG("zh", {
   "Provider, location and login": "提供商、位置和登录",
   "Git logo by Jason Long, CC BY 3.0. All logos are trademarks of their owners.": "Git 徽标由 Jason Long 设计，CC BY 3.0。所有徽标均为其各自所有者的商标。",
   "Overview": "概览",
-  "(plan {n}). Today the labs only know the AWS login and ask for everything else in the terminal. Google Cloud, Microsoft Azure and local KVM are prepared here; labs for them follow later.": "（计划 {n}）。目前实验只支持 AWS 登录，其他信息都在终端中询问。Google Cloud、Microsoft Azure 和本地 KVM 已在此做好准备，对应的实验将在以后提供。",
+  "(plan {n}). This page and the part of the console behind it are written. The AWS login has not been tried with a real account yet; Google Cloud, Microsoft Azure and local KVM are only simulated so far.": "（计划 {n}）。此页面及其背后的控制台部分已编写完成。AWS 登录尚未使用真实账户试用；Google Cloud、Microsoft Azure 和本地 KVM 目前仅为模拟。",
   "Logins and credentials": "登录与凭据",
   "All logins and credentials": "所有登录与凭据",
   "Shared values apply to all labs.": "共享的值适用于所有实验。",

@@ -59,7 +59,7 @@ SIM_LANG("ja", {
   "Provider, location and login": "プロバイダー、ロケーション、ログイン",
   "Git logo by Jason Long, CC BY 3.0. All logos are trademarks of their owners.": "Git ロゴ：Jason Long 作、CC BY 3.0。すべてのロゴは各所有者の商標です。",
   "Overview": "概要",
-  "(plan {n}). Today the labs only know the AWS login and ask for everything else in the terminal. Google Cloud, Microsoft Azure and local KVM are prepared here; labs for them follow later.": "（プラン {n}）。現在のラボは AWS ログインだけに対応し、ほかの情報はすべてターミナルで尋ねます。Google Cloud、Microsoft Azure、ローカル KVM はここで準備済みで、対応するラボは後日追加されます。",
+  "(plan {n}). This page and the part of the console behind it are written. The AWS login has not been tried with a real account yet; Google Cloud, Microsoft Azure and local KVM are only simulated so far.": "（プラン {n}）。このページと、それを支えるコンソールの部分は実装済みです。AWS ログインは実際のアカウントではまだ試していません。Google Cloud、Microsoft Azure、ローカル KVM は今のところシミュレーションのみです。",
   "Logins and credentials": "ログインと認証情報",
   "All logins and credentials": "すべてのログインと認証情報",
   "Shared values apply to all labs.": "共有の値はすべてのラボに適用されます。",

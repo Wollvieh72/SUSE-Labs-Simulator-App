@@ -59,7 +59,7 @@ SIM_LANG("fr", {
   "Provider, location and login": "Fournisseur, emplacement et connexion",
   "Git logo by Jason Long, CC BY 3.0. All logos are trademarks of their owners.": "Logo Git de Jason Long, CC BY 3.0. Tous les logos sont des marques de leurs propriétaires.",
   "Overview": "Vue d'ensemble",
-  "(plan {n}). Today the labs only know the AWS login and ask for everything else in the terminal. Google Cloud, Microsoft Azure and local KVM are prepared here; labs for them follow later.": "(plan {n}). Aujourd'hui, les labs ne connaissent que la connexion AWS et demandent tout le reste dans le terminal. Google Cloud, Microsoft Azure et KVM local sont préparés ici ; les labs correspondants suivront plus tard.",
+  "(plan {n}). This page and the part of the console behind it are written. The AWS login has not been tried with a real account yet; Google Cloud, Microsoft Azure and local KVM are only simulated so far.": "(plan {n}). Cette page et la partie de la console qui la soutient sont écrites. La connexion AWS n'a pas encore été essayée avec un vrai compte ; Google Cloud, Microsoft Azure et KVM local ne sont pour l'instant que simulés.",
   "Logins and credentials": "Connexions et identifiants",
   "All logins and credentials": "Toutes les connexions et tous les identifiants",
   "Shared values apply to all labs.": "Les valeurs partagées s'appliquent à tous les labs.",

@@ -12,10 +12,10 @@ SIM_HUB({
   "scen": {"name": "Scenarios", "status": "planned"},
   "life": {"name": "Lifecycle and interview", "status": "construction"},
   "fleet": {"name": "Fleet", "status": "construction"},
-  "logins": {"name": "Logins and credentials", "status": "planned"},
+  "logins": {"name": "Logins and credentials", "status": "construction"},
   "assistant": {"name": "Assistant", "status": "construction"},
-  "budget": {"name": "Budget alarm", "status": "planned"},
-  "cleanup": {"name": "Clean up the AWS account", "status": "planned"},
+  "budget": {"name": "Budget alarm", "status": "construction"},
+  "cleanup": {"name": "Clean up the AWS account", "status": "construction"},
   "container": {"name": "Container mode", "status": "planned"},
   "content": {"name": "New player content", "status": "construction"},
   "builder": {"name": "Track builder", "status": "planned"}
