@@ -67,7 +67,11 @@ SIM_LANG("en", {
   "lic": "SUSE Observability is the only product in the Rancher lab that needs a licence key of its own. The first start asks for it once (menu 5) and keeps it in the git-ignored file `.aws-rodeo-secrets.env`. Without it the start stops before any instance is launched. You find the key in the SUSE Customer Center under Subscription, as the registration code “SUSE Observability”.",
   "ext": "I have prepared the extension, I do not extend anything myself. Check the card below and confirm; the dead-man switch then ends two hours later. The sandbox costs money for that time as well.",
   "start": "I don't start anything myself, but I have prepared the start. Check the costs below and confirm; the start then runs as a job.",
-  "liz": "Yes, as a planned add-on. Liz is SUSE's Rancher AI Assistant and part of SUSE AI Factory. It needs Rancher 2.13 or newer; the lab has 2.15. On AWS the model would come from Bedrock, because the lab cannot reach the Ollama on your computer. With Ollama, Liz needs at least gpt-oss:20b and 24 GB of graphics memory. I am a separate assistant: I see all your labs, Liz sees the Rancher inside one lab.",
+  "vm": "Two of three VMs are running: `web-01` on harvester1 and `db-01` on harvester2. `test-01` is stopped.",
+  "cve": "One system: `client-sles15` has 7 updates waiting, 2 of them for security. `client-ubuntu` is up to date. I only read here; you schedule the patches in the MLM.",
+  "pod": "The pod `shop-6d8f7c9b5-x2kq9` in the cluster production cannot load its image: `shop:1.4` does not exist in the registry. The last version that worked was `shop:1.3`.",
+  "no": "I cannot look into **{name}** right now: {why}. I do not guess instead.",
+  "liz": "Yes, as a planned add-on. Liz is the AI assistant of SUSE Rancher Prime and leads a crew of specialized agents. It needs Rancher 2.13 or newer; the lab has 2.15. On AWS the model would come from Bedrock, because the lab cannot reach the Ollama on your computer. With Ollama, Liz needs at least gpt-oss:20b and 24 GB of graphics memory. I am a separate assistant: I see all your labs, Liz sees the Rancher inside one lab.",
   "x": "In this simulation I only answer the sample questions. The real assistant looks up your labs, images and documents with its tools before it answers.",
   "st0": "No lab is running right now. This month the labs have cost {m} so far.",
   "st1": "Running now: {list}. Together that is {h} per hour; this month so far {m}.",
@@ -145,11 +149,15 @@ SIM_LANG("en", {
    ],
    [
     "Put together your own lab",
-    "You pick a bundle and adjust it. Size and estimated cost change right away. Small scenarios will be added as chapters later."
+    "You pick a bundle and adjust it. Size and estimated cost change right away."
+   ],
+   [
+    "Write your own chapters",
+    "The track builder is the place for everything the lab player shows: new scenarios, more chapters, your own version of a chapter. You try it out in the sandbox, then it goes into the player."
    ],
    [
     "Ask the assistant",
-    "A chat about your labs with a local model, Ollama or Strata. It looks things up with its tools first, and you confirm every action yourself."
+    "A chat about your labs with a local model, Ollama or Strata. It looks things up with its tools first, and you confirm every action yourself. Through MCP it also looks into the products in your labs, such as Rancher Prime, SUSE Virtualization or Multi-Linux Manager."
    ],
    [
     "Chat on every page",

@@ -17,6 +17,7 @@ SIM_HUB({
   "budget": {"name": "Budget alarm", "status": "planned"},
   "cleanup": {"name": "Clean up the AWS account", "status": "planned"},
   "container": {"name": "Container mode", "status": "planned"},
-  "content": {"name": "New player content", "status": "construction"}
+  "content": {"name": "New player content", "status": "construction"},
+  "builder": {"name": "Track builder", "status": "planned"}
  }
 });

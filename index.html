@@ -53,7 +53,7 @@ main{padding:24px clamp(16px,3vw,36px) 48px;display:flex;flex-direction:column;g
 .bar h1{font-size:clamp(24px,3vw,30px)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ctl label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
-select.in,input.in{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);font-size:16px}
+select.in,input.in,textarea.in{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);font-size:16px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:20px;font-size:13px;font-weight:600;text-decoration:none;border:0;cursor:pointer}
 .ok{background:var(--accs);color:var(--acc)}.wa{background:var(--warns);color:var(--warn)}.ba{background:var(--bads);color:var(--bad)}.ne{background:var(--soft);color:var(--mute)}
 .banner{padding:10px 14px;border-radius:10px;font-size:14px}
@@ -173,6 +173,24 @@ body.playful #buddy{display:block}body.playful:has(#intro) #buddy,body.playful:h
 .playful .card .ico img,.playful .lab .ico img{transition:transform .2s}.playful .lab:hover .plogo img,.playful .card:hover>.row .plogo img{transform:rotate(-6deg) scale(1.08)}
 @media(max-width:860px){#buddy{left:6px}}@media(max-width:600px){#buddy .gk{width:68px}#buddy .bub{left:58px;bottom:62px;max-width:210px;font-size:12.5px}.perch{right:118px;width:58px;bottom:-20px}}
 @media (prefers-reduced-motion:reduce){#buddy .gk,#buddy .bub{transition:none}#buddy.hop .gk{animation:none}.cf{display:none}}
+/* what the assistant can look into */
+.mcpc{display:flex;flex-direction:column;gap:14px;scroll-margin-top:72px}.mcpc h3{margin:6px 0 0}
+.mfl{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}.mbx{flex:1 1 120px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px;align-content:center}.mbx.hi{border-color:var(--ink);background:var(--soft)}.mbx small,.mway small,.mli small{font-size:13px;line-height:1.4;opacity:.85}.mar{align-self:center}
+@media(max-width:699px){.mfl{flex-direction:column}.mbx{flex:none}.mar{transform:rotate(90deg)}}
+.mway{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.mway button{font:inherit;color:inherit;background:none;text-align:start;border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:4px;align-content:start;cursor:pointer}.mway button[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor;background:var(--soft)}.technical .mbx,.technical .mway button{border-radius:0}
+.mli{display:flex;align-items:flex-start;gap:6px 12px;border-bottom:1px solid var(--soft);padding:4px 0}.mli:last-child{border-bottom:0}.mli details{flex:1;min-width:0}.mli summary{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;list-style:none}.mli summary::-webkit-details-marker{display:none}.mli summary small{display:block}.mlo{width:26px;height:26px;flex:none;display:grid;place-items:center}.mlo img,.mlo svg{width:24px;height:24px}.mli .scb{padding-left:38px}.mst .btn{display:inline-flex;align-items:center;text-decoration:none}.mst{display:flex;align-items:center;gap:8px;min-height:52px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:699px){.mli{flex-direction:column}.mli details{width:100%}.mst{min-height:0;padding:0 0 10px 38px;justify-content:flex-start}}
+/* track builder */
+textarea.in{padding:10px;width:100%;font:14px/1.5 'SUSE Mono',ui-monospace,monospace;resize:vertical;color:inherit}
+.tbdo{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.tbdo>*{display:flex;align-items:flex-start;gap:12px;min-height:64px;padding:12px 14px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;text-decoration:none;cursor:pointer}.tbdo>:hover{border-color:var(--acc)}.tbdo>[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);background:var(--accs)}.tbdo .ico{flex:none}.tbdo strong{display:block;font-size:15px}.tbdo small{display:block;font-size:13px;line-height:1.4;color:var(--mute);margin-top:2px}
+.tbf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center}.tbf .in{width:100%;min-width:0}@media(max-width:600px){.tbf{grid-template-columns:minmax(0,1fr);gap:4px}.tbf .in{margin-bottom:8px}}
+.tbr{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--soft)}.tbr:last-of-type{border-bottom:0}.tbr>div:first-child{min-width:0;overflow-wrap:anywhere}.tbr a.btn,.card p>a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.tbh{margin:0;padding:0;list-style:none;counter-reset:t;display:grid;gap:12px}.tbh li{counter-increment:t;display:grid;grid-template-columns:30px 1fr;gap:0 12px}.tbh li::before{content:counter(t);grid-row:1/3;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accs);font-weight:700}.tbh span{font-size:14px;color:var(--mute)}
+.tbed{display:grid;gap:20px;align-items:start}@media(min-width:1100px){.tbed{grid-template-columns:minmax(270px,1fr) minmax(0,1.7fr)}#tbw{grid-row:1/3;grid-column:2}.tbed{grid-template-rows:auto 1fr}}.tbed>*{min-width:0}
+.tbc{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 4px;flex-wrap:wrap}.tbc.on{border-color:var(--acc);background:var(--accs)}.tbg{flex:1 1 150px;min-width:0;display:flex;gap:10px;align-items:center;min-height:48px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:4px 6px}.tbg b,.tbg small{display:block;overflow-wrap:anywhere}.tbg small{font-size:12.5px;color:var(--mute)}.tbm{display:flex;gap:4px;margin-left:auto}.tbm .btn{min-width:40px;padding:0;min-height:40px}
+.tbp{border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-wrap:anywhere}.tbp>:first-child{margin-top:0}.tbp h3,.tbp h4{margin:14px 0 6px}.tbp p{margin:0 0 8px}.tbp pre{margin:0 0 10px;padding:10px 12px;border-radius:8px;background:#0C1F1B;color:#CFE9DF;font:13px/1.5 'SUSE Mono',ui-monospace,monospace;white-space:pre-wrap}.tbp ul{margin:0 0 8px;padding-left:20px}
+.tbi{margin:0;font-size:14px;padding:4px 10px 4px 28px;border-radius:8px;position:relative}.tbi::before{content:'!';position:absolute;left:12px;font-weight:700}.tbi.ba{color:var(--bad,inherit)}.tbi.ok::before{content:'✓';left:8px}
+.technical :is(.tbdo>*,.tbc,.tbp,.tbh li::before,textarea.in){border-radius:0}.technical :is(.tbdo>*,.tbc,textarea.in){border-width:2px}
 /* lab player preview */
 .pvcard{margin-top:16px}.pvcard .row.sp{margin-bottom:10px}
 .bw{border-radius:12px;overflow:hidden;background:#fff;border:1px solid #CBD5D1;box-shadow:0 14px 40px rgba(12,31,27,.22);transform-origin:50% 0;color:#1B2A26}
@@ -607,8 +625,8 @@ const scBody=s=>`<p>${esc(s[7])}</p><div class="row" style="gap:6px"><span class
 const scItem=(s,side='')=>`<div class="sci"><details><summary><b>${esc(s[0])}</b>${plTag('no',1)}</summary><div class="scb">${scBody(s)}</div></details>${side}</div>`;
 const SCG=['rancher','harvester','mlm','edge','telco','aif','linux'];
 function vScen(){const G=id=>PLAB[id]?[PLAB[id].name,`<span class="ico li" aria-hidden="true">${PLAB[id].icon}</span>`,'#plan-'+id]:LABS[id]?[LABS[id].name,ico(LABS[id]),'#lab-'+id]:['SUSE Linux','<span class="ico im" aria-hidden="true"><img src="assets/os-suse.svg" alt=""></span>','#composer'];
-  return header('Scenarios')+planned('scen')+`<p class="note">Small exercises that extend a lab. Some are ideas, others build on public demos of SUSE Technical Marketing; none has a track for the player yet.</p>
-  <div class="scgs">${SCG.map((id,i)=>{const l=SCEN.filter(s=>s[1].includes(id)),g=G(id);return `<section class="card scg"><details${i?'':' open'}><summary>${g[1]}<h2>${esc(g[0])}</h2><span class="k">${l.length===1?'1 scenario':l.length+' scenarios'}</span></summary>${l.map(s=>scItem(s)).join('')}<p style="margin:12px 0 0"><a href="${g[2]}">${id==='linux'?'Build a custom lab for it':'Open the lab'}</a></p></details></section>`}).join('')}</div>`}
+  return header('Scenarios')+planned('scen')+`<p class="note">Ideas and material for small exercises, some from public demos of SUSE Technical Marketing. In the track builder you turn one into chapters for the player.</p><p style="margin:0"><a class="btn pri" href="#builder">Open the track builder</a></p>
+  <div class="scgs">${SCG.map((id,i)=>{const l=SCEN.filter(s=>s[1].includes(id)),g=G(id);return `<section class="card scg"><details${i?'':' open'}><summary>${g[1]}<h2>${esc(g[0])}</h2><span class="k">${l.length===1?'1 scenario':l.length+' scenarios'}</span></summary>${l.map(s=>scItem(s,LABS[id]?tbBuild(id,s):'')).join('')}<p style="margin:12px 0 0"><a href="${g[2]}">${id==='linux'?'Build a custom lab for it':'Open the lab'}</a></p></details></section>`}).join('')}</div>`}
 const BUNDLES=[
   ['k8s','K8s only','K3s or RKE2'],['prime','Rancher Prime','+ Observability, Storage'],['suite','Rancher Suite','+ SUSE Security'],['ai','AI Factory','SUSE AI, GPU later'],
   ['edge','Edge · Telco','via rodeo-cli'],['harv','Harvester only','1 to 3 nodes'],['mlm','MLM','server + clients'],['mlmp','MLM with proxy','proxy on Kubernetes'],
@@ -650,7 +668,7 @@ const fresh=()=>({clock:0,speed:60,month:61.8,login:372,sso:null,provider:'AWS',
 const $=id=>document.getElementById(id);
 const playerPort=L=>+(L.uis.find(u=>u[0]==='Lab player')?.[1].match(/:(\d+)\//)?.[1]||443);
 /* is there a track for the lab player? yes | draft | inst (track runs on Instruqt only) | no. A lab or scenario that is not listed has none */
-const PLAY={rancher:'yes',harvester:'yes',mlm:'yes',edge:'draft',telco:'draft',aif:'inst'},plOf=id=>PLAY[id]||'no';
+const PLAY={rancher:'yes',harvester:'yes',mlm:'yes',edge:'draft',telco:'draft',aif:'inst'},plOf=id=>PLAY[id]||(S?.tb?.list.some(t=>t.play&&t.lab===id)?'yes':'no');
 const PLT={yes:'With lab player',draft:'Lab player: draft',inst:'Track for Instruqt only',no:'Without lab player'};
 const PLI=k=>`<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.500 2.800v10.400L13 8z" fill="${k==='yes'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/>${k==='no'?'<path d="M2 14 14 2" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/>':''}</svg>`;
 const plTag=(k,small)=>`<span class="plt ${k}${small?' sm':''}">${PLI(k)}<span>${PLT[k]}</span></span>`;
@@ -685,11 +703,12 @@ const budBar=k=>`<div class="prog bud${budOf(k)>=bud().warn?' wa':''}" aria-hidd
 const ORPH=[['EBS volume · 120 GiB','vol-0c41f2a9','aborted start · Rancher Rodeo',9.6],['Elastic IP','eipalloc-07d2b8e1','aborted start · Rancher Rodeo',3.6],['Snapshot without AMI · 80 GiB','snap-0a9e5c37','deleted AMI · MLM Lab',4.0]];
 const DOCS='https://github.com/Wollvieh72/SUSE-Labs-Frontend-Simulator/tree/main/docs';
 const FEEDBACK='https://github.com/Wollvieh72/SUSE-Labs-Simulator-App/issues/new/choose';
-const PLANNED={pledge:['Edge Rodeo','roadmap','The lab content exists at SUSE Technical Marketing and runs on one KVM host built by rodeo-cli. It is not in the AWS labs yet.'],pltelco:['Telco Cloud Rodeo','roadmap','The lab content exists at SUSE Technical Marketing and runs on one KVM host built by rodeo-cli. It is not in the AWS labs yet.'],plaif:['AI Factory Rodeo','roadmap','The track exists at SUSE Technical Marketing and runs on Instruqt. It is not in the AWS labs yet.'],chat:['Assistant','plan 5','The chat, its tools and the connection to Ollama and Strata are written and work with simulated labs. They have not been tried with a real model and real labs yet.'],life:['Lifecycle','plan 4','Lab releases, the upstream check and the chapter status do not exist yet: today versions and track commits are pinned by hand in each lab repository.'],composer:['Custom labs','roadmap project 5','The construction kit does not exist yet: today there are only the three fixed labs (Rancher, Harvester, MLM). Bundles, recipes and the HA cluster builder show the idea.'],
- fleet:['Fleet','roadmap project 1','Building and removing the seats is written and works with simulated labs. The claim portal needs a domain and comes later.'],
- scen:['Scenarios','roadmap project 6','The track builder does not exist yet: today no chapters can be added to a running lab. It also waits for the multi-host player in rodeo-cli (#434).'],
+const PLANNED={pledge:['Edge Rodeo','roadmap','The lab content exists at SUSE Technical Marketing and runs on one KVM host built by rodeo-cli. It is not in the AWS labs yet.'],pltelco:['Telco Cloud Rodeo','roadmap','The lab content exists at SUSE Technical Marketing and runs on one KVM host built by rodeo-cli. It is not in the AWS labs yet.'],plaif:['AI Factory Rodeo','roadmap','The track exists at SUSE Technical Marketing and runs on Instruqt. It is not in the AWS labs yet.'],chat:['Assistant','plan 5','The chat, its tools and the connection to Ollama and Strata are written and work with simulated labs. They have not been tried with a real model and real labs yet.'],life:['Lifecycle','plan 4','The versions as data, the interview, the image check and the look for changed tracks are written. Still open: running all chapters automatically, a weekly check, and preparing an update as a branch.'],composer:['Custom labs','roadmap project 5','rodeo-cli can already build a lab that is described in a file. The construction kit of this console does not exist yet: it only knows the three fixed labs (Rancher, Harvester, MLM). Bundles, recipes and the HA cluster builder show the idea.'],
+ fleet:['Fleet','roadmap project 1','Building and removing the seats is written and works with simulated labs. rodeo-cli already has a claim portal for AWS; connecting it to this console is still open.'],
+ scen:['Scenarios','roadmap project 6','These are ideas and material, not finished chapters. You turn them into chapters in the track builder.'],
+ builder:['Track builder','roadmap project 6','The tool behind it exists: the Rodeo Builder in rodeo-cli, a page of its own. What is missing is the way from this console into it and the result back into a running player, which also waits for the multi-host player (#434).'],
  logins:['Logins and credentials','plan 3','Today the labs only know the AWS login and ask for everything else in the terminal. Google Cloud, Microsoft Azure and local KVM are prepared here; labs for them follow later.'],
- container:['Container mode','roadmap project 2, installer','The installer and its container image do not exist yet; today the labs run from git checkouts on a Linux VM.']};
+ container:['Container mode','roadmap project 2, installer','A first version of the installer exists; it has not been tried on real computers yet. The container image is still open. Today the labs run from git checkouts on a Linux VM.']};
 const PFEAT={pledge:'edge',pltelco:'telco',plaif:'aif',chat:'assistant'};
 const planned=k=>{const p=PLANNED[k],id=PFEAT[k]||k,st=fst(id),v=HUB?.features?.[id]?.since;
   return st==='done'?'':st==='new'?`<div class="planned isnew" role="note"><b>New · ${p[0]}</b>${v?` <span class="mono">v${v}</span>`:''}</div>`
@@ -782,6 +801,7 @@ function finish(j){j.st='done';j.end=S.clock;j.log.push(clockStr(S.clock)+'  ✓
   if(j.kind==='start'){L.sb={st:'running',left:L.sb.perm?null:L.sb.ttl*60,perm:L.sb.perm,ttl:L.sb.ttl,loc:j.loc,bundle:L.sb.bundle};toast(lab(j.lab).name+' is running, health check green')}
   if(j.kind==='destroy'){L.sb=null;L.scen=[];toast(lab(j.lab).name+': sandbox removed, nothing tagged left')}
   if(j.kind==='cleanup'){const o=S.jobs.find(x=>x.id===j.of);if(o)o.left=[];toast(lab(j.lab).name+' · '+j.title+' · Done')}
+  if(j.kind==='track'){const t=tbT(j.tr);if(t&&t.rev===j.rev){t.st='checked';toast('All chapters work. You can put the track into the player now.')}}
   if(j.kind==='health')toast(lab(j.lab).name+': all checks green');
   if(j.kind==='check'){S.updAt=S.clock;const n=updOpen().length;toast(n?n+(n>1?' updates':' update')+' available':'All repositories and tools are up to date')}
   if(j.kind==='update'){updApply(j,j.items.length);const n=updOpen().length;toast(n?'Update installed, '+n+' still open':'All repositories and tools are up to date')}
@@ -822,6 +842,7 @@ function side(){const r=route();const cur=n=>r===n?' aria-current="page"':'';
   <button class="lbl sgb" data-a="sgrp" aria-expanded="${sgOpen(r)}"><span>Planned labs</span><span class="k">${Object.keys(PLAB).length}</span></button>
   ${sgOpen(r)?Object.keys(PLAB).map(k=>`<a href="#plan-${k}"${cur('plan-'+k)}><span class="pli" title="${PLT[plOf(k)]}"><span class="ico li" aria-hidden="true">${PLAB[k].icon}</span>${plDot(k)}</span>${esc(PLAB[k].name)}${plVh(k)}${tag(k)}</a>`).join(''):''}
   <a href="#composer"${cur('composer')}><span class="ico" aria-hidden="true">+</span>Custom lab${tag('composer')}</a>
+  <a href="#builder"${r.startsWith('builder')?' aria-current="page"':''}><span class="ico li" aria-hidden="true">${LI('<path d="M4 20l1-4L16.500 4.500l3 3L8 19z"/><path d="M14 7l3 3"/>')}</span>Track builder${tag('builder')}</a>
   <a href="#scenarios"${cur('scenarios')}><span class="ico li" aria-hidden="true">${LI('<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>')}</span>Scenarios${tag('scen')}</a>
   ${S.recipes.length?`<div class="lbl">My recipes</div>`+S.recipes.map((rc,i)=>`<a href="#composer" data-a="loadRecipe" data-i="${i}">${esc(rc.name)}</a>`).join(''):''}
   <div class="lbl">Operate</div>
@@ -885,7 +906,7 @@ function vOverview(){const rb=rateBy();
     <div class="card"><span class="k">Sandboxes</span><span class="big">${running().length}<small> running</small></span></div>
     <div class="card"><span class="k">Jobs</span><span class="big">${jobsRun.length}<small> running</small></span></div>${clOn('KVM')||S.custom.some(c=>c.prov==='KVM'&&c.sb)?`<div class="card hostc"><span class="cst">${pv('KVM')}<span class="k">Local host</span></span>${LIVE?'':useBars(hostUse())+hostNote()}<span class="k">Local labs cost no cloud money. What counts here is how much of the host is in use.</span></div>`:''}</section>${X()?'</div>':''}
   ${cntCard(0)}<section class="grid" aria-label="Labs">${allLabs().map(labCard).join('')}</section>
-  ${lcOverview()}<section class="card" aria-label="Recent jobs"><div class="row sp"><h2>Recent jobs</h2><a href="#jobs">All jobs</a></div>${jobsTable(S.jobs.slice(0,5))}</section>`}
+  ${lcOverview()}<section class="card own"><h2>Build your own</h2><div class="tbdo"><a href="#composer"><span class="ico" aria-hidden="true">+</span><span><strong>Custom lab</strong><small>Put together machines and products.</small></span></a><a href="#builder"><span class="ico li" aria-hidden="true">${LI('<path d="M4 20l1-4L16.500 4.500l3 3L8 19z"/><path d="M14 7l3 3"/>')}</span><span><strong>Track builder</strong><small>Write chapters and scenarios for the lab player.</small></span></a></div></section><section class="card" aria-label="Recent jobs"><div class="row sp"><h2>Recent jobs</h2><a href="#jobs">All jobs</a></div>${jobsTable(S.jobs.slice(0,5))}</section>`}
 function labCard(id){const L=lab(id),st=labState(id),j=activeJob(id),sb=st.sb;
   const tag=sb?.st==='running'?'<span class="tag ok">Running</span>':j?`<span class="tag wa">${j.kind==='build'?'Image building':j.kind==='start'?'Starting':j.kind==='destroy'?'Removing':'Working'}</span>`:'<span class="tag ne">Idle</span>';
   let body='';
@@ -1005,7 +1026,7 @@ function tSandbox(id,L,st,j){const sb=st.sb;const other=sbOther(id),imgOK=other|
   if(sb?.st==='running')return `<div class="two"><section class="card hi"><div class="row sp"><h2>Sandbox running</h2>${LIVE?'':'<span class="tag ok">Health green</span>'}</div>
    <div class="row"><span class="mono" style="font-size:30px">${sb.perm?'permanent':hm(sb.left)}</span><span class="k">${sb.perm?(isKvm(id)?'no dead-man switch: runs until you remove it':'no dead-man switch: costs run until you remove it'):'until the dead-man switch removes it'}</span></div>
    ${sb.perm?'':`<div class="prog"><i style="width:${Math.max(0,sb.left/(sb.ttl*60)*100)}%"></i></div>`}
-   <div class="kv">${IVB[id]?.length>1?`<span>Version</span><span translate="no">${esc((IVB[id].find(x=>x.id===sb.bundle)||IVB[id][0]).v)}</span>`:''}<span>Cost</span>${costH(id)}<span>Instances</span><span>${L.inst.length}</span><span>Chapters added</span><span>${st.scen.length?esc(st.scen.join(', ')):'track of the lab'}</span></div>
+   <div class="kv">${IVB[id]?.length>1?`<span>Version</span><span translate="no">${esc((IVB[id].find(x=>x.id===sb.bundle)||IVB[id][0]).v)}</span>`:''}<span>Cost</span>${costH(id)}<span>Instances</span><span>${L.inst.length}</span><span>Chapters added</span><span>${tbOf(id).length?nx(tbOf(id).map(t=>t.name).join(', ')):LABS[id]?'track of the lab':'none'}</span></div>
    ${isKvm(id)?`<h3>Use of the host</h3>${useBars({cpu:L.vcpu,mem:L.mem,disk:L.vm.length*VMDISK})}`:''}<div class="row"><button class="btn" data-a="health" data-id="${id}"${j?' disabled':''}>Health check</button><button class="btn dan" data-a="askDestroy" data-id="${id}">Remove sandbox</button></div></section>
    ${deadCard(id,sb)}
    ${LIVE?LIVE.health(id):`<section class="card">${P()?geeko('thumbs','<h2>Health checks</h2><span class="note">All green, have fun!</span>'):'<h2>Health checks</h2>'}${(id==='rancher'?['SSH on 3 instances','Rancher API','downstream clusters','SUSE Observability','Harbor','lab player']:['SSH','nested VMs','services','DNS','certificates',...(plOf(id)==='yes'?['lab player']:[])]).map(c=>`<div class="row sp"><span>${c}</span><span class="tag ok">green</span></div>`).join('')}</section>`}</div>`;
@@ -1024,8 +1045,8 @@ function tAccessCustom(id,L,st){const run=st.sb?.st==='running',c='ssh lab@'+(ru
   return `${run?'':'<div class="banner ne">No sandbox running: links work once it is started.</div>'}<div class="two"><section class="card"><h2>Open the lab</h2>
   <div class="row sp"><span>Terminal</span><span class="mono" style="font-size:13px">${esc(c)}</span></div>
   <div class="row"><button class="btn pri" data-a="copy" data-v="${esc(c)}"${run?'':' disabled'}>Copy command</button></div></section>
-  <section class="card nopl"><h2>Without lab player</h2><p style="margin:0">A custom lab has no track, so there are no chapters and checks. You work directly in the terminal and in the web interfaces of the products.</p><p class="note" style="margin:0">Later the track builder can add chapters.</p><a href="#scenarios">All scenarios</a></section></div>`}
-function tAccess(id,L,st){if(LIVE)return LIVE.access(id);const run=st.sb?.st==='running';const ip=run?'203.0.113.'+(20+Object.keys(LABS).indexOf(id)):'<ip>';const os=S.os||'windows';if(plOf(id)==='no')return tAccessCustom(id,L,st);
+  ${tbOf(id).length?`</div><section class="card pvcard"><div class="row sp"><h2>Lab player</h2><span class="tag ne">preview · sample</span></div>${tbPick(id)}<div id="pvslot" data-id="${esc(tbSlot(id))}" data-ip="203.0.113.20" data-port=":8443/"></div></section>`:`<section class="card nopl"><h2>Without lab player</h2><p style="margin:0">A custom lab starts without chapters. You work directly in the terminal and in the web interfaces of the products.</p><p class="note" style="margin:0">With a track of your own it gets the lab player, too.</p><button class="btn" data-a="tbGo" data-k="new" data-id="${id}">Build chapters for this lab</button></section></div>`}`}
+function tAccess(id,L,st){if(LIVE)return LIVE.access(id);const run=st.sb?.st==='running';const ip=run?'203.0.113.'+(20+Object.keys(LABS).indexOf(id)):'<ip>';const os=S.os||'windows';if(!LABS[id])return tAccessCustom(id,L,st);
   const hosts=L.uis.filter(u=>!u[1].startsWith('http')).map(u=>u[1].replace('<ip>',ip));
   const cmd=os==='windows'?`Add-Content -Path $env:windir\\System32\\drivers\\etc\\hosts -Value "${ip} ${hosts.join(' ')}"`:`echo "${ip} ${hosts.join(' ')}" | sudo tee -a /etc/hosts`;
   return `${run?'':'<div class="banner ne">No sandbox running: links work once it is started.</div>'}<div class="two"><section class="card"><h2>Open the lab</h2>
@@ -1035,7 +1056,7 @@ function tAccess(id,L,st){if(LIVE)return LIVE.access(id);const run=st.sb?.st==='
   <section class="card">${pvPhone()?'<details class="hostn"><summary><h2>Names on this computer</h2></summary><p class="note" style="margin:0">Run this command on the computer where you open the lab, not on the phone.</p>':'<h2>Names on this computer</h2>'}<div class="seg" role="group" aria-label="Operating system">${['windows','macos','linux'].map(o=>`<button aria-pressed="${os===o}" data-a="os" data-v="${o}">${o==='macos'?'macOS':o[0].toUpperCase()+o.slice(1)}</button>`).join('')}</div>
   <pre class="mono" style="margin:0;padding:12px;border-radius:8px;background:var(--soft);white-space:pre-wrap;font-size:12.5px">${esc(cmd)}</pre><button class="btn sm" data-a="copy" data-v="${esc(cmd)}">Copy command</button>
   <p class="note">Only needed without the lab player. The GUI never edits your hosts file itself.</p>${pvPhone()?'</details>':''}</section></div>
-  <section class="card pvcard"><div class="row sp"><h2>Lab player</h2>${P()?'<img class="perch" src="assets/geeko-laptop.png" alt="">':''}<span class="tag ne">preview · sample</span></div>${IVB[id]?`<p class="note" style="margin:0"><span>Track tested with</span> <span translate="no">${IVB[id].filter(b=>IVTRACK[id][b.id]===1).map(b=>b.v).join(', ')}</span></p>`:''}<div id="pvslot" data-id="${esc(id)}" data-ip="${esc(run?ip:'203.0.113.'+(20+Math.max(0,Object.keys(LABS).indexOf(id))))}" data-port="${playerPort(L)===443?'/':':'+playerPort(L)+'/'}"></div>
+  <section class="card pvcard"><div class="row sp"><h2>Lab player</h2>${P()?'<img class="perch" src="assets/geeko-laptop.png" alt="">':''}<span class="tag ne">preview · sample</span></div>${IVB[id]&&!tbSel(id)?`<p class="note" style="margin:0"><span>Track tested with</span> <span translate="no">${IVB[id].filter(b=>IVTRACK[id][b.id]===1).map(b=>b.v).join(', ')}</span></p>`:''}${tbPick(id)}<div id="pvslot" data-id="${esc(tbSlot(id))}" data-ip="${esc(run?ip:'203.0.113.'+(20+Math.max(0,Object.keys(LABS).indexOf(id))))}" data-port="${playerPort(L)===443?'/':':'+playerPort(L)+'/'}"></div>
   <p class="pvnote">Chapter story (text, pictures, buttons that run commands or open UIs), terminal and product UI in one browser tab: side by side on a computer, one at a time on a phone. In the real console the button opens the player of the running sandbox in a new tab.</p></section>`}
 /* ---------- lab diagrams ----------
    What runs where, as described in each lab's infra.yaml (the real console reads that file). */
@@ -1096,10 +1117,92 @@ function tCred(id,L,st){return `<section class="card"><h2>Credentials</h2><p cla
   ${L.creds.length?'':'<p style="margin:0"><b>This lab needs no credentials.</b> It only downloads images and charts that are public.</p>'}${id==='mlm'?'<p class="note" style="margin:0">Only building the image needs them, a start does not.</p>':''}
   ${L.creds.map(c=>`<div class="row sp" style="padding:10px 0;border-bottom:1px solid var(--soft)"><span>${esc(c)}</span><div class="row"><span class="tag ${credOn(st,c)?'ok':L.opt?.includes(c)?'ne':'ba'}">${credOn(st,c)?'set':L.opt?.includes(c)?'optional':'missing'}</span>
   ${S.credEdit===id+c?`<label class="row" style="gap:6px"><span class="sr" style="position:absolute;left:-9999px">${esc(c)}</span><input class="in" type="password" id="credval" autocomplete="off" style="width:200px"></label><button class="btn sm pri" data-a="credSave" data-id="${id}" data-c="${esc(c)}">Save</button>`:`<button class="btn sm" data-a="credEdit" data-id="${id}" data-c="${esc(c)}">${credOn(st,c)?'Replace':'Set'}</button>`}</div></div>`).join('')}</section>`}
-function tScen(id,L,st){const run=st.sb?.st==='running';const fit=SCEN.filter(s=>s[1].includes(id)||(id.startsWith('custom')&&s[1].includes('rancher')));
-  return planned('scen')+`<section class="card"><h2>Scenarios for this lab</h2><p class="note">Chapters to replay, added to a running lab without a new deployment.</p>
-  ${fit.length?fit.map(s=>scItem(s,st.scen.includes(s[0])?'<span class="tag ok">added</span>':`<button class="btn sm" data-a="addScen" data-id="${id}" data-v="${esc(s[0])}" aria-label="Add to lab: ${esc(s[0])}"${run?'':' disabled'}>Add to lab</button>`)).join(''):'<p class="note">No scenario fits this lab yet.</p>'}<p style="margin:0"><a href="#scenarios">All scenarios</a></p>
-  ${run?'':'<p class="note">Start the sandbox to add scenarios.</p>'}</section>`}
+const tbBuild=(id,s)=>`<button class="btn sm" data-a="tbIdea" data-id="${id}" data-v="${esc(s[0])}" aria-label="Build it: ${esc(s[0])}">Build it</button>`;
+function tScen(id,L,st){const fit=scFit(id),mine=TB().list.filter(t=>t.lab===id);
+  return planned('scen')+`<section class="card"><h2>My tracks for this lab</h2>${mine.length?mine.map(tbRow).join(''):'<p class="note" style="margin:0">None yet. In the track builder you write chapters for this lab or take over an idea.</p>'}
+   <div class="row"><button class="btn pri" data-a="tbGo" data-k="new" data-id="${id}">New scenario</button>${LC[id]?`<button class="btn" data-a="tbGo" data-k="add" data-id="${id}">Add chapters</button><button class="btn" data-a="tbGo" data-k="edit" data-id="${id}">Edit a chapter</button>`:''}</div></section>
+  <section class="card"><h2>Ideas that fit</h2><p class="note" style="margin:0">Build it opens the track builder with a first draft.</p>
+  ${fit.length?fit.map(s=>scItem(s,tbBuild(id,s))).join(''):'<p class="note">No scenario fits this lab yet.</p>'}<p style="margin:0"><a href="#scenarios">All scenarios</a></p></section>`}
+
+/* ---------- track builder ----------
+   Chapters for the lab player. In the real console this place belongs to the Rodeo Builder of rodeo-cli; here a small copy of its idea
+   works on sample data, so that the way is clear: choose a lab, put chapters in order, write, try out, put into the player. */
+const TB=()=>S.tb||(S.tb={list:[],seq:0,w:null,f:{},c:{},sel:{}});
+const tbT=id=>TB().list.find(t=>t.id===id);
+const TBK=[['new','New scenario for a sandbox','Your own chapters for one topic, for example for a custom lab that has none.','<path d="M12 5v14M5 12h14"/>'],
+ ['add','Add chapters to a lab','The lab keeps its track. Your chapters come after it.','<path d="M4 6h10M4 11h10M4 16h6"/><path d="M17 13v7M13.500 16.500h7"/>'],
+ ['edit','Edit an existing chapter','You work on your own copy. The original stays as it is.','<path d="M4 20l1-4L16.500 4.500l3 3L8 19z"/><path d="M14 7l3 3"/>'],
+ ['ws','New workshop','Put chapters of several labs together, in your order.','<rect x="3" y="4" width="8" height="7" rx="1.500"/><rect x="13" y="4" width="8" height="7" rx="1.500"/><rect x="8" y="14" width="8" height="6" rx="1.500"/>'],
+ ['git','Import from Git','Take over a track that is in a repository.','<circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="9" r="2"/><path d="M7 8v8M17 11c0 3-4 3-10 4"/>']];
+/* which ideas fit a lab: a custom lab by its bundle */
+const TBFIT={harv:['harvester'],mlm:['mlm'],mlmp:['mlm'],edge:['edge','telco'],ai:['aif'],sles:['linux'],sap:['linux'],ha:['linux'],empty:[]};
+const fitOf=id=>LABS[id]?[id]:TBFIT[lab(id)?.comp?.b]||['rancher'];
+const scFit=id=>SCEN.filter(s=>s[1].some(x=>fitOf(id).includes(x)));
+const tbCmd=id=>({harvester:'kubectl get vmi -A',mlm:'spacecmd -q system_list',linux:'podman ps'}[fitOf(id)[0]]||'kubectl get nodes');
+const tbOrig=id=>LC[id]?Object.values(LC[id].ch)[0].map(c=>c[0]):[];
+const tbCh=(id,t,intro)=>({t,min:10,b:`${intro}\n\n## ${tr('Task 1: Look around')}\n\n${tr('Say in one sentence what to look for.')}\n\n\`\`\`\n${tbCmd(id)}\n\`\`\`\n\n## ${tr('Task 2: Your turn')}\n\n${tr('Describe the exercise here.')}`,k:`${tbCmd(id)} | grep -q Running`});
+const tbNew=(k,labId,name,ch,x={})=>{const b=TB(),t={id:'t'+(++b.seq),k,lab:labId,name,ch,st:'draft',rev:1,play:null,...x};b.list.unshift(t);b.w=null;b.f={};b.c[t.id]=0;return t};
+const tbIdea=(labId,title)=>{const s=SCEN.find(s=>s[0]===title);return tbNew('new',labId,tr(title),[tbCh(labId,tr(title),tr(s[7]))],{from:s[3]||''})};
+const tbTouch=t=>{t.rev++;t.st='draft'};
+const tbTag=t=>`<span class="tag ${t.st==='checked'?'ok':'ne'}">${t.st==='checked'?'tried out':'draft'}</span>${t.play?' <span class="tag ok">in the player</span>':''}`;
+const nx=v=>`<span translate="no">${esc(v)}</span>`;
+const tbLabs=v=>allLabs().map(id=>`<option value="${id}"${v===id?' selected':''}>${esc(lab(id).name)}</option>`).join('');
+/* small Markdown: headings, code, lists, bold */
+function mdown(s){const O=[];let c=null,l=null;const f=x=>esc(x).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>'),end=()=>{if(l){O.push('<ul>'+l.join('')+'</ul>');l=null}};
+  for(const x of String(s).split('\n')){if(/^```/.test(x)){if(c){O.push('<pre>'+c.map(esc).join('\n')+'</pre>');c=null}else{end();c=[]}continue}if(c){c.push(x);continue}
+    const h=x.match(/^#{1,4}\s+(.+)/),i=x.match(/^[-*]\s+(.+)/);if(i){(l=l||[]).push('<li>'+f(i[1])+'</li>');continue}end();if(h)O.push('<h4>'+f(h[1])+'</h4>');else if(x.trim())O.push('<p>'+f(x)+'</p>')}
+  end();if(c)O.push('<pre>'+c.map(esc).join('\n')+'</pre>');return O.join('')}
+const tbSteps='<ol class="tbh"><li><b>Choose a lab</b><span>The chapters are written for it and tried out in its sandbox.</span></li><li><b>Put chapters together</b><span>From the library, from an idea, or written by you.</span></li><li><b>Try it out</b><span>Every command and every check runs once in the sandbox.</span></li><li><b>Put it into the player</b><span>Participants see exactly your chapters, in your order.</span></li></ol>';
+function tbForm(){const b=TB(),k=b.w,f=b.f,ids=k==='edit'?Object.keys(LC):allLabs();if(!ids.includes(f.lab))f.lab=ids.find(id=>labState(id).sb)||ids[0];
+  return `<section class="card hi" id="tbform"><h2>${TBK.find(x=>x[0]===k)[1]}</h2><div class="tbf">
+   ${k==='git'?`<label for="tburl">Repository</label><input class="in" id="tburl" data-c="tbwUrl" value="${esc(f.url||'')}" placeholder="https://github.com/…" autocomplete="off" spellcheck="false">`:''}
+   <label for="tbwl">For lab</label><select class="in" id="tbwl" data-c="tbwLab" translate="no">${ids.map(id=>`<option value="${id}"${f.lab===id?' selected':''}>${esc(lab(id).name)}</option>`).join('')}</select>
+   ${k==='new'?`<label for="tbwi">Start with</label><select class="in" id="tbwi" data-c="tbwIdea"><option value="">an empty chapter</option>${scFit(f.lab).map(s=>`<option value="${esc(s[0])}"${f.idea===s[0]?' selected':''}>${esc(s[0])}</option>`).join('')}</select>`:''}
+   ${k==='edit'?`<label for="tbwc">Chapter</label><select class="in" id="tbwc" data-c="tbwCh" translate="no">${tbOrig(f.lab).map((t,i)=>`<option value="${i}"${+f.ch===i?' selected':''}>${esc(/^Chapter/.test(t)?t:(i+1)+' · '+t)}</option>`).join('')}</select>`:''}
+   <label for="tbwn">Name</label><input class="in" id="tbwn" data-c="tbwName" value="${esc(f.name||'')}" placeholder="can be changed later" autocomplete="off"></div>
+   ${labState(f.lab)?.sb?.st==='running'?'':'<p class="note" style="margin:0">This lab has no running sandbox. You can write now and try it out later.</p>'}
+   <div class="row"><button class="btn pri" data-a="tbMake">Create draft</button><button class="btn" data-a="tbW" data-k="">Cancel</button></div></section>`}
+const tbRow=t=>`<div class="tbr"><div><b translate="no">${esc(t.name)}</b><div class="k">${lab(t.lab)?nx(lab(t.lab).name):'<span>The lab was removed</span>'} · <span>${t.ch.length===1?'1 chapter':t.ch.length+' chapters'}</span></div></div><div class="row">${tbTag(t)}<a class="btn sm" href="#builder-${t.id}">Open</a></div></div>`;
+function vBuilder(){const b=TB(),l=b.list;
+  return header('Track builder')+planned('builder')+`<p class="note">Here you build what the lab player shows: chapters with text, commands and a check. A track is a row of chapters; a scenario is a small track for one topic.</p>
+  <section class="card tbdoc"><h2>What do you want to do?</h2><div class="tbdo">${TBK.map(x=>`<button data-a="tbW" data-k="${x[0]}" aria-pressed="${b.w===x[0]}"><span class="ico li" aria-hidden="true">${LI(x[3])}</span><span><strong>${x[1]}</strong><small>${x[2]}</small></span></button>`).join('')}</div></section>
+  ${b.w?tbForm():''}
+  <section class="card"><h2>My tracks</h2>${l.length?l.map(tbRow).join(''):'<p class="note" style="margin:0">Nothing here yet. What you build appears here and stays a draft until you put it into the player.</p>'}</section>
+  <div class="two"><section class="card"><h2>From the idea to the player</h2>${tbSteps}</section>
+  <section class="card"><h2>The tool behind it</h2><p style="margin:0">The Rodeo Builder is part of rodeo-cli and already works as a page of its own. It can do more than this sample: translations, retelling a story, building the lab, publishing to GitHub.</p><p class="note" style="margin:0">The console will open it here, with your lab already chosen.</p><p style="margin:0"><a href="https://rodeocli.com/builder/" target="_blank" rel="noopener">Open the Rodeo Builder ↗</a></p><p style="margin:0"><a href="#scenarios">Ideas for scenarios</a></p></section></div>`}
+const tbIssues=t=>{const o=[];if(!lab(t.lab))o.push([0,'The lab was removed. Choose another one.']);t.ch.forEach((c,i)=>{if(!c.t.trim())o.push([0,'A chapter has no title.',i]);else if(!c.up&&!c.b.trim())o.push([0,'A chapter has no text.',i]);else if(!c.up&&!c.k.trim())o.push([1,'This chapter has no check: participants tick it off themselves.',i])});if(!t.ch.length)o.push([0,'The track has no chapters yet.']);return o};
+function vTrack(t){const b=TB(),L=lab(t.lab),st=L&&labState(t.lab),run=st?.sb?.st==='running',j=S.jobs.find(j=>j.kind==='track'&&j.tr===t.id&&j.st==='running'),i=Math.min(b.c[t.id]??0,t.ch.length-1),c=t.ch[i],is=tbIssues(t),bad=is.some(x=>!x[0]),orig=t.k==='add'?tbOrig(t.lab).length:0,old=t.play&&t.play.rev!==t.rev;
+  const lib=[...Object.keys(LC).map(id=>[lab(id).name,tbOrig(id).map((x,n)=>[`o|${id}|${n}`,/^Chapter/.test(x)?x:(n+1)+' · '+x])]),['Ideas',L?scFit(t.lab).map(s=>['i|'+s[0],s[0]]):[]]];
+  return header('Track builder')+planned('builder')+`<p style="margin:0"><a href="#builder">← All tracks</a></p>
+  <section class="card"><div class="row sp"><h2 translate="no">${esc(t.name)}</h2><div class="row">${tbTag(t)}</div></div><div class="tbf"><label for="tbn">Name</label><input class="in" id="tbn" data-c="tbName" value="${esc(t.name)}" autocomplete="off"><label for="tbl">For lab</label><select class="in" id="tbl" data-c="tbLab" translate="no">${L?'':'<option value="">–</option>'}${tbLabs(t.lab)}</select></div>
+   ${t.k==='edit'?'<p class="note" style="margin:0">This is your copy of a chapter by SUSE Technical Marketing. The original stays as it is, and the page Lifecycle tells you when it changes.</p>':''}${t.from?`<p class="note" style="margin:0"><span>Material:</span> <span class="mono" translate="no">${esc(t.from)}</span></p>`:''}</section>
+  <div class="tbed"><section class="card" id="tbch"><h2>1 · Chapters</h2>${orig?`<p class="note" style="margin:0">${orig} chapters of the lab come first.</p>`:''}
+   ${t.ch.map((x,n)=>`<div class="tbc${n===i?' on':''}"><button class="tbg" data-a="tbC" data-id="${t.id}" data-i="${n}"${n===i?' aria-current="true"':''}><span class="mono">${orig+n+1}</span><span><b translate="no">${esc(x.t)||'–'}</b><small>${x.up?`<span>taken over from</span> ${nx(x.up)}`:'<span>written by you</span>'} · <span>${x.min} min</span></small></span></button><span class="tbm"><button class="btn sm" data-a="tbUp" data-id="${t.id}" data-i="${n}" aria-label="Move up"${n?'':' disabled'}>↑</button><button class="btn sm" data-a="tbUp" data-id="${t.id}" data-i="${n+1}" aria-label="Move down"${n<t.ch.length-1?'':' disabled'}>↓</button><button class="btn sm" data-a="tbDel" data-id="${t.id}" data-i="${n}" aria-label="Remove chapter">✕</button></span></div>`).join('')}
+   <button class="btn" data-a="tbAdd" data-id="${t.id}">+ New chapter</button>
+   <label class="k" for="tblib">Add from the library</label><select class="in" id="tblib" data-c="tbLib"><option value="">Choose a chapter…</option>${lib.filter(g=>g[1].length).map(g=>`<optgroup label="${esc(g[0])}">${g[1].map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</optgroup>`).join('')}</select></section>
+  <section class="card" id="tbw"><h2>2 · Write</h2>${!c?'<p class="note" style="margin:0">Add a chapter first.</p>':c.up&&t.k!=='edit'?`<p style="margin:0"><b translate="no">${esc(c.t)}</b></p><p class="note" style="margin:0">This chapter is used as it is in the original track. To change it, make a copy of your own.</p><button class="btn" data-a="tbCopy" data-id="${t.id}" data-i="${i}">Make my own copy</button>`:`<div class="tbf"><label for="tbt">Title</label><input class="in" id="tbt" data-c="tbTi" value="${esc(c.t)}" autocomplete="off"><label for="tbmi">Minutes</label><input class="in" id="tbmi" type="number" min="1" max="240" data-c="tbMi" value="${c.min}"></div>
+   <label for="tbb">Text (Markdown)</label><textarea class="in" id="tbb" data-c="tbB" rows="12" spellcheck="false">${esc(c.b)}</textarea>
+   <label for="tbk">Check, runs when a participant clicks on it</label><textarea class="in" id="tbk" data-c="tbK" rows="2" spellcheck="false">${esc(c.k)}</textarea><p class="note" style="margin:0">Green when the command ends without an error.</p>
+   <h3>This is how it looks</h3><div class="tbp" id="tbprev" translate="no"><h3>${esc(c.t)}</h3>${mdown(c.b)}</div>`}</section>
+  <section class="card" id="tbtry"><h2>3 · Try it out</h2>${is.length?is.map(x=>`<p class="tbi ${x[0]?'':'ba'}">${x[2]!=null?`<b>${orig+x[2]+1}</b> `:''}<span>${x[1]}</span></p>`).join(''):'<p class="tbi ok"><span>Nothing is missing.</span></p>'}
+   ${run?'':L?`<p class="note" style="margin:0">This needs a running sandbox.</p><p style="margin:0"><button class="lnk" data-a="tbLabGo" data-id="${t.lab}" data-v="sandbox">Open the lab and start it</button></p>`:''}
+   <button class="btn${t.st==='checked'?'':' pri'}" data-a="tbTry" data-id="${t.id}"${run&&!bad&&!j&&!activeJob(t.lab)?'':' disabled'}>${j?'Running in the sandbox…':'Try it out in the sandbox'}</button>${j?`<div class="prog" aria-hidden="true"><i style="width:${Math.round(j.i/j.steps.length*100)}%"></i></div>`:''}
+   <h2>4 · Put it into the player</h2>${t.st==='checked'||t.play?'':'<p class="note" style="margin:0">Possible as soon as the trial run is green.</p>'}${old?'<p class="note" style="margin:0">The player still shows the version before your last changes.</p>':''}
+   <div class="row"><button class="btn${t.st==='checked'&&(!t.play||old)?' pri':''}" data-a="tbPlay" data-id="${t.id}"${t.st==='checked'&&run&&(!t.play||old)?'':' disabled'}>${t.play&&!old?'In the player':'Put into the player'}</button>${t.play?`<button class="btn pri" data-a="tbShow" data-id="${t.id}">Show in the player</button>`:''}</div>
+   <button class="lnk" data-a="tbRm" data-id="${t.id}">Delete this track</button></section></div>`}
+/* tracks of one's own in the player of a lab */
+const tbOf=id=>TB().list.filter(t=>t.play&&t.lab===id);
+const tbSel=id=>{const s=TB().sel[id];return s&&tbOf(id).find(t=>t.id===s[0])?s:null};
+function tbPick(id){const l=tbOf(id);if(!l.length)return LABS[id]?`<p class="note" style="margin:0"><button class="lnk" data-a="tbGo" data-k="add" data-id="${id}">Change this track or add chapters in the track builder</button></p>`:'';
+  const s=tbSel(id)||(LABS[id]?null:TB().sel[id]=[l[0].id,0]),t=s&&tbT(s[0]);
+  return `<div class="tbf"><label for="tbps">Track in the player</label><select class="in" id="tbps" data-c="tbPs" translate="no">${LABS[id]?`<option value="${id}|">${esc(lab(id).name)}</option>`:''}${l.map(x=>`<option value="${id}|${x.id}"${t===x?' selected':''}>${esc(x.name)}</option>`).join('')}</select>${t&&t.play.ch.length>1?`<label for="tbpc">Chapter</label><select class="in" id="tbpc" data-c="tbPc" translate="no">${t.play.ch.map((c,i)=>`<option value="${id}|${i}"${s[1]===i?' selected':''}>${esc(c.t)}</option>`).join('')}</select>`:''}</div>${t?`<p class="note" style="margin:0"><span>Built by you in the track builder.</span> <a href="#builder-${t.id}">Edit this track</a></p>`:''}`}
+const tbSlot=id=>{const s=tbSel(id);return s?`tb:${s[0]}:${s[1]}:${tbT(s[0]).play.rev}`:id};
+/* the preview of the player reads the commands from the text of the chapter */
+function tbPv(k){const [,id,i]=k.split(':'),t=tbT(id),c=t?.play?.ch[+i];if(!c)return PVD.custom;const known=x=>Object.values(PVD).flatMap(d=>d.steps).find(s=>s[1]===x)?.[2]||[];
+  const st=[],p=[];let say='',code=null;for(const x of c.b.split('\n')){if(/^```/.test(x)){if(code){const m=code.join('\n').trim();if(m)st.push([say||c.t,m.split('\n')[0],known(m.split('\n')[0])]);say='';code=null}else code=[];continue}if(code){code.push(x);continue}if(/^#/.test(x)||!x.trim())continue;if(!st.length&&!p.length)p.push(x);else say=x.replace(/[*`]/g,'')}
+  const base=PVD[fitOf(t.lab)[0]]||PVD.custom,o=t.k==='add'?tbOrig(t.lab).length:0;
+  return {name:t.name,ui:base.ui,chap:[o+(+i)+1,o+t.play.ch.length],title:c.t,intro:c.up?'The text of this chapter comes from the original track.':p[0]||'',fig:svgW(box(8,30,120,50,esc(tr('Your track')),'')+arr(132,55,166,55)+box(170,30,122,50,esc(tr('Lab player')),'',1)),cap:'Built by you in the track builder.',
+   steps:st.length?st:[[c.up?'Work through the tasks of this chapter.':'Read the text, then go on.',null,null,'Open the UI']],tip:'Click on Check when you are done.',rows:[[c.t,lab(t.lab)?.name||'','Ready']]}}
 
 /* ---------- interview (custom labs) ----------
    Everything here is data: a new lab only adds its bundles and needs. Versions and maturity as of Dec 2026, from the
@@ -1245,7 +1348,7 @@ function lcOverview(){const ids=Object.keys(LC).filter(i=>!LIVE||S.lc?.[i]);retu
 /* ---------- assistant (plan 5): chat with a local model that answers through MCP tools ----------
    The answers are scripted samples in every language; the status answer is built from the simulation state. */
 const CS=()=>S.chat||(S.chat={msgs:[],eng:'ollama',where:'host',model:'gpt-oss:20b',seq:0,at:null,busy:false});
-const CQ=[['status','Which labs are running and what do they cost?'],['ovn','Can my Harvester AMI do Kube-OVN guest clusters on the overlay network?'],['lic','Why does the Rancher start ask for an Observability licence?'],['start','Start the MLM lab'],['ext','Extend the Harvester lab by 2 hours'],['liz','Can I use Liz in the Rancher lab?']];
+const CQ=[['status','Which labs are running and what do they cost?'],['ovn','Can my Harvester AMI do Kube-OVN guest clusters on the overlay network?'],['lic','Why does the Rancher start ask for an Observability licence?'],['start','Start the MLM lab'],['ext','Extend the Harvester lab by 2 hours'],['liz','Can I use Liz in the Rancher lab?'],['vm','Which VMs run on my Harvester?'],['cve','Which systems in the MLM need patches?'],['pod','Why does a pod in the Rancher lab not start?']];
 const CANS=SIM_PICK('chat');
 const CEP={host:{ollama:'http://192.168.178.20:11434',strata:'http://192.168.178.20:8080'},vm:{ollama:'http://127.0.0.1:11434',strata:'http://127.0.0.1:8080'}};
 const cEP=C=>CEP[C.where][C.eng];
@@ -1299,23 +1402,29 @@ function hwCard(kvm){const C=CS(),H=HW(),busy=activeJob('system','hwchk'),r=hwRe
     <button class="btn pri" data-a="hwApply"${applied?' disabled':''}>${applied?'Recommendation applied':'Apply recommendation'}</button></div>`:''}</section>`}
 const CH={stick:true,top:0};
 const cFill=(t,o)=>t.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
-const CRX=[['liz',/\bliz\b/i],['ext',/extend|verläng|ampl[ií]|prolong|verleng|prodl|延长|延長/i],['ovn',/ovn|overlay|オーバーレイ/i],['lic',/licen|lizenz|licenc|许可|授權|授权|ライセンス|observab/i],['start',/\bstart|démarr|inici|arranc|spus|启动|啟動|起動/i],['status',/run|läuft|laufen|kost|teuer|cost|coût|cher|costo|cuest|draai|duur|běž|nákl|drah|运行|费用|贵|費用|執行|実行|料金|いくら/i]];
+const CMC={vm:'harvester',cve:'mlm',pod:'rancher'};
+const CRX=[['vm',/\bvms?\b|virtual machine/i],['cve',/\bcves?\b|patch/i],['pod',/\bpods?\b/i],['liz',/\bliz\b/i],['ext',/extend|verläng|ampl[ií]|prolong|verleng|prodl|延长|延長/i],['ovn',/ovn|overlay|オーバーレイ/i],['lic',/licen|lizenz|licenc|许可|授權|授权|ライセンス|observab/i],['start',/\bstart|démarr|inici|arranc|spus|启动|啟動|起動/i],['status',/run|läuft|laufen|kost|teuer|cost|coût|cher|costo|cuest|draai|duur|běž|nákl|drah|运行|费用|贵|費用|執行|実行|料金|いくら/i]];
 const cMatch=t=>(CRX.find(r=>r[1].test(t))||['x'])[0];
 function cText(m){if(m.txt!=null)return m.txt;const a=CANS[CANS[LANG]?LANG:'en'];if(m.k==='status'){const d=m.d;if(!d.run.length)return cFill(a.st0,{m:money(d.m)});
   return cFill(a.st1,{list:d.run.map(r=>cFill(r[3]?a.itemp:a.item,{name:r[0],rate:r[4]==='KVM'?money(0)+' (KVM)':money(r[1])+(r[4]?' ('+r[4]+')':''),left:hm(r[2])})).join(isCJK()?'；':'; '),h:money(d.h),m:money(d.m)})}
-  return a[m.k]||a.x}
+  if(m.d?.no)return cFill(a.no,{name:MCPS[CMC[m.k]][0],why:tr(m.d.no)});return a[m.k]||a.x}
 function cAsk(k,free){const C=CS();if(C.busy)return;C.msgs.push(free!=null?{r:'u',free,id:++C.seq}:{r:'u',k,id:++C.seq});if(!k)k=cMatch(free);
   const run=running(),sb=i=>labState(i).sb;
-  const d={run:run.map(i=>[lab(i).name,lab(i).rate,sb(i).left,sb(i).perm,provOf(i)]),h:run.reduce((t,i)=>t+lab(i).rate,0),m:S.month,by:{...spentBy()}};
+  const srv=CMC[k],no=srv&&mWhy(srv);
+  const d={no,run:run.map(i=>[lab(i).name,lab(i).rate,sb(i).left,sb(i).perm,provOf(i)]),h:run.reduce((t,i)=>t+lab(i).rate,0),m:S.month,by:{...spentBy()}};
   const ml=labState('mlm').sb,J=JSON.stringify;
   const T={status:[['labs.status','{}',J({running:run.map(i=>({lab:i,provider:provOf(i).toLowerCase(),deadman_min:sb(i).perm?null:Math.round(sb(i).left)}))})],['labs.costs','{}',J({per_hour:+d.h.toFixed(2),month_to_date:+d.m.toFixed(2),by_provider:Object.fromEntries(Object.entries(d.by).map(([k,v])=>[k.toLowerCase(),+v.toFixed(2)])),currency:'USD'})]],
    ovn:[['images.check','{"lab":"harvester"}','{"bundle":"1.8.2","kube_ovn":"1.15.4","status":"ok"}'],['catalog.feature','{"feature":"kube-ovn-guest-cluster-overlay"}','{"since":"1.9.0","maturity":"experimental","source":"SUSE Virtualization 1.9.0 release notes"}']],
    lic:[['docs.search','{"q":"OBSERVABILITY_LICENSE"}','[{"file":"quickstart.md","line":15},{"file":"rodeo-start.sh","line":1297},{"file":"aws-rodeo.py","line":363}]']],
    start:[['labs.status','{"lab":"mlm"}',J({lab:'mlm',state:ml?ml.st:'stopped'})],['labs.costs','{"lab":"mlm"}',J({per_hour:lab('mlm').rate,deadman_h:S.ttl||6})],['labs.start','{"lab":"mlm"}','{"proposal":true,"needs_confirmation":true}']],
    ext:[['labs.status','{"lab":"harvester"}',J({lab:'harvester',state:labState('harvester').sb?.st||'stopped'})],['labs.extend','{"lab":"harvester","hours":2}','{"proposal":true,"needs_confirmation":true}']],
-   liz:[['catalog.feature','{"feature":"liz"}','{"since":"Rancher 2.13","lab":"Rancher 2.15.3","llm":["Ollama","AWS Bedrock","OpenAI","Gemini","OpenAI-compatible"]}']],x:[]};
-  const SRC={status:['labs.status','labs.costs'],ovn:['features.yaml','SUSE Virtualization 1.9.0 release notes'],lic:['quickstart.md:15','aws-rodeo.py:363'],start:['labs.costs'],ext:['labs.status'],liz:['Rancher AI quick start (SUSE)'],x:[]};
-  C.msgs.push({r:'a',k,d,id:++C.seq,tools:T[k],src:SRC[k],t0:Date.now(),tn:0,n:0,done:false,cards:k==='start'?[{kind:'start',lab:'mlm',st:'open',ttl:S.ttl||6}]:k==='ext'?[{kind:'extend',lab:'harvester',st:'open',ttl:2}]:[],act:k==='ovn'?'iv':null,model:C.model});C.busy=true;CH.stick=true}
+   liz:[['catalog.feature','{"feature":"liz"}','{"since":"Rancher 2.13","lab":"Rancher 2.15.3","llm":["Ollama","AWS Bedrock","OpenAI","Gemini","OpenAI-compatible"]}']],
+   vm:[['listVirtualMachines','{"cluster":"harvester"}','[{"name":"web-01","status":"Running","node":"harvester1"},{"name":"db-01","status":"Running","node":"harvester2"},{"name":"test-01","status":"Stopped"}]']],
+   cve:[['check_all_systems_for_updates','{}','[{"system":"client-sles15","updates":7,"security":2},{"system":"client-ubuntu","updates":0}]']],
+   pod:[['listKubernetesResources','{"cluster":"production","kind":"pod"}','[{"name":"shop-6d8f7c9b5-x2kq9","status":"ImagePullBackOff"}]'],['inspectPod','{"name":"shop-6d8f7c9b5-x2kq9"}','{"event":"Failed to pull image shop:1.4: not found","last_good":"shop:1.3"}']],x:[]};
+  if(srv)T[k]=no?[]:MC().way==='liz'?[['ask_liz',J({agent:MCPS[srv][0]}),T[k][T[k].length-1][2]]]:T[k];
+  const SRC={status:['labs.status','labs.costs'],ovn:['features.yaml','SUSE Virtualization 1.9.0 release notes'],lic:['quickstart.md:15','aws-rodeo.py:363'],start:['labs.costs'],ext:['labs.status'],liz:['Rancher AI quick start (SUSE)'],vm:no?[]:[MCPS.harvester[6]],cve:no?[]:[MCPS.mlm[6]],pod:no?[]:[MCPS.rancher[6]],x:[]};
+  C.msgs.push({r:'a',k,d,id:++C.seq,tools:T[k],src:SRC[k],t0:Date.now(),tn:0,n:0,done:false,cards:k==='start'?[{kind:'start',lab:'mlm',st:'open',ttl:S.ttl||6}]:k==='ext'?[{kind:'extend',lab:'harvester',st:'open',ttl:2}]:[],act:k==='ovn'?'iv':no?'mcp':null,model:C.model});C.busy=true;CH.stick=true}
 const cEsc=t=>esc(t).replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^#{1,4} (.+)$/gm,'<b>$1</b>');
 const CKIND={start:'Start sandbox',extend:'Extend the dead-man switch',stop:'Remove sandbox',build:'Build image'};
 function cExtra(m){let h='';
@@ -1325,6 +1434,7 @@ function cExtra(m){let h='';
     h+=`<div class="ccard"><div><b>${CKIND[c.kind]}</b> <span translate="no">· ${esc(lab(c.lab).name)}${c.role?' · '+esc(c.role):''}</span></div>${c.kind==='stop'?'':`<div class="kv">${c.kind==='build'?'':`<span>Cost</span>${costH(c.lab)}`}${c.ttl?`<span>${c.kind==='extend'?'Longer by':'Dead-man switch'}</span><span class="mono">${c.ttl} h</span>`:''}</div>`}
      ${c.st==='done'?`<p class="note" style="margin:0">${c.kind==='extend'?'Extended.':'Started. You can follow it under Jobs.'}</p>`:c.st==='no'?'<p class="note" style="margin:0">Cancelled.</p>':c.st==='old'?'<p class="note" style="margin:0">Replaced by a newer proposal.</p>':`${why?`<p class="note" style="margin:0">${why}</p>`:''}<div class="row"><button class="btn sm ${c.kind==='stop'?'dan':'pri'}" data-a="chatGo" data-m="${m.id}" data-i="${i}"${why?' disabled':''}>Confirm</button><button class="btn sm" data-a="chatNo" data-m="${m.id}" data-i="${i}">Cancel</button></div>`}</div>`});
   if(m.act==='iv')h+=`<div class="row"><button class="btn sm" data-a="lcIv" data-id="harvester">Open the interview</button></div>`;
+  if(m.act==='mcp')h+='<div class="row"><button class="btn sm" data-a="mShow">Show what is connected</button></div>';
   if(m.src?.length)h+=`<div class="csrc"><span>Sources</span> ${m.src.map(x=>`<span class="tag ne mono" translate="no">${esc(x)}</span>`).join(' ')}</div>`;
   return h+`<div class="cmeta mono" translate="no">${esc(m.model)} · ${m.secs} s</div>`}
 function cMsg(m){if(m.r==='u')return `<div class="cmsg u" id="cm${m.id}">${m.free!=null?`<span translate="no">${esc(m.free)}</span>`:esc(CQ.find(q=>q[0]===m.k)[1])}</div>`;
@@ -1357,10 +1467,44 @@ function mBlock(C){const m=mMem(C.eng,C.where),cur=C.model&&mInst(C).includes(C.
      <div class="row"><button class="btn sm pri" data-a="mpGo">Download</button><button class="btn sm" data-a="mpNo">Cancel</button></div></div>`:''}
    ${pj?`<div class="row sp"><span class="mono" translate="no">${esc(pj.mname)}</span><span class="tag wa">Downloading${LIVE?'':` · ${Math.round(((pj.i?pj.steps[0][1]:0)+pj.t)/(pj.steps[0][1]+pj.steps[1][1])*100)} %`}</span></div>`:''}
    <p class="note" style="margin:0">${st?'Strata runs only the models on its supported list.':'Any model from the Ollama library, or your own GGUF model through a Modelfile.'} The download runs on the endpoint, not in your browser.</p></div>`}
-function vAssist(){const C=CS(),busy=C.busy,mlmRun=labState('mlm').sb?.st==='running',chk=activeJob('system','chatchk'),ok=t=>`<span class="tag ok">${t}</span>`;
+/* What the assistant can look into (MCP). As of December 2026, from the documentation of the products; what a server needs is said with it.
+   key: [name, logo or null, what it opens up, status, tools as an example, needs, where it runs, product that has to run] */
+const MCPS={
+ con:['This console',null,'Labs, costs, workshops, jobs and the documentation','built in','labs.status · labs.costs · docs.search','','part of the console',null],
+ rancher:['SUSE Rancher Prime','rancher-icon.svg','Clusters, workloads, continuous delivery and provisioning','available','listKubernetesResources · inspectPod','Comes with Liz, the AI assistant of Rancher Prime. Its address is only valid inside the cluster, so this console needs a way in.','rancher-mcp-server','rancher'],
+ harvester:['SUSE Virtualization','harvester-icon.svg','VMs, images, volumes and networks; creates a VM after approval','available','listVirtualMachines · createVirtualMachinePlan','Is installed in SUSE Rancher Prime and uses its logins. So a Rancher has to manage the Harvester.','harvester-mcp-server','harvester'],
+ mlm:['SUSE Multi-Linux Manager','uyuni-icon.svg','Systems, patches, CVEs and scheduled actions','tech preview','check_all_systems_for_updates · list_all_scheduled_actions','A container of its own next to the MLM. It only reads until writing is switched on.','mcp-server-uyuni','smlm'],
+ sles:['SUSE Linux Enterprise Server 16.1','os-suse.svg','Services and logs, snapshots, registration of a host','tech preview','mcp-server-systemd · mcp-server-snapper · mcp-server-suseconnect','Packages on the host itself. SLES also brings a program for the command line that asks a model and uses these servers.','on the host','sles'],
+ trento:['Trento','os-suse.svg','SAP systems and their HA clusters','tech preview','mcp-server-trento','Belongs to SLES for SAP and needs a Trento server.','next to the Trento server','sap'],
+ obs:['SUSE Observability',null,'Problems of your workloads and where they come from','available','','Needs the address and a token of SUSE Observability.','SUSE Observability','obs'],
+ appco:['SUSE Application Collection',null,'Applications, their versions and Helm charts','available','','Needs the login of the Application Collection.','mcp.apps.rancher.io',null],
+ rodeo:['rodeo-cli',null,'Builds and checks labs on KVM hosts','available','rodeo_doctor · rodeo_status','Only reads until writing or deleting is allowed at the start.','rodeo mcp',null]};
+const MWAY=[['direct','One by one','The console talks to every server itself. Enough for one or two labs.'],
+ ['proxy','Through the Universal Proxy','One address for all servers. Catalogue, logins and access rights are kept in one place.'],
+ ['liz','Ask the agent crew','Liz in SUSE Rancher Prime leads a crew of agents, one for each field, each with its own server. The console only hands over the question.']];
+const MC=()=>{const C=CS();return C.mcp||(C.mcp={way:'direct',on:{con:1,rancher:1,harvester:1,mlm:1}})};
+const mRuns=p=>{if(!p||MC().demo)return 1;const b={rancher:['rancher'],obs:['rancher'],harvester:['harvester'],smlm:['mlm']}[p]||[];
+  return b.find(i=>labState(i).sb?.st==='running')||S.custom.find(c=>c.sb?.st==='running'&&(c.comp?.prod?.[p]||p==='rancher'&&['prime','suite','ai'].includes(c.comp?.b)||p==='harvester'&&c.comp?.b==='harv'||p==='sap'&&c.comp?.b==='sap'||p==='smlm'&&['mlm','mlmp'].includes(c.comp?.b)||p==='sles'&&['sles','ha'].includes(c.comp?.b)&&c.comp?.os!=='15sp7'))?.id};
+/* why a server cannot be asked right now, or '' */
+const mWhy=k=>{const m=MC();if(k==='con')return '';if(m.way==='liz'&&!mRuns('rancher'))return 'no Rancher Prime is running';if(m.way==='liz'&&k==='rodeo')return 'not part of the crew';if(m.way!=='liz'&&!m.on[k])return 'switched off';if(!mRuns(MCPS[k][7]))return 'no lab with it is running';return k==='harvester'&&!mRuns('rancher')?'no Rancher Prime manages it':''};
+const mGo=k=>{const p=MCPS[k][7];if(!p&&MC().way!=='liz')return '';if(mWhy(k)==='not part of the crew')return '';const need=MC().way==='liz'||k==='harvester'&&mRuns('harvester')?'rancher':p,id={rancher:'lab-rancher',obs:'lab-rancher',harvester:'lab-harvester',smlm:'lab-mlm'}[need]||'composer';return `<a class="btn sm" href="#${id}">${id==='composer'?'Put together a lab':'Open the lab'}</a>`};
+function mcpCard(){const m=MC(),w=m.way,ks=Object.keys(MCPS),n=ks.filter(k=>!mWhy(k)).length;
+  const box=(t,x,c='')=>`<div class="mbx${c}"><b>${t}</b><small>${x}</small></div>`,ar='<span class="mar" aria-hidden="true">→</span>';
+  return `<section class="card mcpc" id="mcpc"><div class="row sp"><h2>What the assistant can look into</h2>${LIVE?'<span class="soon">planned</span>':`<span class="tag ${n>1?'ok':'ne'}">${n} of ${ks.length}</span>`}</div>
+   <p style="margin:0">The model alone knows nothing about your labs. A product opens up to it through an MCP server: a small adapter with tools such as “list the VMs”. Every server you connect adds a field the assistant can answer questions about.</p>
+   ${LIVE?'<p class="note" style="margin:0">So far the connected console only knows its own tools. The servers of the products follow.</p>':''}
+   <div class="mfl" role="img" aria-label="Way of a question">${box('You','ask a question')}${ar}${box('Assistant','model and console, the MCP host')}${ar}${w==='proxy'?box('Universal Proxy','one address, one login',' hi')+ar:w==='liz'?box('Liz','picks the right agent',' hi')+ar:''}${box('MCP servers','one for each product')}${ar}${box('Products','in your labs')}</div>
+   ${LIVE?'':`<h3>How the products are connected</h3><div class="mway" role="group" aria-label="How the products are connected">${MWAY.map(x=>`<button data-a="mWay" data-v="${x[0]}" aria-pressed="${w===x[0]}"><strong>${x[1]}</strong><small>${x[2]}</small></button>`).join('')}</div>
+   ${w==='proxy'?'<p class="note" style="margin:0">The Universal Proxy is part of SUSE AI and open source. It makes sense as soon as several people or programs use the same servers. It passes questions on; it does not think itself.</p>':w==='liz'?'<p class="note" style="margin:0">The crew is part of SUSE Rancher Prime: agents for clusters, continuous delivery and provisioning, more can be added, also with a server of your own. How a program outside Rancher asks Liz is still being worked on in her project.</p>':''}`}
+   <div class="row sp"><h3>Servers</h3>${LIVE?'':`<button class="btn sm" data-a="mDemo" aria-pressed="${!!m.demo}">${m.demo?'Back to my labs':'Show as if all labs were running'}</button>`}</div><div class="mls">${ks.map(k=>{const p=MCPS[k],y=mWhy(k),fix=k==='con';return `<div class="mli"><details><summary><span class="mlo" aria-hidden="true">${p[1]?`<img src="assets/${p[1]}" alt="">`:LI('<path d="M4 7h16v10H4zM8 21h8M8 11h.01M12 11h4"/>')}</span><span><b${k==='con'?'':' translate="no"'}>${p[0]}</b><small>${p[2]}</small></span></summary>
+     <div class="scb"><div class="kv"><span>Status</span><span>${p[3]}</span>${p[4]?`<span>Tools, for example</span><span class="mono" translate="no">${p[4]}</span>`:''}<span>Server</span><span${/ /.test(p[6])&&k!=='rodeo'?'':' class="mono" translate="no"'}>${p[6]}</span></div>${p[5]?`<p class="note">${p[5]}</p>`:''}</div></details>
+     <div class="mst">${LIVE?`<span class="tag ${fix?'ok':'ne'}">${fix?'connected':'planned'}</span>`:`<span class="tag ${y?'ne':'ok'}">${y||'connected'}</span>${y&&y!=='switched off'?mGo(k):''}${fix||w==='liz'?'':`<button class="btn sm" data-a="mOn" data-k="${k}" aria-pressed="${!!m.on[k]}" aria-label="${m.on[k]?'Switch off':'Switch on'}: ${p[0]}">${m.on[k]?'Switch off':'Switch on'}</button>`}`}</div></div>`}).join('')}</div>
+   <p class="note" style="margin:0">Proposals such as starting a lab only run after you confirm them. Secrets and credentials never reach the model.</p></section>`}
+function vAssist(){const C=CS(),busy=C.busy,chk=activeJob('system','chatchk'),ok=t=>`<span class="tag ok">${t}</span>`;
   const chatCard=DOCK().on?`<section class="card" aria-label="Chat"><h2>Chat</h2><p class="note" style="margin:0">The chat is open in the chat window.</p><div class="row"><button class="btn" data-a="dock">Show the chat here</button></div></section>`:null;
   return header('Assistant')+(LIVE?'':planned('chat'))+`<div class="two chwrap">${chatCard||`<section class="card" aria-label="Chat"><div class="row sp"><h2>Chat</h2><div class="row"><span class="mono k" translate="no">${C.model?esc(C.model)+' · ':''}${C.eng==='strata'?'Strata':'Ollama'}${LIVE?'':' · '+(cNoGpu(C)?'no GPU':cVmCpu(C)?'CPU':'GPU')}</span><button class="btn sm" data-a="chatClear"${C.msgs.length?'':' disabled'}>Clear chat</button></div></div>
    <div class="chlog" id="chatlog" aria-live="polite">${C.msgs.length?C.msgs.map(cMsg).join(''):'<p class="note" style="margin:0">Ask about your labs. The assistant looks things up with its tools first and names its sources.</p>'}</div>
+   ${LIVE?'':`<p class="note" style="margin:0"><span>Can look into:</span> <span>${Object.keys(MCPS).filter(k=>!mWhy(k)).map(k=>k==='con'?'<span>This console</span>':nx(MCPS[k][0])).join(', ')}</span> · <button class="lnk" data-a="mShow">Change</button></p>`}
    <div class="cqs">${CQ.map(q=>`<button class="cq" data-a="chatAsk" data-k="${q[0]}" data-cbusy${busy?' disabled':''}>${q[1]}</button>`).join('')}</div>
    <div class="row chin"><input class="in" id="chatin" placeholder="Ask about your labs" aria-label="Message" autocomplete="off"><button class="btn pri" data-a="chatSend"${busy?' hidden':''}>Send</button><button class="btn" data-a="chatStop"${busy?'':' hidden'}>Stop</button></div></section>`}
   ${LIVE?LIVE.assist():`${hwCard()}<div class="chcol"><section class="card"><h2>Connection</h2>
@@ -1373,13 +1517,7 @@ function vAssist(){const C=CS(),busy=C.busy,mlmRun=labState('mlm').sb?.st==='run
    ${cNoGpu(C)?`<div class="row sp"><span>Graphics card</span><span class="tag wa">none found</span></div><div class="row sp"><span>Strata reachable</span><span class="tag ne">no</span></div>`:`<div class="row sp"><span>${C.eng==='strata'?'Strata reachable':'Ollama reachable'}</span>${ok('ok')}</div><div class="row sp"><span>Model present</span>${ok('ok')}</div><div class="row sp"><span>Tool calling</span>${ok('ok')}</div>`}
    ${cNoGpu(C)?'<p class="note" style="margin:0">In a VM, Strata needs a graphics card that the hypervisor passes through, as with Proxmox or Harvester. VirtualBox and VMware Workstation pass none through: run Strata on the host, or use Ollama.</p>':cVmCpu(C)?'<p class="note" style="margin:0">CPU only: answers take noticeably longer.</p>':C.eng==='strata'?'<p class="note" style="margin:0">Only selected models. Faster than Ollama when graphics memory is short.</p>':''}
    <p class="note" style="margin:0">Cloud model services come with the providers: Amazon Bedrock on AWS, Gemini Enterprise Agent Platform on Google Cloud, Microsoft Foundry on Azure. Local KVM has none: use Ollama, Strata or a SUSE AI cluster.</p>
-   <div class="row sp"><span class="k">${C.at!=null?`Last check at ${clockStr(C.at)}`:'Not checked yet'}</span><button class="btn sm" data-a="chatChk"${chk?' disabled':''}>Check connection</button></div></section>
-  <section class="card"><h2>Tools (MCP servers)</h2>
-   <div class="row sp"><span>labs, this console</span>${ok('read only')}</div>
-   <div class="row sp"><span>SUSE Multi-Linux Manager<br><small class="k">reads the MLM in the MLM lab</small></span>${mlmRun?ok('read only'):'<span class="tag ne">when the MLM lab runs</span>'}</div>
-   
-   <p class="note" style="margin:0">Proposals such as starting a lab only run after you confirm them. Secrets and credentials never reach the model.</p>
-   <p class="note" style="margin:0">Liz is a separate assistant inside Rancher, with its own model and tools. It is planned as an add-on for the Rancher lab.</p></section></div>`}</div>`}
+   <div class="row sp"><span class="k">${C.at!=null?`Last check at ${clockStr(C.at)}`:'Not checked yet'}</span><button class="btn sm" data-a="chatChk"${chk?' disabled':''}>Check connection</button></div></section></div>`}</div>${mcpCard()}`}
 
 /* ---------- logo menus: model source and provider (like the language menu) ---------- */
 const LG=(f,w)=>`<span class="pv${w?' pvw':''}"><img src="assets/${f}" alt=""></span>`;
@@ -1549,7 +1687,7 @@ function vFleet(){const F=S.fleet,L=lab(F.lab);if(F.st)return vWorkshop(F,L);
    ${LIVE?LIVE.preflight():`<div class="row sp"><span>vCPU needed</span><b>${need} of ${quota}</b></div><div class="prog${need>quota?' w':''}"><i style="width:${Math.min(100,need/quota*100)}%"></i></div>
    ${need>quota?'<div class="banner ba">Over your vCPU quota in '+S.loc+'. Fewer seats, or ask AWS for more quota weeks ahead.</div>':'<div class="banner ok">Fits your quota in '+S.loc+' (sample: '+quotaIn(S.loc)+' vCPU).</div>'}`}
    <div class="kv">${LIVE?'':`<span>Images in ${S.loc}</span><span>${imgReady(F.lab)?'ready':'need a build'}</span>`}<span>Building time</span><span>${dur(Math.ceil(F.seats/4)*({rancher:35,harvester:15,mlm:20}[F.lab]||20))}</span><span>Cost</span>${cst('AWS',money(L.rate*F.seats)+' / h',money(L.rate*F.seats*F.ttl)+' for '+F.ttl+' h')}</div>
-   <span class="note">A portal on which participants take a seat with a code comes later: it needs a domain in Route 53. Until then you hand out the links.</span></section></div>`}
+   <span class="note">rodeo-cli has a portal on which participants take a seat with a code. It is not connected to this console yet; until then you hand out the links.</span></section></div>`}
 function vWorkshop(F,L){const n=k=>F.seats_.filter(s=>s.st===k).length,un=F.seats_.filter(s=>!s.by).length,gone=F.st==='removing',ed=(S.clf||'').startsWith('seat:')?S.clf.slice(5):'';
   const T={running:['wa','Provisioning'],paused:['ba','Paused'],ready:['ok','Ready'],removing:['wa','Being removed']}[F.st];
   return header('Fleet')+(LIVE?'':planned('fleet'))+`<section class="card">${P()&&F.st==='ready'&&n('ready')===F.seats_.length?geeko('jump','<b>Every seat is ready.</b> Let them in!'):''}<div class="row sp"><h2>Workshop <span translate="no">${esc(F.name)}</span></h2><span class="tag ${T[0]}">${T[1]}</span></div>
@@ -1688,7 +1826,7 @@ const PVD={
          ['Open the first product UI.',null,null,'Open the UI']],
   tip:'Everything here was built from the bundle you chose in the kit.',
   rows:[['node-1','control plane','Ready'],['apps','workloads','Deploying','Ready']]}};
-const pvd=id=>PVD[id]||PVD.custom;
+const pvd=id=>id.startsWith('tb:')?tbPv(id):PVD[id]||PVD.custom;
 const pvPhone=()=>!!self.matchMedia?.('(max-width:600px)')?.matches;
 const PV={view:'story',hold:false,node:null,id:null,look:null,max:false,shown:false,anim:false,gen:0};
 const pvSleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1700,7 +1838,7 @@ function pvBuild(id){const D=pvd(id),n=document.createElement('div');n.className
   n.innerHTML=`<div class="bwbar"><span class="bwdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="addr"></span><button class="bwbtn" data-a="pvMax" aria-label="Maximize preview"></button></div>
   <div class="mtabs" role="group" aria-label="View">${[['story','Guide'],['term','Terminal'],['ui','Product UI']].map(x=>`<button data-a="pvTab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
   <div class="pvapp"><div class="chal"><div class="story">
-   <div class="ch"><span>Chapter ${D.chap[0]} of ${D.chap[1]}</span><span>${esc((lab(id)||PLAB[id])?.name||'')}</span></div><div class="cbar"><i style="width:${D.chap[0]/D.chap[1]*100}%"></i></div>
+   <div class="ch"><span>Chapter ${D.chap[0]} of ${D.chap[1]}</span><span>${esc(D.name||(lab(id)||PLAB[id])?.name||'')}</span></div><div class="cbar"><i style="width:${D.chap[0]/D.chap[1]*100}%"></i></div>
    <h3>${esc(D.title)}</h3><p>${esc(D.intro)}</p>
    <figure>${D.fig}<figcaption>${esc(D.cap)}</figcaption></figure>
    ${D.steps.map((s,k)=>`<div class="stp" data-k="${k}"><div class="sh"><i></i><b>Step ${k+1}</b></div><p>${esc(s[0])}</p>
@@ -1748,16 +1886,34 @@ let down=false;
 /* '#session' is the old name of the page for logins */
 const route=()=>{const r=location.hash.slice(1)||'overview';return r==='session'?'logins':r};
 function render(){const r=route();document.body.classList.toggle('playful',S.look==='playful');document.body.classList.toggle('technical',X());side();
-  let v;if(r==='logins')v=vLogins();else if(r==='composer')v=vComposer();else if(r==='fleet')v=vFleet();else if(r==='jobs')v=vJobs();else if(r==='system')v=vSystem();else if(r==='assistant')v=vAssist();else if(r==='scenarios')v=vScen();else if(r.startsWith('plan-'))v=vPlan(r.slice(5));else if(r.startsWith('lab-'))v=vLab(r.slice(4));else v=vOverview();
-  const ox=document.querySelector('.tabs')?.scrollLeft||0,tk=r+S.tab,keep=viewKeep();if(LIVE)v=LIVE.page(r,v);$('view').innerHTML=v;mcRoles();artPlace();viewBack(keep,render.tk===tk);const tb=document.querySelector('.tabs'),sel=tb?.querySelector('[aria-selected=true]');if(tb&&sel){if(tb.scrollWidth>tb.clientWidth)tb.scrollLeft=render.tk===tk?ox:Math.max(0,sel.offsetLeft-tb.offsetLeft-16);const more=()=>{tb.classList.toggle('ml',tb.scrollLeft>4);tb.classList.toggle('mr',tb.scrollLeft+tb.clientWidth<tb.scrollWidth-4)};more();tb.addEventListener('scroll',more,{passive:true})}render.tk=tk;pvPlace();modal();modeSync();dockRender();cAfter()}
+  let v;if(r==='logins')v=vLogins();else if(r==='composer')v=vComposer();else if(r==='fleet')v=vFleet();else if(r==='jobs')v=vJobs();else if(r==='system')v=vSystem();else if(r==='assistant')v=vAssist();else if(r==='scenarios')v=vScen();else if(r==='builder')v=vBuilder();else if(r.startsWith('builder-'))v=tbT(r.slice(8))?vTrack(tbT(r.slice(8))):vBuilder();else if(r.startsWith('plan-'))v=vPlan(r.slice(5));else if(r.startsWith('lab-'))v=vLab(r.slice(4));else v=vOverview();
+  const ox=document.querySelector('.tabs')?.scrollLeft||0,tk=r+S.tab,keep=viewKeep(),at=render.tk===tk&&scrollY>0?spot():null,V=$('view');if(LIVE)v=LIVE.page(r,v);if(at)V.style.minHeight=V.offsetHeight+'px';V.innerHTML=v;trTree(V);mcRoles();artPlace();viewBack(keep,render.tk===tk);const tb=document.querySelector('.tabs'),sel=tb?.querySelector('[aria-selected=true]');if(tb&&sel){if(tb.scrollWidth>tb.clientWidth)tb.scrollLeft=render.tk===tk?ox:Math.max(0,sel.offsetLeft-tb.offsetLeft-16);const more=()=>{tb.classList.toggle('ml',tb.scrollLeft>4);tb.classList.toggle('mr',tb.scrollLeft+tb.clientWidth<tb.scrollWidth-4)};more();tb.addEventListener('scroll',more,{passive:true})}render.tk=tk;pvPlace();if(at){trTree(V);V.style.minHeight='';toSpot(at)}modal();modeSync();dockRender();cAfter()}
 function mcRoles(){for(const t of document.querySelectorAll('#view .mc')){t.setAttribute('role','table');for(const [s,x] of [['thead,tbody','rowgroup'],['tr','row'],['th','columnheader'],['td','cell']])t.querySelectorAll(s).forEach(e=>e.setAttribute('role',x))}}
-const FOC='button,a,summary,input,select';
+/* The page is drawn again every second. What the reader looks at must stay where it is: it is found again by its place in the page,
+   also when something above it has grown. Until the new page is complete it keeps its height, or the browser would move it up. */
+const LINE=72;
+function spot(){const w=[];let e=$('view');for(;;){const i=[...e.children].findIndex(c=>{const r=c.getBoundingClientRect();return r.height&&r.bottom>LINE});if(i<0||e.closest('.pvapp,svg'))break;e=e.children[i];w.push([i,e.tagName])}
+  return {w,y:scrollY,top:w.length?e.getBoundingClientRect().top:0}}
+function toSpot(s){let e=$('view');for(const [i,n] of s.w){const c=e.children[i];if(!c||c.tagName!==n){e=null;break}e=c}
+  const by=e&&s.w.length?e.getBoundingClientRect().top-s.top:s.y-scrollY;if(Math.abs(by)>=1)window.scrollBy({top:by,behavior:'instant'})}
+/* not while a finger or the wheel moves the page: the browser is ahead of what the script knows, and the page would jump back */
+let finger=false,moved=0;
+for(const x of ['touchstart','touchend','touchcancel'])document.addEventListener(x,e=>{finger=e.touches.length>0},{passive:true,capture:true});
+document.addEventListener('scroll',e=>{if(e.target===document||e.target.closest?.('.scroll,.log'))moved=performance.now()},{passive:true,capture:true});
+const moving=()=>finger||performance.now()-moved<300;
+const FOC='button,a,summary,input,select,textarea';
+/* what is being typed is not in the state before the field is left: it moves into the new field together with the cursor */
+let typed=null;
+document.addEventListener('input',e=>{if(e.target.closest('#view')&&e.target.id!=='chatin')typed=e.target},true);
+document.addEventListener('change',()=>typed=null,true);
+document.addEventListener('focusout',e=>{if(e.target===typed&&e.target.isConnected)e.target.dispatchEvent(new Event('change',{bubbles:true}))});
+const curs=a=>{try{return [a.selectionStart,a.selectionEnd]}catch{return null}};
 function viewKeep(){const V=$('view'),q=s=>[...V.querySelectorAll(s)],a=document.activeElement,f=V.contains(a)&&!a.closest('.pvapp')?q(FOC).filter(e=>!e.closest('.pvapp')).indexOf(a):-1;
-  return {d:q('details').map(e=>e.open),x:q('.scroll').map(e=>e.scrollLeft),p:q('.log').map(e=>{const p=e.querySelector('pre');return [e.dataset.j,p.scrollTop,p.scrollTop+p.clientHeight>=p.scrollHeight-8]}),f,ft:f<0?'':a.tagName+(a.dataset.a||'')}}
+  return {d:q('details').map(e=>e.open),x:q('.scroll').map(e=>e.scrollLeft),p:q('.log').map(e=>{const p=e.querySelector('pre');return [e.dataset.j,p.scrollTop,p.scrollTop+p.clientHeight>=p.scrollHeight-8]}),f,ft:f<0?'':a.tagName+(a.dataset.a||''),cu:f<0?null:curs(a),st:f<0?0:a.scrollTop,tv:f>=0&&a===typed?a.value:null}}
 function viewBack(k,same){const V=$('view'),q=s=>[...V.querySelectorAll(s)];
   q('.log').forEach((e,i)=>{const p=e.querySelector('pre'),o=k.p[i];p.scrollTop=same&&o&&o[0]===e.dataset.j&&!o[2]?o[1]:p.scrollHeight});
   if(!same)return;q('details').forEach((e,i)=>{if(k.d[i]!=null&&e.open!==k.d[i])e.open=k.d[i]});q('.scroll').forEach((e,i)=>{if(k.x[i])e.scrollLeft=k.x[i]});
-  if(k.f>=0){const e=q(FOC).filter(e=>!e.closest('.pvapp'))[k.f];if(e&&e.tagName+(e.dataset.a||'')===k.ft)e.focus({preventScroll:true})}}
+  if(k.f>=0){const e=q(FOC).filter(e=>!e.closest('.pvapp'))[k.f];if(e&&e.tagName+(e.dataset.a||'')===k.ft){if(k.tv!=null){e.value=k.tv;typed=e}e.focus({preventScroll:true});if(k.cu?.[0]!=null)try{e.setSelectionRange(...k.cu)}catch{}if(k.st)e.scrollTop=k.st}}}
 function updStart(l){if(!l.length||labBusy()||activeJob('system'))return;job('system','update','Install updates',l.map(x=>[x[1],.08]),{items:l.map(x=>x[0])})}
 function modal(){const M=S.modal;if(!M){$('modal').innerHTML='';return}
   if($('mconfirm'))return;
@@ -1804,7 +1960,28 @@ const A={
   os:d=>{S.os=d.v},
   credEdit:d=>{S.credEdit=d.id+d.c},
   credSave:d=>{const v=$('credval')?.value||'';if(!v){toast('Enter a value first');return false}if(VK[d.c])VS()[VK[d.c]]=1;else labState(d.id).cred[d.c]=1;S.credEdit=null;toast(d.c+': saved, the value is not shown again')},
-  addScen:d=>{labState(d.id).scen.push(d.v);toast('Added to the lab player: '+d.v)},
+  tbW:d=>{const b=TB();b.w=b.w===d.k?null:d.k||null;b.f={lab:b.f.lab};if(b.w){render();$('tbform')?.scrollIntoView({behavior:'smooth',block:'nearest'});return false}},
+  tbGo:d=>{const b=TB();b.w=d.k;b.f={lab:d.id};location.hash='builder';setTimeout(()=>$('tbform')?.scrollIntoView({block:'center'}),120);return false},
+  tbIdea:d=>{location.hash='builder-'+tbIdea(d.id,d.v).id;toast('Draft created');return false},
+  tbMake:()=>{const b=TB(),k=b.w,f=b.f,l=f.lab;let t;const n=(f.name||'').trim();
+    if(k==='git'&&!/^https:\/\/[^\s/]+\/[^\s/]+\/[^\s]+$/.test(f.url||'')){toast('Enter the https address of a repository');return false}
+    if(k==='new')t=f.idea?tbIdea(l,f.idea):tbNew(k,l,tr('My scenario'),[tbCh(l,tr('My first chapter'),tr('Say in two sentences what this chapter is about.'))]);
+    else if(k==='add')t=tbNew(k,l,lab(l).name+' +',[tbCh(l,tr('My chapter'),tr('Say in two sentences what this chapter is about.'))]);
+    else if(k==='edit'){const c=tbOrig(l)[+f.ch||0];t=tbNew(k,l,c,[{...tbCh(l,c,tr('In the real tool the text of the original chapter is here.')),up:lab(l).name}],{at:+f.ch||0})}
+    else if(k==='ws')t=tbNew(k,l,tr('My workshop'),[]);
+    else{const u=f.url.replace(/\.git$/,'').split('/');t=tbNew(k,l,u[u.length-1],[1,2,3].map(i=>({...tbCh(l,tr('Chapter '+i),tr('In the real tool the text of the original chapter is here.'))})),{from:f.url})}
+    if(n)t.name=n;location.hash='builder-'+t.id;toast('Draft created');return false},
+  tbC:d=>{TB().c[d.id]=+d.i;if(pvPhone()){render();$('tbw')?.scrollIntoView({behavior:'smooth',block:'start'});return false}},
+  tbUp:d=>{const t=tbT(d.id),i=+d.i;if(!t||i<1||i>=t.ch.length)return;[t.ch[i-1],t.ch[i]]=[t.ch[i],t.ch[i-1]];const b=TB();b.c[t.id]=b.c[t.id]===i?i-1:b.c[t.id]===i-1?i:b.c[t.id];tbTouch(t)},
+  tbDel:d=>{const t=tbT(d.id),b=TB();t.ch.splice(+d.i,1);b.c[t.id]=Math.max(0,Math.min(b.c[t.id],t.ch.length-1));tbTouch(t);toast('Chapter removed')},
+  tbAdd:d=>{const t=tbT(d.id);t.ch.push(tbCh(t.lab,tr('My chapter'),tr('Say in two sentences what this chapter is about.')));TB().c[t.id]=t.ch.length-1;tbTouch(t)},
+  tbCopy:d=>{const t=tbT(d.id),c=t.ch[+d.i];t.ch[+d.i]=tbCh(t.lab,c.t,tr('In the real tool the text of the original chapter is here.'));tbTouch(t)},
+  tbTry:d=>{const t=tbT(d.id);job(t.lab,'track','Try out a track',[['copy the chapters to the sandbox',1],...t.ch.map((c,i)=>['chapter '+(i+1)+': commands and check',2])],{tr:t.id,rev:t.rev})},
+  tbPlay:d=>{const t=tbT(d.id);t.play={rev:t.rev,ch:JSON.parse(JSON.stringify(t.ch))};TB().sel[t.lab]=[t.id,0];toast('Your track is in the player now')},
+  tbShow:d=>{const t=tbT(d.id);TB().sel[t.lab]=[t.id,0];S.tab='access';location.hash='lab-'+t.lab;setTimeout(()=>document.querySelector('.pvcard')?.scrollIntoView({block:'start'}),150);return false},
+  tbLabGo:d=>{S.tab=d.v;location.hash='lab-'+d.id;return false},
+  tbRm:d=>ask({title:'Delete this track?',text:'The draft and its version in the player are deleted. The lab itself stays as it is.',word:'delete',ok:'Delete track',danger:1,act:'doTbRm',id:d.id}),
+  doTbRm:M=>{const b=TB();b.list=b.list.filter(t=>t.id!==M.id);location.hash='builder';toast('Track deleted')},
   sso:()=>{S.sso='code'},ssoApprove:()=>{S.sso='waiting';S.ssoT=0},ssoCancel:()=>{S.sso=null},logout:()=>{S.login=0;S.awsKey=0;toast('Logged out')},
   clOpen:d=>{S.clf=d.k;S.clv={}},clClose:()=>{S.clf=null;S.clv={}},
   clSample:()=>{const k=S.clf,F=CLF[k]?CLF[k][S.clv.way||'sso'][0]:VAULT.find(v=>v[0]===k)[3];for(const x of F)S.clv[x[0]]=x[2]},
@@ -1837,6 +2014,8 @@ const A={
   cntLook:()=>{const c=CNT();c.checking=true;setTimeout(()=>{c.checking=false;c.checked_at=S.clock;render()},1200)},
   chatStop:()=>{const C=CS(),m=C.msgs[C.msgs.length-1];if(!C.busy)return;m.done=m.cut=true;C.busy=false},
   chatClear:()=>cClear(),
+  mWay:d=>{MC().way=d.v},mDemo:()=>{const m=MC();m.demo=!m.demo;if(m.demo)for(const k in MCPS)m.on[k]=1},mOn:d=>{const o=MC().on;if(o[d.k])delete o[d.k];else o[d.k]=1},
+  mShow:()=>{if(location.hash!=='#assistant')location.hash='assistant';setTimeout(()=>$('mcpc')?.scrollIntoView({block:'start'}),120);return false},
   dock:()=>{const D=DOCK();D.on=!D.on;dockRender(true);if(D.on)setTimeout(()=>$('chatin')?.focus(),0);else document.querySelector('.chatb:not([hidden])')?.focus();if(location.hash!=='#assistant')return false},
   install:()=>{if(INST.ev){INST.ev.prompt();INST.ev.userChoice.finally(()=>{INST.ev=null;side()})}else if(INST.ios)toast('In Safari: share button, then Add to Home Screen');return false},
   hwOpen:()=>{HW().open=true},
@@ -1892,11 +2071,15 @@ const A={
   mclose:()=>{S.modal=null;$('modal').innerHTML=''},
   mok:()=>{const M=S.modal;S.modal=null;$('modal').innerHTML='';A[M.act]?.(M)}
 };
-const clrSet=k=>v=>{(S.clr||(S.clr={}))[k]=v},C={where:v=>{S.comp.where=v},deadh:v=>{S.deadh=+v},failn:v=>{S.failNext=v},clrGCP:clrSet('GCP'),clrAzure:clrSet('Azure'),clWay:v=>{S.clv.way=v},tkSel:v=>{const [k,i]=v.split('|'),s=S.tk.sel;s[k]=s[k]===i?null:i},vkeep:v=>{if(v==='enc'){S.clf='enc';S.clv={};return}if(S.clf==='enc')S.clf=null;S.vkeep=v;toast('Setting saved')},look:v=>{S.look=v;store.set('suse-labs-sim-look',v)},budAmt:v=>{bud().amt=Math.max(10,Math.round(+v)||100);toast('Budget alarm saved')},sbVer:v=>{S.sbv=v},budWarn:v=>{bud().warn=+v;toast('Budget alarm saved')},speed:v=>S.speed=+v,provider:v=>S.provider=v,loc:v=>switchLoc(v),ttl:v=>S.ttl=+v,life:v=>S.comp.life=v,clife:v=>S.comp.life=v,agents:v=>S.comp.agents=+v,n:v=>S.comp.n=+v,size:v=>S.comp.size=+v,res:v=>S.comp.res=v,
+const tbNow=()=>tbT(route().slice(8)),tbCur=()=>{const t=tbNow();return t&&[t,t.ch[TB().c[t.id]??0]]},tbSet=k=>v=>{const x=tbCur();if(x?.[1]&&String(x[1][k])!==String(v)){x[1][k]=v;tbTouch(x[0])}};
+const clrSet=k=>v=>{(S.clr||(S.clr={}))[k]=v},C={tbwLab:v=>{const f=TB().f;f.lab=v;f.idea='';f.ch=0},tbwIdea:v=>{TB().f.idea=v},tbwCh:v=>{TB().f.ch=+v},tbwUrl:v=>{TB().f.url=v.trim()},tbwName:v=>{TB().f.name=v},tbName:v=>{const t=tbNow();if(t&&v.trim())t.name=v.trim()},tbLab:v=>{const t=tbNow();if(t&&v&&t.lab!==v){t.lab=v;t.play=null;tbTouch(t)}},
+  tbTi:tbSet('t'),tbMi:v=>tbSet('min')(Math.max(1,Math.min(240,Math.round(+v)||10))),tbB:tbSet('b'),tbK:tbSet('k'),tbLib:v=>{const t=tbNow();if(!t||!v)return;const [k,a,n]=v.split('|');if(k==='o')t.ch.push({t:tbOrig(a)[+n],min:15,b:'',k:'',up:lab(a).name});else{const s=SCEN.find(s=>s[0]===a);t.ch.push(tbCh(t.lab,tr(a),tr(s[7])))}TB().c[t.id]=t.ch.length-1;tbTouch(t);toast('Chapter added')},
+  tbPs:v=>{const [l,t]=v.split('|');TB().sel[l]=t?[t,0]:null},tbPc:v=>{const [l,i]=v.split('|');TB().sel[l]=[TB().sel[l][0],+i]},where:v=>{S.comp.where=v},deadh:v=>{S.deadh=+v},failn:v=>{S.failNext=v},clrGCP:clrSet('GCP'),clrAzure:clrSet('Azure'),clWay:v=>{S.clv.way=v},tkSel:v=>{const [k,i]=v.split('|'),s=S.tk.sel;s[k]=s[k]===i?null:i},vkeep:v=>{if(v==='enc'){S.clf='enc';S.clv={};return}if(S.clf==='enc')S.clf=null;S.vkeep=v;toast('Setting saved')},look:v=>{S.look=v;store.set('suse-labs-sim-look',v)},budAmt:v=>{bud().amt=Math.max(10,Math.round(+v)||100);toast('Budget alarm saved')},sbVer:v=>{S.sbv=v},budWarn:v=>{bud().warn=+v;toast('Budget alarm saved')},speed:v=>S.speed=+v,provider:v=>S.provider=v,loc:v=>switchLoc(v),ttl:v=>S.ttl=+v,life:v=>S.comp.life=v,clife:v=>S.comp.life=v,agents:v=>S.comp.agents=+v,n:v=>S.comp.n=+v,size:v=>S.comp.size=+v,res:v=>S.comp.res=v,
   fname:v=>S.fleet.name=v.trim(),flab:v=>S.fleet.lab=v,seats:v=>S.fleet.seats=+v,fttl:v=>S.fleet.ttl=+v,mode:v=>S.mode=v};
 document.addEventListener('click',e=>{if(!e.target.closest('#side')&&!e.target.closest('[data-a=menu]'))$('app').classList.remove('open');const el=e.target.closest('[data-a]');if(!el)return;const fn=A[el.dataset.a];if(!fn)return;
   if(el.tagName==='A'&&el.dataset.a!=='tab'&&el.dataset.a!=='loadRecipe')e.preventDefault();
   const res=fn(el.dataset);if(!['menu','sgrp'].includes(el.dataset.a))$('app').classList.remove('open');if(res!==false)render()});
+document.addEventListener('input',e=>{if(['tbb','tbt'].includes(e.target.id)&&$('tbprev'))$('tbprev').innerHTML='<h3>'+esc($('tbt').value)+'</h3>'+mdown($('tbb').value)});
 document.addEventListener('input',e=>{const k=e.target.dataset?.v;if(k&&e.target.id.startsWith('clf-')&&S.clv)S.clv[k]=e.target.value});
 document.addEventListener('change',e=>{const el=e.target;const k=el.dataset.c;if(!k)return;
   if(C[k])C[k](el.value);else if(k==='prod'){S.comp.prod[el.dataset.k]=el.checked?1:0;if(el.dataset.k==='smlm'&&!el.checked)S.comp.prod.proxy=0}
@@ -1989,7 +2172,7 @@ function tr(s){if(LANG==='en'||!s||!/[A-Za-z]/.test(s))return s;
   if(out==null)for(const sep of [' · ',': ']){if(core.includes(sep)){const parts=core.split(sep);const t=parts.map(p=>trCore(p)??trRule(p)??p);if(t.some((x,i)=>x!==parts[i]))out=t.join(sep===': '?(isCJK()?'：':LANG==='fr'?'\u00a0: ':sep):sep);break}}
   if(out==null)return s;const lead=/^[,，。]/.test(out)||(isCJK()&&/^[\u3000-\u9fff]/.test(out))?'':m[1];const trail=isCJK()&&/[\u3000-\u9fff\uff00-\uffef]$/.test(out)?'':m[5];return lead+m[2]+out+m[4]+trail}
 /* keep the English original of every text node and attribute, translate on the fly */
-const SKIP='script,style,svg,.mono,.term,code,pre,.addr,[translate=no],.pvapp .ui';
+const SKIP='script,style,svg,textarea,.mono,.term,code,pre,.addr,[translate=no],.pvapp .ui';
 const TXT=new WeakMap(),ATT=new WeakMap(),TATTR=['aria-label','placeholder','title'];
 function trText(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;const cur=n.nodeValue;let rec=TXT.get(n);
   if(!rec||cur!==rec.out)rec={en:cur};const out=tr(rec.en);rec.out=out;TXT.set(n,rec);if(cur!==out)n.nodeValue=out}
@@ -2025,7 +2208,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-26g',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-27c',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
@@ -2072,11 +2255,11 @@ function closeAbout(){$('about')?.remove()}
 function closeIntro(){$('intro')?.remove();store.set('suse-labs-sim-intro','1')}
 
 /* ---------- guided tour ---------- */
-const FTS={fleet:'fleet',assistant:'assistant',logins:'logins',composer:'composer',system:'budget','plan-edge':'edge'};
+const FTS={fleet:'fleet',assistant:'assistant',logins:'logins',composer:'composer',system:'budget','plan-edge':'edge',builder:'builder'};
 const ftOf=()=>TSTEPS[TR.i][6]||FTS[TSTEPS[TR.i][0]];
 const TSTEPS=[['overview',null,'.grid.tot','wave'],['logins',null,'.two>.card','thinking'],['logins',null,'.card:has(.tkb)','thumbs',1],['lab-rancher','images','.two>.card','coffee'],['lab-rancher','sandbox','.two>.card','laptop'],['lab-harvester','access','.pvcard','amazed'],['lab-harvester','sandbox','.dead','thinking'],['jobs',null,'.log','coffee'],
   ['fleet',null,'.two>.card','jump',1,'plan'],['fleet',null,'.card:has(.flt)','laptop',1,'seats'],['fleet',null,'.card:has(.pwr)','amazed',1,'links'],
-  ['system',null,'.card:has(.updbox)','thumbs'],['system',null,'.card.cnt','amazed',1,,'content'],['system',null,'.card:has(.bkv)','thinking',1],['plan-edge',null,'.spec','laptop',1],['composer',null,'.opt.bun','thinking',1],['assistant',null,'.chwrap>.card','amazed',1],['assistant',null,'@.chatb','jump',1]];
+  ['system',null,'.card:has(.updbox)','thumbs'],['system',null,'.card.cnt','amazed',1,,'content'],['system',null,'.card:has(.bkv)','thinking',1],['plan-edge',null,'.spec','laptop',1],['composer',null,'.opt.bun','thinking',1],['builder',null,'.tbdoc','amazed',1],['assistant',null,'.chwrap>.card','amazed',1],['assistant',null,'@.chatb','jump',1]];
 const TOUR=SIM_PICK('tour');
 const TR={on:false,i:0,t:null};
 /* the tour brings a workshop of its own to these steps; the user's one comes back unchanged */
@@ -2213,7 +2396,7 @@ function start(data){swInit();const fr=!(data&&data.labs);S=fr?fresh():data;{con
   document.querySelector('.top').insertAdjacentHTML('beforeend',`<span class="langw">${GLOBE}${langBtn()}</span>${modeBtn()}${chatBtn()}${aboutBtn()}`);render();trTree(document.body);buddyInit();splash();byeInit();if(!store.get('suse-labs-sim-intro'))showIntro();
   hot?.snapshot(()=>({...S,modal:null}));
   setInterval(()=>{if(TR.on)return;LIVE?LIVE.tick():tick();const a=document.activeElement;const typing=a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a.type!=='radio'&&a.type!=='checkbox';
-    if(!down&&!typing&&!S.modal&&!PV.anim)render();else if(!(a&&($('side').contains(a)||a.tagName==='SELECT')))side()},1000)}
+    if(!down&&!typing&&!S.modal&&!PV.anim&&!moving())render();else if(!(a&&($('side').contains(a)||a.tagName==='SELECT')))side()},1000)}
 if(LIVE)LIVE.start({A,C,sbOther,LABS,VAULT,VK,CLF,PROV,TIPS,OPTED,fresh,start,render,toast,ask,esc,tr,clockStr,dur,store,compTitle,IVB,IVN,IVTRACK,IVNEW,ivNeed,CLV,CWHY,CPR,LC,cleanCard,budCard,pwCard,pwEnd,tkOpen,FST,header,planned,CS,PICKS,MCAT,CQ,CH,mKey,mBlock,mAsk,hwKvm,mInst,pickBtn,cPaint,dockRender,cClear});else hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
