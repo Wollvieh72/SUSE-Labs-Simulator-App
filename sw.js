@@ -1,6 +1,6 @@
 // Service worker of the SUSE Labs console simulator: keeps all files for offline use.
 // VERSION and FILES are written by tools/build-sw.py; do not edit them by hand.
-const VERSION = 'fdfa95e72d3b';
+const VERSION = '7a8b44b3919d';
 const FILES = [
  "./",
  "index.html",
@@ -72,6 +72,7 @@ const FILES = [
  "assets/prov-libvirt.png",
  "assets/rancher-icon.svg",
  "assets/rke2-icon.svg",
+ "assets/season/globe-2026.webp",
  "assets/season/holiday-2026-notext-still.webp",
  "assets/season/holiday-2026-notext.webp",
  "assets/season/holiday-2026-still.webp",
