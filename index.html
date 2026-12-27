@@ -1150,24 +1150,29 @@ const TBFIT={harv:['harvester'],mlm:['mlm'],mlmp:['mlm'],edge:['edge','telco'],a
 const fitOf=id=>LABS[id]?[id]:TBFIT[lab(id)?.comp?.b]||['rancher'];
 const scFit=id=>SCEN.filter(s=>s[1].some(x=>fitOf(id).includes(x)));
 const tbCmd=id=>({harvester:'kubectl get vmi -A',mlm:'spacecmd -q system_list',linux:'podman ps'}[fitOf(id)[0]]||'kubectl get nodes');
-const tbOrig=id=>LC[id]?Object.values(LC[id].ch)[0].map(c=>c[0]):[];
+const tbOrig=id=>LC[id]?Object.values(LC[id].ch)[0].map(c=>c[0]):(PLAB[id]?.chap||[]).map(c=>c[0]);
+/* labs with chapters of their own: those that are built in, and the planned ones, which can be seen but not chosen.
+   A planned lab changes sides by itself as soon as LABS has an entry with the same key */
+const tbReady=()=>Object.keys(LABS).filter(id=>tbOrig(id).length),tbSoon=()=>Object.keys(PLAB).filter(id=>!LABS[id]);
+const tbSt=id=>tr(fst(id)==='construction'?'under construction':'planned'),tbSoonOpt=()=>tbSoon().map(id=>`<option disabled>${esc(PLAB[id].name)} (${esc(tbSt(id))})</option>`).join('');
+const tbCt=(t,n)=>/^Chapter/.test(t)?t:(n+1)+' · '+t;
 const tbCh=(id,t,intro)=>({t,min:10,b:`${intro}\n\n## ${tr('Task 1: Look around')}\n\n${tr('Say in one sentence what to look for.')}\n\n\`\`\`\n${tbCmd(id)}\n\`\`\`\n\n## ${tr('Task 2: Your turn')}\n\n${tr('Describe the exercise here.')}`,k:`${tbCmd(id)} | grep -q Running`});
 const tbNew=(k,labId,name,ch,x={})=>{const b=TB(),t={id:'t'+(++b.seq),k,lab:labId,name,ch,st:'draft',rev:1,play:null,...x};b.list.unshift(t);b.w=null;b.f={};b.c[t.id]=0;return t};
 const tbIdea=(labId,title)=>{const s=SCEN.find(s=>s[0]===title);return tbNew('new',labId,tr(title),[tbCh(labId,tr(title),tr(s[7]))],{from:s[3]||''})};
 const tbTouch=t=>{t.rev++;t.st='draft'};
 const tbTag=t=>`<span class="tag ${t.st==='checked'?'ok':'ne'}">${t.st==='checked'?'tried out':'draft'}</span>${t.play?' <span class="tag ok">in the player</span>':''}`;
 const nx=v=>`<span translate="no">${esc(v)}</span>`;
-const tbLabs=v=>allLabs().map(id=>`<option value="${id}"${v===id?' selected':''}>${esc(lab(id).name)}</option>`).join('');
+const tbLabs=v=>allLabs().map(id=>`<option value="${id}"${v===id?' selected':''}>${esc(lab(id).name)}</option>`).join('')+tbSoonOpt();
 /* small Markdown: headings, code, lists, bold */
 function mdown(s){const O=[];let c=null,l=null;const f=x=>esc(x).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>'),end=()=>{if(l){O.push('<ul>'+l.join('')+'</ul>');l=null}};
   for(const x of String(s).split('\n')){if(/^```/.test(x)){if(c){O.push('<pre>'+c.map(esc).join('\n')+'</pre>');c=null}else{end();c=[]}continue}if(c){c.push(x);continue}
     const h=x.match(/^#{1,4}\s+(.+)/),i=x.match(/^[-*]\s+(.+)/);if(i){(l=l||[]).push('<li>'+f(i[1])+'</li>');continue}end();if(h)O.push('<h4>'+f(h[1])+'</h4>');else if(x.trim())O.push('<p>'+f(x)+'</p>')}
   end();if(c)O.push('<pre>'+c.map(esc).join('\n')+'</pre>');return O.join('')}
 const tbSteps='<ol class="tbh"><li><b>Choose a lab</b><span>The chapters are written for it and tried out in its sandbox.</span></li><li><b>Put chapters together</b><span>From the library, from an idea, or written by you.</span></li><li><b>Try it out</b><span>Every command and every check runs once in the sandbox.</span></li><li><b>Put it into the player</b><span>Participants see exactly your chapters, in your order.</span></li></ol>';
-function tbForm(){const b=TB(),k=b.w,f=b.f,ids=k==='edit'?Object.keys(LC):allLabs();if(!ids.includes(f.lab))f.lab=ids.find(id=>labState(id).sb)||ids[0];
+function tbForm(){const b=TB(),k=b.w,f=b.f,ids=k==='edit'?tbReady():allLabs();if(!ids.includes(f.lab))f.lab=ids.find(id=>labState(id).sb)||ids[0];
   return `<section class="card hi" id="tbform"><h2>${TBK.find(x=>x[0]===k)[1]}</h2><div class="tbf">
    ${k==='git'?`<label for="tburl">Repository</label><input class="in" id="tburl" data-c="tbwUrl" value="${esc(f.url||'')}" placeholder="https://github.com/…" autocomplete="off" spellcheck="false">`:''}
-   <label for="tbwl">For lab</label><select class="in" id="tbwl" data-c="tbwLab" translate="no">${ids.map(id=>`<option value="${id}"${f.lab===id?' selected':''}>${esc(lab(id).name)}</option>`).join('')}</select>
+   <label for="tbwl">For lab</label><select class="in" id="tbwl" data-c="tbwLab" translate="no">${ids.map(id=>`<option value="${id}"${f.lab===id?' selected':''}>${esc(lab(id).name)}</option>`).join('')}${tbSoonOpt()}</select>
    ${k==='new'?`<label for="tbwi">Start with</label><select class="in" id="tbwi" data-c="tbwIdea"><option value="">an empty chapter</option>${scFit(f.lab).map(s=>`<option value="${esc(s[0])}"${f.idea===s[0]?' selected':''}>${esc(s[0])}</option>`).join('')}</select>`:''}
    ${k==='edit'?`<label for="tbwc">Chapter</label><select class="in" id="tbwc" data-c="tbwCh" translate="no">${tbOrig(f.lab).map((t,i)=>`<option value="${i}"${+f.ch===i?' selected':''}>${esc(/^Chapter/.test(t)?t:(i+1)+' · '+t)}</option>`).join('')}</select>`:''}
    <label for="tbwn">Name</label><input class="in" id="tbwn" data-c="tbwName" value="${esc(f.name||'')}" placeholder="can be changed later" autocomplete="off"></div>
@@ -1179,18 +1184,20 @@ function vBuilder(){const b=TB(),l=b.list;
   <section class="card tbdoc"><h2>What do you want to do?</h2><div class="tbdo">${TBK.map(x=>`<button data-a="tbW" data-k="${x[0]}" aria-pressed="${b.w===x[0]}"><span class="ico li" aria-hidden="true">${LI(x[3])}</span><span><strong>${x[1]}</strong><small>${x[2]}</small></span></button>`).join('')}</div></section>
   ${b.w?tbForm():''}
   <section class="card"><h2>My tracks</h2>${l.length?l.map(tbRow).join(''):'<p class="note" style="margin:0">Nothing here yet. What you build appears here and stays a draft until you put it into the player.</p>'}</section>
+  <section class="card" id="tblabs"><h2>Labs and their chapters</h2>${tbReady().map(id=>`<div class="tbr"><div><b translate="no">${esc(lab(id).name)}</b><div class="k"><span>${tbOrig(id).length} chapters</span></div></div><div class="row"><button class="btn sm" data-a="tbGo" data-k="add" data-id="${id}">Add chapters</button></div></div>`).join('')}${tbSoon().map(id=>`<div class="tbr"><div><b translate="no">${esc(PLAB[id].name)}</b><div class="k"><span>${tbOrig(id).length===1?'1 chapter':tbOrig(id).length+' chapters'}</span></div></div><div class="row">${tag(id)}<a class="btn sm" href="#plan-${id}">Have a look</a></div></div>`).join('')}
+   ${tbSoon().length?'<p class="note" style="margin:0">You can build on a planned lab here as soon as it is part of the hub.</p>':''}</section>
   <div class="two"><section class="card"><h2>From the idea to the player</h2>${tbSteps}</section>
   <section class="card"><h2>The tool behind it</h2><p style="margin:0">The Rodeo Builder is part of rodeo-cli and already works as a page of its own. It can do more than this sample: translations, retelling a story, building the lab, publishing to GitHub.</p><p class="note" style="margin:0">The console will open it here, with your lab already chosen.</p><p style="margin:0"><a href="https://rodeocli.com/builder/" target="_blank" rel="noopener">Open the Rodeo Builder ↗</a></p><p style="margin:0"><a href="#scenarios">Ideas for scenarios</a></p></section></div>`}
 const tbIssues=t=>{const o=[];if(!lab(t.lab))o.push([0,'The lab was removed. Choose another one.']);t.ch.forEach((c,i)=>{if(!c.t.trim())o.push([0,'A chapter has no title.',i]);else if(!c.up&&!c.b.trim())o.push([0,'A chapter has no text.',i]);else if(!c.up&&!c.k.trim())o.push([1,'This chapter has no check: participants tick it off themselves.',i])});if(!t.ch.length)o.push([0,'The track has no chapters yet.']);return o};
 function vTrack(t){const b=TB(),L=lab(t.lab),st=L&&labState(t.lab),run=st?.sb?.st==='running',j=S.jobs.find(j=>j.kind==='track'&&j.tr===t.id&&j.st==='running'),i=Math.min(b.c[t.id]??0,t.ch.length-1),c=t.ch[i],is=tbIssues(t),bad=is.some(x=>!x[0]),orig=t.k==='add'?tbOrig(t.lab).length:0,old=t.play&&t.play.rev!==t.rev;
-  const lib=[...Object.keys(LC).map(id=>[lab(id).name,tbOrig(id).map((x,n)=>[`o|${id}|${n}`,/^Chapter/.test(x)?x:(n+1)+' · '+x])]),['Ideas',L?scFit(t.lab).map(s=>['i|'+s[0],s[0]]):[]]];
+  const lib=[...tbReady().map(id=>[lab(id).name,tbOrig(id).map((x,n)=>[`o|${id}|${n}`,tbCt(x,n)])]),...tbSoon().map(id=>[`${PLAB[id].name} (${tbSt(id)})`,tbOrig(id).map((x,n)=>['',tbCt(x,n)]),1]),[tr('Ideas'),L?scFit(t.lab).map(s=>['i|'+s[0],s[0]]):[]]];
   return header('Track builder')+planned('builder')+`<p style="margin:0"><a href="#builder">← All tracks</a></p>
   <section class="card"><div class="row sp"><h2 translate="no">${esc(t.name)}</h2><div class="row">${tbTag(t)}</div></div><div class="tbf"><label for="tbn">Name</label><input class="in" id="tbn" data-c="tbName" value="${esc(t.name)}" autocomplete="off"><label for="tbl">For lab</label><select class="in" id="tbl" data-c="tbLab" translate="no">${L?'':'<option value="">–</option>'}${tbLabs(t.lab)}</select></div>
    ${t.k==='edit'?'<p class="note" style="margin:0">This is your copy of a chapter by SUSE Technical Marketing. The original stays as it is, and the page Lifecycle tells you when it changes.</p>':''}${t.from?`<p class="note" style="margin:0"><span>Material:</span> <span class="mono" translate="no">${esc(t.from)}</span></p>`:''}</section>
   <div class="tbed"><section class="card" id="tbch"><h2>1 · Chapters</h2>${orig?`<p class="note" style="margin:0">${orig} chapters of the lab come first.</p>`:''}
    ${t.ch.map((x,n)=>`<div class="tbc${n===i?' on':''}"><button class="tbg" data-a="tbC" data-id="${t.id}" data-i="${n}"${n===i?' aria-current="true"':''}><span class="mono">${orig+n+1}</span><span><b translate="no">${esc(x.t)||'–'}</b><small>${x.up?`<span>taken over from</span> ${nx(x.up)}`:'<span>written by you</span>'} · <span>${x.min} min</span></small></span></button><span class="tbm"><button class="btn sm" data-a="tbUp" data-id="${t.id}" data-i="${n}" aria-label="Move up"${n?'':' disabled'}>↑</button><button class="btn sm" data-a="tbUp" data-id="${t.id}" data-i="${n+1}" aria-label="Move down"${n<t.ch.length-1?'':' disabled'}>↓</button><button class="btn sm" data-a="tbDel" data-id="${t.id}" data-i="${n}" aria-label="Remove chapter">✕</button></span></div>`).join('')}
    <button class="btn" data-a="tbAdd" data-id="${t.id}">+ New chapter</button>
-   <label class="k" for="tblib">Add from the library</label><select class="in" id="tblib" data-c="tbLib"><option value="">Choose a chapter…</option>${lib.filter(g=>g[1].length).map(g=>`<optgroup label="${esc(g[0])}">${g[1].map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</optgroup>`).join('')}</select></section>
+   <label class="k" for="tblib">Add from the library</label><select class="in" id="tblib" data-c="tbLib"><option value="">Choose a chapter…</option>${lib.filter(g=>g[1].length).map(g=>`<optgroup label="${esc(g[0])}"${g[2]?' disabled':''}>${g[1].map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</optgroup>`).join('')}</select></section>
   <section class="card" id="tbw"><h2>2 · Write</h2>${!c?'<p class="note" style="margin:0">Add a chapter first.</p>':c.up&&t.k!=='edit'?`<p style="margin:0"><b translate="no">${esc(c.t)}</b></p><p class="note" style="margin:0">This chapter is used as it is in the original track. To change it, make a copy of your own.</p><button class="btn" data-a="tbCopy" data-id="${t.id}" data-i="${i}">Make my own copy</button>`:`<div class="tbf"><label for="tbt">Title</label><input class="in" id="tbt" data-c="tbTi" value="${esc(c.t)}" autocomplete="off"><label for="tbmi">Minutes</label><input class="in" id="tbmi" type="number" min="1" max="240" data-c="tbMi" value="${c.min}"></div>
    <label for="tbb">Text (Markdown)</label><textarea class="in" id="tbb" data-c="tbB" rows="12" spellcheck="false">${esc(c.b)}</textarea>
    <label for="tbk">Check, runs when a participant clicks on it</label><textarea class="in" id="tbk" data-c="tbK" rows="2" spellcheck="false">${esc(c.k)}</textarea><p class="note" style="margin:0">Green when the command ends without an error.</p>
@@ -2220,7 +2227,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-27d',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-27e',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
