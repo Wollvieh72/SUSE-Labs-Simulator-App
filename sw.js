@@ -1,6 +1,6 @@
 // Service worker of the SUSE Labs console simulator: keeps all files for offline use.
 // VERSION and FILES are written by tools/build-sw.py; do not edit them by hand.
-const VERSION = '51a6bdc1d65f';
+const VERSION = '2805b18cb4a7';
 const FILES = [
  "./",
  "index.html",
@@ -27,6 +27,7 @@ const FILES = [
  "assets/flag-nl.svg",
  "assets/flag-zh.svg",
  "assets/flag-zht.svg",
+ "assets/fonts/OFL-Syne.txt",
  "assets/fonts/fonts.css",
  "assets/fonts/suse-latin-ext-wght-normal.woff2",
  "assets/fonts/suse-latin-wght-normal.woff2",
@@ -34,6 +35,7 @@ const FILES = [
  "assets/fonts/suse-mono-latin-500-normal.woff2",
  "assets/fonts/suse-mono-latin-ext-400-normal.woff2",
  "assets/fonts/suse-mono-latin-ext-500-normal.woff2",
+ "assets/fonts/syne.woff2",
  "assets/footer-geeko-branch.webp",
  "assets/footer-tail.webp",
  "assets/geeko-amazed.png",
@@ -72,6 +74,7 @@ const FILES = [
  "assets/prov-libvirt.png",
  "assets/rancher-icon.svg",
  "assets/rke2-icon.svg",
+ "assets/rodeo-cli-mark.svg",
  "assets/season/globe-2026.webp",
  "assets/season/holiday-2026-notext-still.webp",
  "assets/season/holiday-2026-notext.webp",

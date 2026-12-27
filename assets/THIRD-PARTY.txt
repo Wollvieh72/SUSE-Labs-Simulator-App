@@ -1,3 +1,7 @@
+rodeo-cli-mark.svg: mark of rodeo-cli (https://github.com/avaleror/rodeo-cli), Andrés Valero and Raúl Mahiques, GPL-3.0, unchanged.
+Shown where the page leads to the Rodeo Builder.
+fonts/syne.woff2: Syne, SIL Open Font License 1.1, see fonts/OFL-Syne.txt.
+
 SUSE Labs console simulator: where logos, pictures and fonts come from
 State: 26 December 2026. A licence of a collection covers the drawing, not the trademark. All names and logos
 belong to their owners; they are shown only to name the product or service that is meant.

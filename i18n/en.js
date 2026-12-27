@@ -92,6 +92,10 @@ SIM_LANG("en", {
     "What is running, what it costs per hour and what the month has cost so far. The labs themselves are right below."
    ],
    [
+    "First steps in the real console",
+    "After the installation the console opens this page by itself: pick labs, sign in, enter credentials, set a budget. The last step shows what is still missing before your first build."
+   ],
+   [
     "Signed in to several clouds",
     "Every cloud has its own login, and several can be active at once. You confirm a code on any device, even your phone."
    ],
