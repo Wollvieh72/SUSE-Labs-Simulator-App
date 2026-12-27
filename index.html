@@ -175,6 +175,8 @@ body.playful #buddy{display:block}body.playful:has(#intro) #buddy,body.playful:h
 @media (prefers-reduced-motion:reduce){#buddy .gk,#buddy .bub{transition:none}#buddy.hop .gk{animation:none}.cf{display:none}}
 /* a long menu entry: its tag goes to the next line */
 .nwr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;flex:1}nav.side a .nwr .soon{margin:0}.side a:has(.nwr){flex-shrink:0;padding-top:7px;padding-bottom:7px;height:auto}
+/* the way to a hardened container */
+#hard{display:flex;flex-direction:column;gap:12px}.hardl{list-style:none;margin:0;padding:0}.hardl li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--soft)}.hardl li:last-child{border-bottom:0}.hardl li>span:first-child{min-width:0}.hardl .soon{flex:none}
 /* what the assistant can look into */
 .mcpc{display:flex;flex-direction:column;gap:14px;scroll-margin-top:72px}.mcpc h3{margin:6px 0 0}
 .mfl{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}.mbx{flex:1 1 120px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px;align-content:center}.mbx.hi{border-color:var(--ink);background:var(--soft)}.mbx small,.mway small,.mli small{font-size:13px;line-height:1.4;opacity:.85}.mar{align-self:center}
@@ -662,7 +664,7 @@ const TYPES=[['m8id.xlarge',4,16,.27],['m8id.2xlarge',8,32,.55],['m8id.4xlarge',
 /* samples: the same host sizes on the other clouds, and the computer behind "Local KVM" */
 const HOSTT={GCP:[['n2-standard-4',.25],['n2-standard-8',.5],['n2-standard-16',1],['n2-standard-32',2],['n2-standard-48',3],['n2-standard-64',4]],Azure:[['Standard_D4s_v5',.23],['Standard_D8s_v5',.46],['Standard_D16s_v5',.92],['Standard_D32s_v5',1.84],['Standard_D48s_v5',2.76],['Standard_D64s_v5',3.68]]};
 const VMDISK=60;
-const MODES=[['local','Same machine','http://127.0.0.1:8690/ · Linux or macOS native, WSL 2'],['tunnel','SSH tunnel (any VM)','ssh -L 8690:127.0.0.1:8690 you@<vm> then http://localhost:8690/'],['vbox','VirtualBox NAT','VBoxManage controlvm <vm> natpf1 "suse-labs-gui,tcp,127.0.0.1,8690,,8690"'],['container','Container','podman run -p 127.0.0.1:8690:8690 … then http://localhost:8690/']];
+const MODES=[['local','Same machine','http://127.0.0.1:8690/ · Linux or macOS native, WSL 2'],['tunnel','SSH tunnel (any VM)','ssh -L 8690:127.0.0.1:8690 you@<vm> then http://localhost:8690/'],['vbox','VirtualBox NAT','VBoxManage controlvm <vm> natpf1 "suse-labs-gui,tcp,127.0.0.1,8690,,8690"'],['container','Container','suse-labs install all --container then http://localhost:8690/']];
 
 const hot=self.claude?.hot;
 let S;
@@ -721,7 +723,7 @@ const PLANNED={pledge:['Edge Rodeo','roadmap','The lab content exists at SUSE Te
  scen:['Scenarios','roadmap project 6','These are ideas and material, not finished chapters. You turn them into chapters in the track builder.'],
  builder:['Track builder','roadmap project 6','The tool behind it exists: the Rodeo Builder in rodeo-cli, a page of its own. What is missing is the way from this console into it and the result back into a running player, which also waits for the multi-host player (#434).'],
  logins:['Logins and credentials','plan 3','This page and the part of the console behind it are written. The AWS login has not been tried with a real account yet; Google Cloud, Microsoft Azure and local KVM are only simulated so far.'],
- container:['Container mode','roadmap project 2, installer','A first version of the installer exists; it has not been tried on real computers yet. The container image is still open. Today the labs run from git checkouts on a Linux VM.']};
+ container:['Container mode','roadmap project 2, installer','The image and the way through the installer are written and work with simulated labs. They have not been tried with a real cloud account yet, and it is still open where finished images will be stored.']};
 const PFEAT={pledge:'edge',pltelco:'telco',plaif:'aif',chat:'assistant'};
 const planned=k=>{const p=PLANNED[k],id=PFEAT[k]||k,st=fst(id),v=HUB?.features?.[id]?.since;
   return st==='done'?'':st==='new'?`<div class="planned isnew" role="note"><b>New · ${p[0]}</b>${v?` <span class="mono">v${v}</span>`:''}</div>`
@@ -1750,7 +1752,7 @@ function vSystem(){const m=MODES.find(x=>x[0]===S.mode),R=sysRows(),chk=activeJo
     `<button class="btn sm" data-a="updOne" data-k="${r.k}"${run||busy?' disabled':''} title="Update" aria-label="Update"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Update</span></button>`);
   const note=r=>r.st==='sys'?'<div class="note unote">These come with your operating system and are updated with it.</div>':r.note?`<div class="note unote">${r.note}</div>`:'',cmd=r=>r.cmd?`<div class="usub mono" translate="no">${esc(r.cmd)}</div>`:'';
   const next=r=>r.nx?`<div class="unew">→ <span class="mono" translate="no">${esc(r.nx)}</span></div>`:'';
-  const table=R.none?'<div class="banner ne">This console was not set up with the installer, so it does not know versions and updates.</div>':R.wait?'<p class="note" style="margin:0">Reading the versions…</p>':
+  const table=R.box?'<div class="banner ne">This console runs as a container. Look for updates and install them on the computer itself: <code>suse-labs update</code></div>':R.none?'<div class="banner ne">This console was not set up with the installer, so it does not know versions and updates.</div>':R.wait?'<p class="note" style="margin:0">Reading the versions…</p>':
   `<div class="scroll deps"><table><thead><tr><th>Tool</th><th>Version</th><th>State</th></tr></thead><tbody>
   ${R.tools.map(r=>`<tr><td><span class="dep"><i>${r.ic?`<img src="assets/${r.ic}.svg" alt="">`:''}</i><span>${esc(r.n)}</span></span></td><td>${r.v?`<span class="mono">${esc(r.v)}</span>`:''}${r.sub?`<div class="usub" translate="no">${esc(r.sub)}</div>`:''}${cmd(r)}${next(r)}${note(r)}</td><td>${state(r)}</td></tr>`).join('')}</tbody></table></div>
   <div class="updbox" aria-live="polite">${run?`<div class="row sp"><b>${chk?'Checking for updates…':'Installing updates…'}</b><button class="lnk" data-a="openJob" data-id="${run.id}">Show log</button></div><div class="prog"><i style="width:${Math.min(100,(run.i+run.t/run.steps[Math.min(run.i,run.steps.length-1)][1])/run.steps.length*100)}%"></i></div>`
@@ -1768,12 +1770,18 @@ function vSystem(){const m=MODES.find(x=>x[0]===S.mode),R=sysRows(),chk=activeJo
   ${LIVE?`<section class="card"><h2>Protection</h2><div class="kv"><span>Listens on</span><span>127.0.0.1 only</span><span>Sign-in</span><span>one-time link with a token, printed when the console starts</span><span>Other websites</span><span>cannot send requests: origin check and CSRF token</span><span>Session</span><span>ends after 12 hours or when you log out</span></div></section>`:`<section class="card">${art('network')}<h2>How the browser reaches this console</h2><div class="radio">${MODES.map(x=>`<label><input type="radio" name="mode" value="${x[0]}" data-c="mode"${S.mode===x[0]?' checked':''}> ${x[1]}${x[0]==='container'?tag('container'):''}</label>`).join('')}</div>
   ${S.mode==='container'?planned('container'):''}<pre class="mono" style="margin:0;padding:12px;border-radius:8px;background:var(--soft);white-space:pre-wrap;font-size:12.5px">${esc(m[2])}</pre><span class="note">Login with a one-time link; the port stays on loopback. Access from other devices is not planned for now.</span>
 <h3>Protection</h3><div class="kv"><span>Listens on</span><span>127.0.0.1 only</span><span>Sign-in</span><span>one-time link with a token, printed when the console starts</span><span>Other websites</span><span>cannot send requests: origin check and CSRF token</span><span>Session</span><span>ends after 12 hours or when you log out</span></div></section>`}
+  ${LIVE?'':hardCard()}
   ${cntCard(1)}
   ${LIVE?LIVE.hwCard(1):hwCard(1)}
   ${cleanCard()}
   <section class="card">${art('system')}<h2>This installation</h2><div class="kv">${LIVE?'':`<span>Mode</span><span>${esc(MODES.find(m=>m[0]===S.mode)[1])}</span>`}<span>Version</span><span class="mono">${LIVE?esc(R.ver||'–'):'suse-labs 0.9.0'}</span><span>Labs</span><span>${allLabs().length}</span><span>Operator</span><span>one person per installation</span></div></section>
   ${budCard()}</div>`}
 
+const HARD=[['w','Built on SUSE Linux Base Container Images. Almost all programs in it are packages that SUSE maintains.'],['w','Every new image is checked for known security gaps. One of severity high or critical stops it.'],
+ ['w','Locked up: a read-only system, no administrator rights, no package manager, no passwords inside.'],['p','Signature and proof of origin, together with the list of everything that is inside.'],['p','Helm chart for SUSE Rancher Prime, with SUSE Linux Micro as the system below.']];
+function hardCard(){return `<section class="card" id="hard"><h2>On the way to a hardened container</h2><p style="margin:0">This console will also come as a container. Our yardstick is the SUSE Application Collection: as little as possible inside, of known origin, and as few security gaps as possible.</p>
+  <ul class="hardl">${HARD.map(x=>`<li><span>${x[1]}</span>${x[0]==='w'?'<span class="soon wip">under construction</span>':'<span class="soon">planned</span>'}</li>`).join('')}</ul>
+  <p class="note" style="margin:0">This is a goal: the console is not part of the Application Collection.</p></section>`}
 function cleanCard(){return `<section class="card"><h2>Clean up the cloud accounts ${LIVE?'':tag('cleanup')}</h2><p class="note" style="margin-top:0">Everything the labs create carries these tags. The console uses them to show costs per lab or customer, to clean up after a cancelled job and to find what an aborted run left behind.</p>
    <div class="tagl" translate="no"><span>suse-labs:owner</span><span>suse-labs:lab</span><span>suse-labs:customer</span><span>suse-labs:expires</span><span>suse-labs:run</span></div>
    ${!S.orph?'<button class="btn" data-a="orphSearch">Search for orphaned resources</button>':S.orph.st==='search'?'<p><b>Searching…</b></p>':S.orph.items.length?`<div class="scroll deps"><table><thead><tr><th>Resource</th><th>Left over from</th><th>Cost per month</th></tr></thead><tbody>${S.orph.items.map(r=>`<tr><td>${pv('AWS')} ${esc(r[0])}<div class="usub mono">${esc(r[1])}</div></td><td>${esc(r[2])}${r[4]?'<div class="usub">another installation, stays</div>':''}</td><td class="mono">${r[3]==null?'–':money(r[3])}</td></tr>`).join('')}</tbody></table></div>
@@ -1869,6 +1877,8 @@ function pvBuild(id){const D=pvd(id),n=document.createElement('div');n.className
    <div class="ui"><h4><img src="assets/${D.ui[1]}.svg" alt="">${esc(D.ui[0])}</h4><div class="rows"></div></div></div></div>`;
   for(const e of ['pointerdown','wheel'])n.querySelector('.pvapp').addEventListener(e,()=>{PV.hold=true},{passive:true});const st=n.querySelector('.story');st.addEventListener('scroll',()=>{if(PV.hold&&st.isConnected&&st.offsetParent)PV.sy=st.scrollTop},{passive:true});pvView(PV.view,n);return n}
 /* phone only: which of the three views shows. The demo switches by itself until someone touches the player */
+/* the browser reports a scroll a moment later: read the place itself before the page is drawn again */
+const pvStay=()=>{const st=PV.node?.isConnected&&PV.hold&&PV.node.querySelector('.story');if(st?.offsetParent)PV.sy=st.scrollTop};
 function pvView(v,n=PV.node){PV.view=v;if(!n)return;n.dataset.v=v;n.querySelectorAll('.mtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='story')n.querySelector('.story').scrollTop=PV.sy||0}
 const pvAuto=v=>{if(!PV.hold)pvView(v)};
 function pvSet(n,k,done){n.querySelectorAll('.stp').forEach((s,i)=>{s.className='stp'+(i<k||done&&i===k?' done':i===k?' now':'')});
@@ -1907,7 +1917,7 @@ let down=false;
 const route=()=>{const r=location.hash.slice(1)||'overview';return r==='session'?'logins':r};
 function render(){const r=route();document.body.classList.toggle('playful',S.look==='playful');document.body.classList.toggle('technical',X());side();
   let v;if(r==='logins')v=vLogins();else if(r==='composer')v=vComposer();else if(r==='fleet')v=vFleet();else if(r==='jobs')v=vJobs();else if(r==='system')v=vSystem();else if(r==='assistant')v=vAssist();else if(r==='scenarios')v=vScen();else if(r==='builder')v=vBuilder();else if(r.startsWith('builder-'))v=tbT(r.slice(8))?vTrack(tbT(r.slice(8))):vBuilder();else if(r.startsWith('plan-'))v=vPlan(r.slice(5));else if(r.startsWith('lab-'))v=vLab(r.slice(4));else v=vOverview();
-  const ox=document.querySelector('.tabs')?.scrollLeft||0,tk=r+S.tab,keep=viewKeep(),at=render.tk===tk&&scrollY>0?spot():null,V=$('view');if(LIVE)v=LIVE.page(r,v);if(at)V.style.minHeight=V.offsetHeight+'px';drawing=true;try{V.innerHTML=v}finally{drawing=false}trTree(V);mcRoles();artPlace();viewBack(keep,render.tk===tk);const tb=document.querySelector('.tabs'),sel=tb?.querySelector('[aria-selected=true]');if(tb&&sel){if(tb.scrollWidth>tb.clientWidth)tb.scrollLeft=render.tk===tk?ox:Math.max(0,sel.offsetLeft-tb.offsetLeft-16);const more=()=>{tb.classList.toggle('ml',tb.scrollLeft>4);tb.classList.toggle('mr',tb.scrollLeft+tb.clientWidth<tb.scrollWidth-4)};more();tb.addEventListener('scroll',more,{passive:true})}render.tk=tk;pvPlace();if(at){trTree(V);V.style.minHeight='';toSpot(at)}modal();modeSync();dockRender();cAfter()}
+  const ox=document.querySelector('.tabs')?.scrollLeft||0,tk=r+S.tab,keep=viewKeep(),at=render.tk===tk&&scrollY>0?spot():null,V=$('view');if(LIVE)v=LIVE.page(r,v);if(at)V.style.minHeight=V.offsetHeight+'px';pvStay();drawing=true;try{V.innerHTML=v}finally{drawing=false}trTree(V);mcRoles();artPlace();viewBack(keep,render.tk===tk);const tb=document.querySelector('.tabs'),sel=tb?.querySelector('[aria-selected=true]');if(tb&&sel){if(tb.scrollWidth>tb.clientWidth)tb.scrollLeft=render.tk===tk?ox:Math.max(0,sel.offsetLeft-tb.offsetLeft-16);const more=()=>{tb.classList.toggle('ml',tb.scrollLeft>4);tb.classList.toggle('mr',tb.scrollLeft+tb.clientWidth<tb.scrollWidth-4)};more();tb.addEventListener('scroll',more,{passive:true})}render.tk=tk;pvPlace();if(at){trTree(V);V.style.minHeight='';toSpot(at)}modal();modeSync();dockRender();cAfter()}
 function mcRoles(){for(const t of document.querySelectorAll('#view .mc')){t.setAttribute('role','table');for(const [s,x] of [['thead,tbody','rowgroup'],['tr','row'],['th','columnheader'],['td','cell']])t.querySelectorAll(s).forEach(e=>e.setAttribute('role',x))}}
 /* The page is drawn again every second. What the reader looks at must stay where it is: it is found again by its place in the page,
    also when something above it has grown. Until the new page is complete it keeps its height, or the browser would move it up. */
@@ -2229,7 +2239,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-27f',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-27i',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
