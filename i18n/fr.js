@@ -310,6 +310,21 @@ SIM_LANG("fr", {
   "Compared with the last hardware check.": "Comparé à la dernière vérification du matériel.",
   "Compared with sample values: check the hardware first.": "Comparé à des valeurs d'exemple : vérifiez d'abord le matériel.",
   "Labs on local KVM are still planned.": "Les labs sur KVM local sont encore prévus.",
+  "Mini workshops": "Mini-ateliers",
+  "Written for this simulator, never tried in a lab, not by SUSE Technical Marketing.": "Écrits pour ce simulateur, jamais essayés dans un lab, pas de SUSE Technical Marketing.",
+  "Written for this simulator, never tried in a lab.": "Écrit pour ce simulateur, jamais essayé dans un lab.",
+  "Nice to look at, but not meant for customers.": "Agréables à regarder, mais pas destinés aux clients.",
+  "View in the lab player": "Voir dans le lecteur de lab",
+  "Downloading\u2026": "Téléchargement…",
+  "Do not show the mini workshops here any more": "Ne plus afficher les mini-ateliers ici",
+  "The mini workshop is in the lab player": "Le mini-atelier est dans le lecteur de lab",
+  "This lab is still planned. A trial run is possible as soon as it exists.": "Ce lab est encore prévu. Un essai sera possible dès qu’il existera.",
+  "Look at the track": "Voir le track",
+  "Now look at it in the web interface.": "Regardez-le maintenant dans l’interface web.",
+  "Open the chat": "Ouvrir le chat",
+  "Open SUSE Security": "Ouvrir SUSE Security",
+  "Previous chapter": "Chapitre précédent",
+  "Next chapter": "Chapitre suivant",
   "These pictures are missing:": "Ces images manquent :",
   "Add picture": "Ajouter l'image",
   "Picture added": "Image ajoutée",
@@ -2021,7 +2036,7 @@ SIM_LANG("fr", {
    ],
    [
     "De nouveaux contenus, tout seuls",
-    "À chaque démarrage, la console cherche de nouveaux chapitres et labs de Technical Marketing. Vous décidez si vos labs les utilisent."
+    "À chaque démarrage, la console cherche de nouveaux chapitres et labs de Technical Marketing. Vous décidez si vos labs les utilisent. Trois mini-ateliers illustrés montrent à quoi cela ressemble. Ce sont des exemples."
    ],
    [
     "Garder les coûts sous contrôle",

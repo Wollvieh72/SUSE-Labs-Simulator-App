@@ -1,6 +1,6 @@
 // Service worker of the SUSE Labs console simulator: keeps all files for offline use.
 // VERSION and FILES are written by tools/build-sw.py; do not edit them by hand.
-const VERSION = '0720f8163b38';
+const VERSION = '600f27eeab69';
 const FILES = [
  "./",
  "index.html",
@@ -59,8 +59,17 @@ const FILES = [
  "assets/hv-vmware.svg",
  "assets/k3s-icon.svg",
  "assets/kubewarden-icon.svg",
+ "assets/lab/clever-but-clueless.webp",
+ "assets/lab/it-grows-back.webp",
+ "assets/lab/labels-decide.webp",
+ "assets/lab/look-it-up.webp",
  "assets/lab/only-the-name-plate-changes.webp",
+ "assets/lab/only-who-is-on-the-list.webp",
+ "assets/lab/open-back-door.webp",
+ "assets/lab/plant-a-machine.webp",
+ "assets/lab/same-question-twice.webp",
  "assets/lab/the-way-to-liberty.webp",
+ "assets/lab/three-modes.webp",
  "assets/lab/what-has-changed.webp",
  "assets/llm-ollama.svg",
  "assets/llm-strata.svg",

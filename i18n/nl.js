@@ -310,6 +310,21 @@ SIM_LANG("nl", {
   "Compared with the last hardware check.": "Vergeleken met de laatste hardwarecontrole.",
   "Compared with sample values: check the hardware first.": "Vergeleken met voorbeeldwaarden: controleer eerst de hardware.",
   "Labs on local KVM are still planned.": "Labs op lokale KVM zijn nog gepland.",
+  "Mini workshops": "Miniworkshops",
+  "Written for this simulator, never tried in a lab, not by SUSE Technical Marketing.": "Geschreven voor deze simulator, nooit in een lab geprobeerd, niet van SUSE Technical Marketing.",
+  "Written for this simulator, never tried in a lab.": "Geschreven voor deze simulator, nooit in een lab geprobeerd.",
+  "Nice to look at, but not meant for customers.": "Leuk om te bekijken, maar niet bedoeld voor klanten.",
+  "View in the lab player": "In de labspeler bekijken",
+  "Downloading\u2026": "Wordt gedownload…",
+  "Do not show the mini workshops here any more": "De miniworkshops hier niet meer tonen",
+  "The mini workshop is in the lab player": "De miniworkshop staat in de labspeler",
+  "This lab is still planned. A trial run is possible as soon as it exists.": "Dit lab is nog gepland. Proefdraaien kan zodra het er is.",
+  "Look at the track": "Track bekijken",
+  "Now look at it in the web interface.": "Bekijk het nu in de webinterface.",
+  "Open the chat": "Chat openen",
+  "Open SUSE Security": "SUSE Security openen",
+  "Previous chapter": "Vorig hoofdstuk",
+  "Next chapter": "Volgend hoofdstuk",
   "These pictures are missing:": "Deze afbeeldingen ontbreken:",
   "Add picture": "Afbeelding toevoegen",
   "Picture added": "Afbeelding toegevoegd",
@@ -2021,7 +2036,7 @@ SIM_LANG("nl", {
    ],
    [
     "Nieuwe inhoud, vanzelf",
-    "Bij elke start zoekt de console naar nieuwe hoofdstukken en labs van Technical Marketing. Jij beslist of je labs ze gebruiken."
+    "Bij elke start zoekt de console naar nieuwe hoofdstukken en labs van Technical Marketing. Jij beslist of je labs ze gebruiken. Drie geïllustreerde miniworkshops laten zien hoe dat eruitziet. Het zijn voorbeelden."
    ],
    [
     "Kosten onder controle",

@@ -310,6 +310,21 @@ SIM_LANG("ja", {
   "Compared with the last hardware check.": "前回のハードウェアチェックとの比較です。",
   "Compared with sample values: check the hardware first.": "サンプル値との比較です：先にハードウェアを確認してください。",
   "Labs on local KVM are still planned.": "ローカル KVM 上のラボはまだ計画中です。",
+  "Mini workshops": "ミニワークショップ",
+  "Written for this simulator, never tried in a lab, not by SUSE Technical Marketing.": "このシミュレーター用に書いたもので、ラボで試したことはなく、SUSE Technical Marketing の作成でもありません。",
+  "Written for this simulator, never tried in a lab.": "このシミュレーター用に書いたもので、ラボで試したことはありません。",
+  "Nice to look at, but not meant for customers.": "見て楽しむためのもので、お客様向けではありません。",
+  "View in the lab player": "ラボプレーヤーで見る",
+  "Downloading\u2026": "ダウンロード中…",
+  "Do not show the mini workshops here any more": "ミニワークショップをここに表示しない",
+  "The mini workshop is in the lab player": "ミニワークショップがラボプレーヤーに入りました",
+  "This lab is still planned. A trial run is possible as soon as it exists.": "このラボはまだ計画中です。ラボができれば試行できます。",
+  "Look at the track": "トラックを見る",
+  "Now look at it in the web interface.": "次に Web 画面で確認します。",
+  "Open the chat": "チャットを開く",
+  "Open SUSE Security": "SUSE Security を開く",
+  "Previous chapter": "前の章",
+  "Next chapter": "次の章",
   "These pictures are missing:": "次の画像がありません:",
   "Add picture": "画像を追加",
   "Picture added": "画像を追加しました",
@@ -2021,7 +2036,7 @@ SIM_LANG("ja", {
    ],
    [
     "新しいコンテンツを自動でお知らせ",
-    "コンソールは起動するたびに、Technical Marketing の新しい章とラボを探します。ラボで使うかどうかはあなたが決めます。"
+    "コンソールは起動するたびに、Technical Marketing の新しい章とラボを探します。ラボで使うかどうかはあなたが決めます。絵の付いた 3 つのミニワークショップで、その様子を見られます。これらはサンプルです。"
    ],
    [
     "費用を管理",

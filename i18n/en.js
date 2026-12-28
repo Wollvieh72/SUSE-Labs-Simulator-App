@@ -147,7 +147,7 @@ SIM_LANG("en", {
    ],
    [
     "New content, by itself",
-    "At every start the console looks for new chapters and new labs from Technical Marketing. You decide whether your labs use them."
+    "At every start the console looks for new chapters and new labs from Technical Marketing. You decide whether your labs use them. Three illustrated mini workshops show how that looks. They are samples."
    ],
    [
     "Keep costs under control",

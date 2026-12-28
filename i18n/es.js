@@ -310,6 +310,21 @@ SIM_LANG("es", {
   "Compared with the last hardware check.": "Comparado con la última comprobación de hardware.",
   "Compared with sample values: check the hardware first.": "Comparado con valores de ejemplo: comprueba primero el hardware.",
   "Labs on local KVM are still planned.": "Los labs en KVM local aún están planificados.",
+  "Mini workshops": "Minitalleres",
+  "Written for this simulator, never tried in a lab, not by SUSE Technical Marketing.": "Escritos para este simulador, nunca probados en un lab, no son de SUSE Technical Marketing.",
+  "Written for this simulator, never tried in a lab.": "Escrito para este simulador, nunca probado en un lab.",
+  "Nice to look at, but not meant for customers.": "Bonitos de ver, pero no pensados para clientes.",
+  "View in the lab player": "Ver en el reproductor del lab",
+  "Downloading\u2026": "Descargando…",
+  "Do not show the mini workshops here any more": "No mostrar más los minitalleres aquí",
+  "The mini workshop is in the lab player": "El minitaller está en el reproductor del lab",
+  "This lab is still planned. A trial run is possible as soon as it exists.": "Este lab aún está previsto. Se podrá probar en cuanto exista.",
+  "Look at the track": "Ver el track",
+  "Now look at it in the web interface.": "Míralo ahora en la interfaz web.",
+  "Open the chat": "Abrir el chat",
+  "Open SUSE Security": "Abrir SUSE Security",
+  "Previous chapter": "Capítulo anterior",
+  "Next chapter": "Capítulo siguiente",
   "These pictures are missing:": "Faltan estas imágenes:",
   "Add picture": "Añadir imagen",
   "Picture added": "Imagen añadida",
@@ -2021,7 +2036,7 @@ SIM_LANG("es", {
    ],
    [
     "Contenido nuevo, sin buscarlo",
-    "En cada inicio, la consola busca capítulos y labs nuevos de Technical Marketing. Tú decides si tus labs los usan."
+    "En cada inicio, la consola busca capítulos y labs nuevos de Technical Marketing. Tú decides si tus labs los usan. Tres minitalleres ilustrados muestran cómo se ve. Son ejemplos."
    ],
    [
     "Costes bajo control",

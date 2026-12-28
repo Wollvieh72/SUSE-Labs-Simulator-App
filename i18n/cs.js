@@ -310,6 +310,21 @@ SIM_LANG("cs", {
   "Compared with the last hardware check.": "Porovnáno s poslední kontrolou hardwaru.",
   "Compared with sample values: check the hardware first.": "Porovnáno s ukázkovými hodnotami: nejdřív zkontrolujte hardware.",
   "Labs on local KVM are still planned.": "Laby na lokálním KVM jsou zatím plánované.",
+  "Mini workshops": "Miniworkshopy",
+  "Written for this simulator, never tried in a lab, not by SUSE Technical Marketing.": "Napsáno pro tento simulátor, nikdy nevyzkoušeno v labu, není od SUSE Technical Marketing.",
+  "Written for this simulator, never tried in a lab.": "Napsáno pro tento simulátor, nikdy nevyzkoušeno v labu.",
+  "Nice to look at, but not meant for customers.": "Hezké na pohled, ale ne pro zákazníky.",
+  "View in the lab player": "Zobrazit v lab playeru",
+  "Downloading\u2026": "Stahuje se…",
+  "Do not show the mini workshops here any more": "Miniworkshopy zde už nezobrazovat",
+  "The mini workshop is in the lab player": "Miniworkshop je v lab playeru",
+  "This lab is still planned. A trial run is possible as soon as it exists.": "Tento lab je zatím plánovaný. Zkušební běh bude možný, jakmile bude existovat.",
+  "Look at the track": "Zobrazit track",
+  "Now look at it in the web interface.": "Teď se na to podívejte ve webovém rozhraní.",
+  "Open the chat": "Otevřít chat",
+  "Open SUSE Security": "Otevřít SUSE Security",
+  "Previous chapter": "Předchozí kapitola",
+  "Next chapter": "Další kapitola",
   "These pictures are missing:": "Chybí tyto obrázky:",
   "Add picture": "Přidat obrázek",
   "Picture added": "Obrázek přidán",
@@ -2016,7 +2031,7 @@ SIM_LANG("cs", {
    ],
    [
     "Nový obsah, sám od sebe",
-    "Při každém startu konzole hledá nové kapitoly a laby od Technical Marketing. Vy rozhodnete, zda je vaše laby použijí."
+    "Při každém startu konzole hledá nové kapitoly a laby od Technical Marketing. Vy rozhodnete, zda je vaše laby použijí. Tři ilustrované miniworkshopy ukazují, jak to vypadá. Jsou to ukázky."
    ],
    [
     "Náklady pod kontrolou",

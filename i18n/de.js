@@ -310,6 +310,21 @@ SIM_LANG("de", {
   "Compared with the last hardware check.": "Verglichen mit dem letzten Hardware-Check.",
   "Compared with sample values: check the hardware first.": "Verglichen mit Beispielwerten: Prüfe zuerst die Hardware.",
   "Labs on local KVM are still planned.": "Labs auf lokalem KVM sind noch geplant.",
+  "Mini workshops": "Mini-Workshops",
+  "Written for this simulator, never tried in a lab, not by SUSE Technical Marketing.": "Für diesen Simulator geschrieben, nie in einem Lab ausprobiert, nicht von SUSE Technical Marketing.",
+  "Written for this simulator, never tried in a lab.": "Für diesen Simulator geschrieben, nie in einem Lab ausprobiert.",
+  "Nice to look at, but not meant for customers.": "Schön anzusehen, aber nicht für Kunden gedacht.",
+  "View in the lab player": "Im Lab-Player ansehen",
+  "Downloading\u2026": "Wird heruntergeladen…",
+  "Do not show the mini workshops here any more": "Mini-Workshops hier nicht mehr zeigen",
+  "The mini workshop is in the lab player": "Der Mini-Workshop ist im Lab-Player",
+  "This lab is still planned. A trial run is possible as soon as it exists.": "Dieses Lab ist noch geplant. Ein Probelauf geht, sobald es das Lab gibt.",
+  "Look at the track": "Track ansehen",
+  "Now look at it in the web interface.": "Sieh es dir jetzt in der Weboberfläche an.",
+  "Open the chat": "Chat öffnen",
+  "Open SUSE Security": "SUSE Security öffnen",
+  "Previous chapter": "Voriges Kapitel",
+  "Next chapter": "Nächstes Kapitel",
   "These pictures are missing:": "Diese Bilder fehlen:",
   "Add picture": "Bild hinzufügen",
   "Picture added": "Bild hinzugefügt",
@@ -2021,7 +2036,7 @@ SIM_LANG("de", {
    ],
    [
     "Neue Inhalte, ganz von selbst",
-    "Bei jedem Start sucht die Konsole nach neuen Kapiteln und neuen Labs von Technical Marketing. Du entscheidest, ob deine Labs sie nutzen."
+    "Bei jedem Start sucht die Konsole nach neuen Kapiteln und neuen Labs von Technical Marketing. Du entscheidest, ob deine Labs sie nutzen. Drei bebilderte Mini-Workshops zeigen, wie das aussieht. Sie sind Beispiele."
    ],
    [
     "Kosten im Griff",

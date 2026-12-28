@@ -310,6 +310,21 @@ SIM_LANG("zht", {
   "Compared with the last hardware check.": "與上次硬體檢查比較。",
   "Compared with sample values: check the hardware first.": "與範例值比較：請先檢查硬體。",
   "Labs on local KVM are still planned.": "本機 KVM 上的實驗室仍在計劃中。",
+  "Mini workshops": "迷你工作坊",
+  "Written for this simulator, never tried in a lab, not by SUSE Technical Marketing.": "專為本模擬器撰寫，從未在實驗室中試過，也不是由 SUSE Technical Marketing 製作。",
+  "Written for this simulator, never tried in a lab.": "專為本模擬器撰寫，從未在實驗室中試過。",
+  "Nice to look at, but not meant for customers.": "適合瀏覽觀看，但不適合用於客戶。",
+  "View in the lab player": "在實驗室播放器中查看",
+  "Downloading\u2026": "正在下載…",
+  "Do not show the mini workshops here any more": "不再於此顯示迷你工作坊",
+  "The mini workshop is in the lab player": "迷你工作坊已在實驗室播放器中",
+  "This lab is still planned. A trial run is possible as soon as it exists.": "該實驗室仍在規劃中，建成後即可試執行。",
+  "Look at the track": "查看 Track",
+  "Now look at it in the web interface.": "現在在 Web 介面中查看。",
+  "Open the chat": "開啟聊天",
+  "Open SUSE Security": "開啟 SUSE Security",
+  "Previous chapter": "上一章",
+  "Next chapter": "下一章",
   "These pictures are missing:": "缺少以下圖片：",
   "Add picture": "新增圖片",
   "Picture added": "已新增圖片",
@@ -2021,7 +2036,7 @@ SIM_LANG("zht", {
    ],
    [
     "新內容，自動發現",
-    "主控台每次啟動時都會尋找 Technical Marketing 的新章節和新實驗室。是否用於您的實驗室由您決定。"
+    "主控台每次啟動時都會尋找 Technical Marketing 的新章節和新實驗室。是否用於您的實驗室由您決定。三個配有插圖的迷你工作坊展示了實際效果，它們均為範例。"
    ],
    [
     "控制費用",
