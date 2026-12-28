@@ -946,7 +946,7 @@ function cntCard(all){const c=CNT();if(!c)return '';const U=c.labs.filter(x=>x.u
 const smpOf=n=>TB().list.find(t=>t.smp===n&&t.src.from==='sample');
 function cntMini(){const c=CNT();return `<div class="cnti"><div class="row sp"><h3>Mini workshops</h3><span class="tag wa">Sample</span></div>
    <p class="note"><b>Written for this simulator, never tried in a lab, not by SUSE Technical Marketing.</b> <span>Nice to look at, but not meant for customers.</span></p>
-   <div class="mws">${SMPL.filter(x=>x!==TRKS).map(x=>{const t=smpOf(x.n),L=labP(x.sim.lab),go=c.mini===x.n;return `<div class="mi"><img src="assets/lab/${x.sim.cover}" alt="" width="1800" height="930" loading="lazy"><b translate="no">${esc(x.title)}</b><span class="k"><span translate="no">${esc(L.name)}</span> · <span>${x.ch.length} chapters</span> · <span>${x.ch.reduce((a,c)=>a+c.min,0)} min</span></span>${t?`<button class="btn sm pri" data-a="miniLook" data-k="${x.n}">View in the lab player</button>`:`<button class="btn sm" data-a="miniGet" data-k="${x.n}"${c.mini?' disabled':''}>${go?'Downloading…':'Download'}</button>`}</div>`}).join('')}</div></div>`}
+   <div class="mws">${SMPL.filter(x=>x!==TRKS).map(x=>{const t=smpOf(x.n),L=labP(x.sim.lab),go=c.mini===x.n;return `<div class="mi"><img src="assets/lab/${x.sim.cover}" alt="" width="1800" height="930" decoding="sync"><b translate="no">${esc(x.title)}</b><span class="k"><span translate="no">${esc(L.name)}</span> · <span>${x.ch.length} chapters</span> · <span>${x.ch.reduce((a,c)=>a+c.min,0)} min</span></span>${t?`<button class="btn sm pri" data-a="miniLook" data-k="${x.n}">View in the lab player</button>`:`<button class="btn sm" data-a="miniGet" data-k="${x.n}"${c.mini?' disabled':''}>${go?'Downloading…':'Download'}</button>`}</div>`}).join('')}</div></div>`}
 function vOverview(){const rb=rateBy();
   const jobsRun=S.jobs.filter(j=>j.st==='running');
   const hello=P()?`<section class="hero"><img src="assets/geeko-wave.png" alt=""><div><h2>Hi! ${running().length?running().length+' lab'+(running().length>1?'s are':' is')+' up and running.':'Nothing running right now.'}</h2><p>${jobsRun.length?jobsRun.length+' job'+(jobsRun.length>1?'s are':' is')+' busy in the background. Grab a coffee.':'All quiet. Time to start something?'}</p></div></section>`:'';
@@ -2083,7 +2083,7 @@ function toSpot(s){let e=$('view');for(const [i,n] of s.w){const c=e.children[i]
 /* not while a finger or the wheel moves the page: the browser is ahead of what the script knows, and the page would jump back */
 let finger=false,moved=0;
 for(const x of ['touchstart','touchend','touchcancel'])document.addEventListener(x,e=>{finger=e.touches.length>0},{passive:true,capture:true});
-document.addEventListener('scroll',e=>{if(e.target===document||e.target.closest?.('.scroll,.log'))moved=performance.now()},{passive:true,capture:true});
+document.addEventListener('scroll',e=>{if(e.target===document||e.target.closest?.('.scroll,.log,.mws'))moved=performance.now()},{passive:true,capture:true});
 const moving=()=>finger||performance.now()-moved<300;
 const FOC='button,a,summary,input,select,textarea';
 /* what is being typed is not in the state before the field is left: it moves into the new field together with the cursor */
@@ -2094,10 +2094,10 @@ document.addEventListener('change',e=>{if(drawing)e.stopImmediatePropagation();e
 document.addEventListener('focusout',e=>{if(e.target===typed&&e.target.isConnected)e.target.dispatchEvent(new Event('change',{bubbles:true}))});
 const curs=a=>{try{return [a.selectionStart,a.selectionEnd]}catch{return null}};
 function viewKeep(){const V=$('view'),q=s=>[...V.querySelectorAll(s)],a=document.activeElement,f=V.contains(a)&&!a.closest('.pvapp')?q(FOC).filter(e=>!e.closest('.pvapp')).indexOf(a):-1;
-  return {d:q('details').map(e=>e.open),x:q('.scroll').map(e=>e.scrollLeft),p:q('.log').map(e=>{const p=e.querySelector('pre');return [e.dataset.j,p.scrollTop,p.scrollTop+p.clientHeight>=p.scrollHeight-8]}),f,fi:f<0?'':a.id,ft:f<0?'':a.tagName+(a.dataset.a||''),cu:f<0?null:curs(a),st:f<0?0:a.scrollTop,tv:f>=0&&a===typed?a.value:null}}
+  return {d:q('details').map(e=>e.open),x:q('.scroll,.mws').map(e=>e.scrollLeft),p:q('.log').map(e=>{const p=e.querySelector('pre');return [e.dataset.j,p.scrollTop,p.scrollTop+p.clientHeight>=p.scrollHeight-8]}),f,fi:f<0?'':a.id,ft:f<0?'':a.tagName+(a.dataset.a||''),cu:f<0?null:curs(a),st:f<0?0:a.scrollTop,tv:f>=0&&a===typed?a.value:null}}
 function viewBack(k,same){const V=$('view'),q=s=>[...V.querySelectorAll(s)];
   q('.log').forEach((e,i)=>{const p=e.querySelector('pre'),o=k.p[i];p.scrollTop=same&&o&&o[0]===e.dataset.j&&!o[2]?o[1]:p.scrollHeight});
-  if(!same)return;q('details').forEach((e,i)=>{if(k.d[i]!=null&&e.open!==k.d[i])e.open=k.d[i]});q('.scroll').forEach((e,i)=>{if(k.x[i])e.scrollLeft=k.x[i]});
+  if(!same)return;q('details').forEach((e,i)=>{if(k.d[i]!=null&&e.open!==k.d[i])e.open=k.d[i]});q('.scroll,.mws').forEach((e,i)=>{if(k.x[i])e.scrollLeft=k.x[i]});
   if(k.f>=0){/* by its name if it has one: something above it may be new, then its number is another one */const n=k.fi&&$(k.fi),e=k.fi?(n&&V.contains(n)?n:null):q(FOC).filter(e=>!e.closest('.pvapp'))[k.f];if(e&&e.tagName+(e.dataset.a||'')===k.ft){if(k.tv!=null){e.value=k.tv;typed=e}e.focus({preventScroll:true});if(k.cu?.[0]!=null)try{e.setSelectionRange(...k.cu)}catch{}if(k.st)e.scrollTop=k.st}}}
 function updStart(l){if(!l.length||labBusy()||activeJob('system'))return;job('system','update','Install updates',l.map(x=>[x[1],.08]),{items:l.map(x=>x[0])})}
 function modal(){const M=S.modal;if(!M){$('modal').innerHTML='';return}
@@ -2400,7 +2400,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-28e',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-28f',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
