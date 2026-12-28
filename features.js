@@ -18,7 +18,7 @@ SIM_HUB({
   "cleanup": {"name": "Clean up the AWS account", "status": "construction"},
   "container": {"name": "Container mode", "status": "construction"},
   "content": {"name": "New player content", "status": "construction"},
-  "builder": {"name": "Track builder", "status": "planned"},
+  "builder": {"name": "Track builder", "status": "construction"},
   "setup": {"name": "First setup", "status": "construction"},
   "desktop": {"name": "Desktop app", "status": "construction"}
  }

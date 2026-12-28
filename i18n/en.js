@@ -163,7 +163,7 @@ SIM_LANG("en", {
    ],
    [
     "Write your own chapters",
-    "The track builder is the place for everything the lab player shows: new scenarios, more chapters, your own version of a chapter. You try it out in the sandbox, then it goes into the player."
+    "The track builder is the place for everything the lab player shows: new scenarios, more chapters, your own version of a chapter. You try it out in the sandbox, then it goes into the player. What you build in the Rodeo Builder comes in here as well."
    ],
    [
     "Ask the assistant",
