@@ -24,7 +24,7 @@ SIM_LANG("en", {
   "h3": "Already prepared for the real console",
   "l3": [
    "<b>Every button maps to an API call.</b> The interface between this console and its backend is drafted as an OpenAPI description with 46 calls: login, labs, images, sandboxes, jobs, costs and cleanup.",
-   "<b>The architecture is decided.</b> A Python backend on the lab VM, reachable only there, with jobs that survive restarts and clean up after a cancel. The lab scripts get a machine mode, so terminal menus and console share the same logic.",
+   "<b>The architecture is decided.</b> A Python backend on the Linux computer of the console, reachable only there, with jobs that survive restarts and clean up after a cancel. The lab scripts get a machine mode, so terminal menus and console share the same logic.",
    "<b>A security concept is written.</b> Sign-in with a one-time link, no requests from other websites, secrets that can be written but never read back, a confirmation for everything destructive, and tags on every cloud resource."
   ]
  },
