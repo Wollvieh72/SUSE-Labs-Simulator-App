@@ -299,6 +299,7 @@ nav.side a .soon{margin-left:-4px;padding-left:6px;padding-right:6px;flex:none}
 .chin{flex-wrap:nowrap}.chin .in{flex:1 1 auto;min-width:0}
 .ct code{font-size:.92em}.live .ct{white-space:pre-wrap}
 .ivbar{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.real{margin:0;display:grid;gap:8px}.real dt{font-weight:700}.real dd{margin:0}@media(min-width:600px){.real div{display:grid;grid-template-columns:150px 1fr;gap:12px}}#real{scroll-margin-top:12px}
 .flink{border:0;background:none;color:#9FD8BD;text-decoration:underline;font-size:13px;padding:0;min-height:32px;display:block;cursor:pointer}
 .ibtn{display:flex;gap:10px;flex:none}@media(max-width:600px){.ibtn .btn{flex:1}}
 .suw{display:grid;gap:14px;max-width:760px}.sup{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}.sup i{display:block;height:100%;background:#30BA78;transition:width .25s}
@@ -350,7 +351,7 @@ body.touring #buddy{display:none!important}
   <div>
     <header class="top"><button data-a="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><img src="assets/suse-logo-neg.svg" alt="SUSE" style="height:40px;margin:-6px -6px -6px -10px"><b translate="no">Labs</b></header>
     <main id="view"><p class="note">Loading the simulator…</p></main>
-    <footer class="sfoot"><div><b translate="no">SUSE Labs</b><span>All values are sample data.</span><button class="flink" data-a="tour">Guided tour</button></div><div class="art" aria-hidden="true"></div></footer>
+    <footer class="sfoot"><div><b translate="no">SUSE Labs</b><span class="simonly">All values are sample data.</span><button class="flink simonly" data-a="aboutReal">What is real here?</button><button class="flink" data-a="tour">Guided tour</button></div><div class="art" aria-hidden="true"></div></footer>
   </div>
 </div>
 <div id="modal"></div>
@@ -933,8 +934,8 @@ function cntOther(o){return `<div class="cnti"><div class="row sp"><b translate=
 /* on the overview only what the user has not answered yet, on the system page everything */
 function cntCard(all){const c=CNT();if(!c)return '';const U=c.labs.filter(x=>x.update&&(all||!x.update.asked)),O=c.others.filter(o=>all||!o.asked),n=U.length+O.length;
   if(!all&&!n)return '';const at=c.checked_at==null?null:LIVE?LIVE.when(c.checked_at):clockStr(c.checked_at),use=c.labs.filter(x=>x.using);
-  return `<section class="card cnt" aria-label="New player content"><h2>New player content${LIVE?'':' '+tag('content')}</h2>${all?'<p class="note">At every start the console looks at SUSE Technical Marketing and in rodeo-cli for new chapters and new labs.</p>':''}
-   ${U.map(cntUpd).join('')}${O.map(cntOther).join('')}${LIVE||!n?'':'<p class="note">Simulation: these findings are samples.</p>'}
+  return `<section class="card cnt" aria-label="New player content"><h2>New player content${LIVE?'':(n?' <span class="tag wa">Sample</span>':'')+' '+tag('content')}</h2>${LIVE||!n?'':'<p class="note"><b>These findings are made up. In the simulator nothing is looked for and nothing is downloaded.</b> <button class="lnk" data-a="aboutReal">What is real here?</button></p>'}${all?'<p class="note">At every start the console looks at SUSE Technical Marketing and in rodeo-cli for new chapters and new labs.</p>':''}
+   ${U.map(cntUpd).join('')}${O.map(cntOther).join('')}
    ${all?`${n||c.checking||at==null?'':'<p><b class="uok">✓ Nothing new</b></p>'}${use.map(x=>`<div class="cnti"><div class="row sp"><b>${esc(lab(x.lab).name)}</b><span class="tag ne">newer content</span></div><p class="note">New sandboxes start with content that is newer than the version this lab was tested with.</p><div class="row"><button class="btn sm" data-a="cntBack" data-k="${x.lab}">Back to the tested version</button></div></div>`).join('')}
    ${c.problems.length?`<details><summary>Could not be checked: ${c.problems.length}</summary>${c.problems.map(p=>`<p class="note"><span class="mono" translate="no">${esc(p.repo||'')}</span><br><span>${CPR[p.code]||CPR.network}</span></p>`).join('')}</details>`:''}
    <div class="row sp"><span class="k">${c.checking?'Looking…':at==null?'Not checked yet':'Last check at '+at}</span><button class="btn sm" data-a="cntLook"${c.checking?' disabled':''}>Look now</button></div>`:''}</section>`}
@@ -1091,7 +1092,7 @@ function suStep(i){const U=S.su;
 function vSetup(){const U=suGet(),i=U.i,last=i===SUS.length-1,[h,t,b]=suStep(i),n=i+1;
   return header('First setup')+(LIVE?'':planned('setup'))+`<div class="suw"><section class="card"><div class="sup" aria-hidden="true"><i style="width:${n/SUS.length*100}%"></i></div>
    <ol class="sus">${SUS.map((s,k)=>`<li><button data-a="suGo" data-i="${k}"${k===i?' aria-current="step"':''}>${s}</button></li>`).join('')}</ol>
-   ${geeko(SUP[i],`<span class="k">Step ${n} of ${SUS.length}</span><h2 id="suh" tabindex="-1">${h}</h2><p class="note" style="margin:4px 0 0">${t}</p>`)}
+   ${geeko(SUP[i],`<span class="k">Step ${n} of ${SUS.length}</span>${LIVE?'':' <span class="tag wa">Sample</span> <button class="lnk" data-a="aboutReal" style="font-size:13px">What is real here?</button>'}<h2 id="suh" tabindex="-1">${h}</h2><p class="note" style="margin:4px 0 0">${t}</p>`)}
    ${i?'':'<p class="note" style="margin:0">Nothing is started here and nothing costs money. You can stop at any time and go on later.</p>'}${LIVE||i?'':'<p class="note" style="margin:0">Simulation: this is how it looks right after the installation. Your sample data come back when you leave this page.</p>'}
    ${b??''}</section>${b==null?budCard():''}
    <div class="row suf">${last?'':'<button class="lnk" data-a="suLater">Later</button>'}${i?'<button class="btn" data-a="suBack">Back</button>':''}<button class="btn pri" data-a="${last?'suDone':'suNext'}">${last?'Finish':'Next'}</button></div></div>`}
@@ -2013,6 +2014,7 @@ function pvToggle(v){PV.max=v;PV.hold=false;PV.sy=0;pvView('story');if(PV.node){
 let down=false;
 /* '#session' is the old name of the page for logins */
 const route=()=>{const r=location.hash.slice(1)||'overview';return r==='session'?'logins':r};
+if(LIVE)document.querySelectorAll('.simonly').forEach(e=>e.remove()); // the real console shows no samples
 function render(){const r=route();if(S.su&&r!=='setup')suLeave();document.body.classList.toggle('playful',S.look==='playful');document.body.classList.toggle('technical',X());side();
   let v;if(r==='logins')v=vLogins();else if(r==='setup')v=vSetup();else if(r==='composer')v=vComposer();else if(r==='fleet')v=vFleet();else if(r==='jobs')v=vJobs();else if(r==='system')v=vSystem();else if(r==='assistant')v=vAssist();else if(r==='scenarios')v=vScen();else if(r==='builder')v=vBuilder();else if(r.startsWith('builder-'))v=tbT(r.slice(8))?vTrack(tbT(r.slice(8))):vBuilder();else if(r.startsWith('plan-'))v=vPlan(r.slice(5));else if(r.startsWith('lab-'))v=vLab(r.slice(4));else v=vOverview();
   const ox=document.querySelector('.tabs')?.scrollLeft||0,tk=r+S.tab,keep=viewKeep(),at=render.tk===tk&&scrollY>0?spot():null,V=$('view');if(LIVE)v=LIVE.page(r,v);if(at)V.style.minHeight=V.offsetHeight+'px';pvStay();drawing=true;try{V.innerHTML=v}finally{drawing=false}trTree(V);mcRoles();artPlace();viewBack(keep,render.tk===tk);const tb=document.querySelector('.tabs'),sel=tb?.querySelector('[aria-selected=true]');if(tb&&sel){if(tb.scrollWidth>tb.clientWidth)tb.scrollLeft=render.tk===tk?ox:Math.max(0,sel.offsetLeft-tb.offsetLeft-16);const more=()=>{tb.classList.toggle('ml',tb.scrollLeft>4);tb.classList.toggle('mr',tb.scrollLeft+tb.clientWidth<tb.scrollWidth-4)};more();tb.addEventListener('scroll',more,{passive:true})}render.tk=tk;pvPlace();if(at){trTree(V);V.style.minHeight='';toSpot(at)}modal();modeSync();dockRender();cAfter()}
@@ -2064,7 +2066,7 @@ const A={
   buddy:()=>{buddyTip();return false},
   intro:()=>{showIntro();return false},
   pick:d=>{if(PK.on===d.k)pickClose();else pickOpen(d.k);return false},pickSet:d=>{PICKS[d.k].set(d.v);pickClose(1)},
-  about:()=>{showAbout();return false},aboutClose:()=>{closeAbout();return false},aboutIntro:()=>{closeAbout();showIntro();return false},
+  about:()=>{showAbout();return false},aboutReal:()=>{showAbout();$('real')?.scrollIntoView();return false},aboutClose:()=>{closeAbout();return false},aboutIntro:()=>{closeAbout();showIntro();return false},
   introClose:()=>{closeIntro();return false},
   pvMax:()=>{pvToggle(!PV.max)},
   pvTab:d=>{PV.hold=true;pvView(d.v)},
@@ -2140,7 +2142,7 @@ const A={
     if(c.kind==='extend'){if(!L.sb||L.sb.perm)return;L.sb.left+=c.ttl*60;L.sb.ttl=Math.max(L.sb.ttl,Math.ceil(L.sb.left/60));c.st='done';return}
     if(L.sb||activeJob(c.lab))return;L.sb={st:'starting',perm:false,ttl:c.ttl};job(c.lab,'start','Start sandbox',lab(c.lab).steps);c.st='done'},
   chatNo:d=>{const c=CS().msgs.find(x=>x.id==d.m)?.cards[d.i];if(c)c.st='no'},
-  cntGo:d=>{const x=CNT().labs.find(l=>l.lab===d.k);if(!x?.update)return;x.using={ref:x.update.ref};x.update=null;toast('New sandboxes start with the new content')},
+  cntGo:d=>{const x=CNT().labs.find(l=>l.lab===d.k);if(!x?.update)return;x.using={ref:x.update.ref};x.update=null;toast('Simulation: nothing was downloaded')},
   cntNo:d=>{const c=CNT();[...c.labs.map(x=>x.update).filter(Boolean),...c.others].filter(u=>u.id===d.k).forEach(u=>u.asked=true)},
   cntBack:d=>{const x=CNT().labs.find(l=>l.lab===d.k);x.using=null;x.update={...cntFresh().labs.find(l=>l.lab===d.k).update,asked:true};toast('New sandboxes start with the tested content again')},
   cntLook:()=>{const c=CNT();c.checking=true;setTimeout(()=>{c.checking=false;c.checked_at=S.clock;render()},1200)},
@@ -2340,7 +2342,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-27m',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-28a',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
@@ -2377,8 +2379,8 @@ function showAbout(){const T=ABOUT[LANG]||ABOUT.en;let o=$('about');const first=
     <div class="kv"><span>${T.ver}</span><span>${APPVER?`<span class="mono">${APPVER}</span>`:HUB?`<span class="mono">${HUB.version}</span> · ${HUB.date}`:T.verv}</span><span>${T.build}</span><span class="mono">${SIMBUILD}</span></div>
     <p class="abs">${T.vern}</p>
     <h3>${T.repos}</h3><div class="kv">${REPOS.map(r=>`<span class="mono">${r[1]}</span><span class="mono">${rv(r)}</span>`).join('')}</div>
-    <h3>${T.what_h}</h3><p>${T.what}</p><h3>${T.prep_h}</h3><p>${T.prep}</p><p class="abs">${T.prepn} <a href="${DOCS}" target="_blank" rel="noopener">${T.prepl} ↗</a></p><h3>${T.based_h}</h3><p>${T.based}</p>
-    <h3>${T.legal_h}</h3><ul class="abl abs">${T.legal.map(x=>`<li>${x}</li>`).join('')}<li>${T.legal_lf} <a href="assets/THIRD-PARTY.txt" target="_blank" rel="noopener">${T.legal_src} ↗</a></li></ul>
+    <h3>${T.what_h}</h3><p>${T.what}</p>${LIVE?'':`<h3 id="real">${T.real_h}</h3><dl class="real">${T.real.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`}<h3>${T.prep_h}</h3><p>${T.prep}</p><p class="abs">${T.prepn} <a href="${DOCS}" target="_blank" rel="noopener">${T.prepl} ↗</a></p><h3>${T.based_h}</h3><p>${T.based}</p>
+    <h3>${T.legal_h}</h3><ul class="abl abs">${T.legal.filter((x,i)=>!LIVE||i!==1).map(x=>`<li>${x}</li>`).join('')}<li>${T.legal_lf} <a href="assets/THIRD-PARTY.txt" target="_blank" rel="noopener">${T.legal_src} ↗</a></li></ul>
     <h3>${T.priv_h}</h3><p class="abs">${T.priv}</p><h3>${T.fb_h}</h3><p>${T.fb}</p><p><a class="btn" href="${FEEDBACK}" target="_blank" rel="noopener">${T.fbl} ↗</a></p><p class="abs">${T.fbn}</p></div>
    <div class="ifoot"><small></small><div class="ibtn"><button class="btn" data-a="aboutIntro">${T.intro}</button><button class="btn pri" data-a="aboutClose">${T.close}</button></div></div></div>`;
   if(first)o.querySelector('[data-a=aboutClose]').focus()}
