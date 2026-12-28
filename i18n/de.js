@@ -2036,7 +2036,7 @@ SIM_LANG("de", {
    ],
    [
     "Neue Inhalte, ganz von selbst",
-    "Bei jedem Start sucht die Konsole nach neuen Kapiteln und neuen Labs von Technical Marketing. Du entscheidest, ob deine Labs sie nutzen. Drei bebilderte Mini-Workshops zeigen, wie das aussieht. Sie sind Beispiele."
+    "Bei jedem Start sucht die Konsole nach neuen Kapiteln und neuen Labs von Technical Marketing. Du entscheidest, ob deine Labs sie nutzen. Vier bebilderte Mini-Workshops zeigen, wie das aussieht. Sie sind Beispiele."
    ],
    [
     "Kosten im Griff",

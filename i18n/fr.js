@@ -2036,7 +2036,7 @@ SIM_LANG("fr", {
    ],
    [
     "De nouveaux contenus, tout seuls",
-    "À chaque démarrage, la console cherche de nouveaux chapitres et labs de Technical Marketing. Vous décidez si vos labs les utilisent. Trois mini-ateliers illustrés montrent à quoi cela ressemble. Ce sont des exemples."
+    "À chaque démarrage, la console cherche de nouveaux chapitres et labs de Technical Marketing. Vous décidez si vos labs les utilisent. Quatre mini-ateliers illustrés montrent à quoi cela ressemble. Ce sont des exemples."
    ],
    [
     "Garder les coûts sous contrôle",

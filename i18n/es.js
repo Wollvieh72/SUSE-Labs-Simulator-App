@@ -2036,7 +2036,7 @@ SIM_LANG("es", {
    ],
    [
     "Contenido nuevo, sin buscarlo",
-    "En cada inicio, la consola busca capítulos y labs nuevos de Technical Marketing. Tú decides si tus labs los usan. Tres minitalleres ilustrados muestran cómo se ve. Son ejemplos."
+    "En cada inicio, la consola busca capítulos y labs nuevos de Technical Marketing. Tú decides si tus labs los usan. Cuatro minitalleres ilustrados muestran cómo se ve. Son ejemplos."
    ],
    [
     "Costes bajo control",

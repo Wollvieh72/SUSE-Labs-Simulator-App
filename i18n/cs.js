@@ -2031,7 +2031,7 @@ SIM_LANG("cs", {
    ],
    [
     "Nový obsah, sám od sebe",
-    "Při každém startu konzole hledá nové kapitoly a laby od Technical Marketing. Vy rozhodnete, zda je vaše laby použijí. Tři ilustrované miniworkshopy ukazují, jak to vypadá. Jsou to ukázky."
+    "Při každém startu konzole hledá nové kapitoly a laby od Technical Marketing. Vy rozhodnete, zda je vaše laby použijí. Čtyři ilustrované miniworkshopy ukazují, jak to vypadá. Jsou to ukázky."
    ],
    [
     "Náklady pod kontrolou",

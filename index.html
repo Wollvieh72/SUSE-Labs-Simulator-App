@@ -212,7 +212,8 @@ textarea.in{padding:10px;width:100%;font:14px/1.5 'SUSE Mono',ui-monospace,monos
 .pvapp{display:grid;grid-template-columns:minmax(210px,25%) 1fr;height:440px}
 .chal{border-right:1px solid #E3E8E6;display:flex;flex-direction:column;min-height:0;background:#fff}
 .story{flex:1;min-height:0;overflow:auto;padding:14px 16px 4px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;line-height:1.45;color:#2B3B36}
-.mws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.mi{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0}.mi img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}.mi .btn{margin-top:auto}.cnti h3{margin:0}
+.mws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.mi{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0}.mi img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}.mi .btn{margin-top:auto}.cnti h3{margin:0}
+@media (max-width:1100px){.mws{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.mws{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.mi{scroll-snap-align:start}}
 .smpb{align-self:flex-start;border-radius:6px;background:#FFF1DC;color:#5A3200;padding:4px 9px;font-size:12px}.md{display:grid;gap:9px}.md:empty{display:none}.story h4{margin:6px 0 0;font-size:14.5px;color:#1B2A26}.story ul{margin:0;padding-left:20px}.story .tbzo img{border-radius:8px;border:1px solid #E3E8E6}.story .md code{font-family:'SUSE Mono',ui-monospace,monospace;font-size:.92em;background:#EEF3F1;border-radius:4px;padding:1px 4px}.pvnx{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:8px}.pvnx .sb{cursor:pointer}.pvcta img{width:100%;height:auto;border-radius:8px}
 .story p{margin:0}.story h3{margin:0;font-size:16px;line-height:1.3;color:#1B2A26}
@@ -946,7 +947,7 @@ function cntCard(all){const c=CNT();if(!c)return '';const U=c.labs.filter(x=>x.u
 const smpOf=n=>TB().list.find(t=>t.smp===n&&t.src.from==='sample');
 function cntMini(){const c=CNT();return `<div class="cnti"><div class="row sp"><h3>Mini workshops</h3><span class="tag wa">Sample</span></div>
    <p class="note"><b>Written for this simulator, never tried in a lab, not by SUSE Technical Marketing.</b> <span>Nice to look at, but not meant for customers.</span></p>
-   <div class="mws">${SMPL.filter(x=>x!==TRKS).map(x=>{const t=smpOf(x.n),L=labP(x.sim.lab),go=c.mini===x.n;return `<div class="mi"><img src="assets/lab/${x.sim.cover}" alt="" width="1800" height="930" decoding="sync"><b translate="no">${esc(x.title)}</b><span class="k"><span translate="no">${esc(L.name)}</span> · <span>${x.ch.length} chapters</span> · <span>${x.ch.reduce((a,c)=>a+c.min,0)} min</span></span>${t?`<button class="btn sm pri" data-a="miniLook" data-k="${x.n}">View in the lab player</button>`:`<button class="btn sm" data-a="miniGet" data-k="${x.n}"${c.mini?' disabled':''}>${go?'Downloading…':'Download'}</button>`}</div>`}).join('')}</div></div>`}
+   <div class="mws">${SMPL.map(x=>{const t=smpOf(x.n),L=labP(x.sim.lab),go=c.mini===x.n;return `<div class="mi"><img src="assets/lab/${x.sim.cover}" alt="" width="1800" height="930" decoding="sync"><b translate="no">${esc(x.title)}</b><span class="k"><span translate="no">${esc(L.name)}</span> · <span>${x.ch.length} chapters</span> · <span>${x.ch.reduce((a,c)=>a+c.min,0)} min</span></span>${t?`<button class="btn sm pri" data-a="miniLook" data-k="${x.n}">View in the lab player</button>`:`<button class="btn sm" data-a="miniGet" data-k="${x.n}"${c.mini?' disabled':''}>${go?'Downloading…':'Download'}</button>`}</div>`}).join('')}</div></div>`}
 function vOverview(){const rb=rateBy();
   const jobsRun=S.jobs.filter(j=>j.st==='running');
   const hello=P()?`<section class="hero"><img src="assets/geeko-wave.png" alt=""><div><h2>Hi! ${running().length?running().length+' lab'+(running().length>1?'s are':' is')+' up and running.':'Nothing running right now.'}</h2><p>${jobsRun.length?jobsRun.length+' job'+(jobsRun.length>1?'s are':' is')+' busy in the background. Grab a coffee.':'All quiet. Time to start something?'}</p></div></section>`:'';
@@ -2400,7 +2401,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-28f',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-28g',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});

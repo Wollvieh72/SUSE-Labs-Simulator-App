@@ -2036,7 +2036,7 @@ SIM_LANG("nl", {
    ],
    [
     "Nieuwe inhoud, vanzelf",
-    "Bij elke start zoekt de console naar nieuwe hoofdstukken en labs van Technical Marketing. Jij beslist of je labs ze gebruiken. Drie geïllustreerde miniworkshops laten zien hoe dat eruitziet. Het zijn voorbeelden."
+    "Bij elke start zoekt de console naar nieuwe hoofdstukken en labs van Technical Marketing. Jij beslist of je labs ze gebruiken. Vier geïllustreerde miniworkshops laten zien hoe dat eruitziet. Het zijn voorbeelden."
    ],
    [
     "Kosten onder controle",
