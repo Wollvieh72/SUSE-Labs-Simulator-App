@@ -59,7 +59,7 @@ SIM_LANG("en", {
   "fbn": "Needs a GitHub account. Issues there are public, so leave out anything internal.",
   "prep_h": "Prepared for the real console",
   "real_h": "What is real here?",
-  "real": [["This page", "Nothing but the links to other pages. Labs, costs, jobs, logins and new content are samples. Buttons only change what you see here."], ["The labs", "Rancher Rodeo, Harvester Rodeo and MLM Lab are real and run on AWS, started from their menus in the terminal."], ["The real console", "It exists, but so far it has only run with simulated labs, not with a cloud account."], ["Under construction", "The code is there, but has not been tried with real labs yet."], ["Planned", "An idea or a preview, no code behind it yet."]],
+  "real": [["This page", "Nothing but the links to other pages. Labs, costs, jobs, logins and new content are samples. Buttons only change what you see here."], ["The labs", "Rancher Rodeo, Harvester Rodeo and MLM Lab are real and run on AWS, started from their menus in the terminal."], ["The real console", "It exists, but so far it has only run with simulated labs, not with a cloud account."], ["The app for the desktop", "Built and tried on Linux with Chrome and Firefox. Not tried on Windows or macOS yet, and not available for download."], ["Under construction", "The code is there, but has not been tried with real labs yet."], ["Planned", "An idea or a preview, no code behind it yet."]],
   "prep": "The API between console and backend, the architecture and the security concept are written down. The backend already implements this API; this page shows the same interface with sample data.",
   "prepn": "The documents are in the simulator repository: API draft, decisions, machine mode of the lab scripts and security concept. Access to the private repository is needed.",
   "prepl": "Open the documents"
@@ -96,6 +96,10 @@ SIM_LANG("en", {
    [
     "First steps in the real console",
     "After the installation the console opens this page by itself: pick labs, sign in, enter credentials, set a budget. The last step shows what is still missing before your first build."
+   ],
+   [
+    "An app, not a web address",
+    "Loading screen, a window of its own, a farewell: the SUSE Labs app brings the console to your desktop with an icon. It finds the way by itself, whether the console runs in a VM, in WSL, on your computer or in Kubernetes."
    ],
    [
     "Signed in to several clouds",

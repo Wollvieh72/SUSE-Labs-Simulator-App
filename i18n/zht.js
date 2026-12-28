@@ -310,6 +310,12 @@ SIM_LANG("zht", {
   "Compared with the last hardware check.": "與上次硬體檢查比較。",
   "Compared with sample values: check the hardware first.": "與範例值比較：請先檢查硬體。",
   "Labs on local KVM are still planned.": "本機 KVM 上的實驗室仍在計劃中。",
+  "SUSE Labs app": "SUSE Labs 應用程式",
+  "SSH tunnel by hand (any VM)": "手動 SSH 通道（任何虛擬機器）",
+  "Click the icon. A loading screen appears, the app connects to the lab VM by itself, starts the console if needed and opens it in a window of its own, without an address bar. For Windows, macOS and Linux.": "按一下圖示。出現載入畫面後，應用程式會自行連線到實驗室虛擬機器，必要時啟動主控台，並在沒有網址列的獨立視窗中開啟。適用於 Windows、macOS 和 Linux。",
+  "Easier with the SUSE Labs app on your computer: one icon, and it brings this connection up by itself.": "在你的電腦上使用 SUSE Labs 應用程式更簡單：按一下圖示，它就會自行建立此連線。",
+  "VirtualBox with NAT": "使用 NAT 的 VirtualBox",
+  "Start the app again with its icon. It signs you in.": "請透過圖示重新啟動應用程式。它會為你登入。",
   "Sample": "範例",
   "What is real here?": "這裡哪些是真實的?",
   "These findings are made up. In the simulator nothing is looked for and nothing is downloaded.": "這些發現是虛構的。模擬器不會尋找或下載任何內容。",
@@ -933,7 +939,6 @@ SIM_LANG("zht", {
   "Local KVM (libvirt)": "本機 KVM（libvirt）",
   "This installation": "此安裝",
   "Mode": "模式",
-  "SSH tunnel (any VM)": "SSH 通道（任何虛擬機器）",
   "Version": "版本",
   "Operator": "操作人員",
   "one person per installation": "每個安裝一人",
@@ -1716,7 +1721,7 @@ SIM_LANG("zht", {
   "Check the lab VM": "檢查實驗室虛擬機器",
   "Check the host": "檢查主機",
   "Checking the lab VM…": "正在檢查實驗室虛擬機器…",
-  "Run this on the host. The script only reads hardware data and sends it to the console; the code is valid for {n} minutes. The host reaches the console through the port forwarding.": "請在主機上執行。此指令碼只讀取硬體資料並傳送給主控台；代碼有效期限為 {n} 分鐘。主機透過連接埠轉送連到主控台。",
+  "Run this on the host. The script only reads hardware data and sends it to the console; the code is valid for {n} minutes. The host reaches the console through the SSH tunnel or the app, so leave it open.": "請在主機上執行。此指令碼只讀取硬體資料並傳送給主控台；代碼有效期限為 {n} 分鐘。主機透過 SSH 通道或應用程式存取主控台，因此請保持開啟。",
   "Simulation: sample host": "模擬：範例主機",
   "Laptop": "筆記型電腦",
   "Workstation": "工作站",
@@ -1869,7 +1874,7 @@ SIM_LANG("zht", {
   "fbn": "需要一個 GitHub 帳號。那裡的 issue 是公開的，請勿寫入內部資訊。",
   "prep_h": "為真正的主控台做好準備",
   "real_h": "這裡哪些是真實的?",
-  "real": [["本頁面", "只有連到其他頁面的連結是真實的。實驗室、費用、工作、登入和新內容都是範例。按鈕只會改變你在這裡看到的內容。"], ["實驗室", "Rancher Rodeo、Harvester Rodeo 和 MLM Lab 真實存在。它們在 AWS 上執行,並從終端機選單啟動。"], ["真實主控台", "它已經存在,但目前只搭配模擬實驗室執行過,尚未使用雲端帳戶。"], ["建置中", "程式碼已經存在,但尚未以真實實驗室試用。"], ["規劃中", "只是想法或預覽,背後還沒有程式碼。"]],
+  "real": [["本頁面", "只有連到其他頁面的連結是真實的。實驗室、費用、工作、登入和新內容都是範例。按鈕只會改變你在這裡看到的內容。"], ["實驗室", "Rancher Rodeo、Harvester Rodeo 和 MLM Lab 真實存在。它們在 AWS 上執行,並從終端機選單啟動。"], ["真實主控台", "它已經存在,但目前只搭配模擬實驗室執行過,尚未使用雲端帳戶。"], ["桌面應用程式", "已完成，並在 Linux 上用 Chrome 和 Firefox 試過。尚未在 Windows 或 macOS 上測試，也尚未提供下載。"], ["建置中", "程式碼已經存在,但尚未以真實實驗室試用。"], ["規劃中", "只是想法或預覽,背後還沒有程式碼。"]],
   "prep": "主控台與後端之間的 API、架構和安全方案都已寫成文件。後端已經實作這套 API;本頁面以範例資料呈現相同的介面。",
   "prepn": "相關文件位於模擬器的儲存庫中：API 草案、決策紀錄、實驗室指令碼的機器模式與安全方案。需要私人儲存庫的存取權限。",
   "prepl": "開啟文件"
@@ -1906,6 +1911,10 @@ SIM_LANG("zht", {
    [
     "真實主控台中的第一步",
     "安裝後,主控台會自動開啟此頁面:選擇實驗室、登入、輸入憑證、設定預算。最後一步顯示第一次建置前還缺少什麼。"
+   ],
+   [
+    "是應用程式，不是網址",
+    "載入畫面、獨立視窗、告別畫面：SUSE Labs 應用程式用一個圖示把主控台帶到你的桌面。無論主控台在虛擬機器、WSL、你的電腦還是 Kubernetes 中執行，它都能自行建立連線。"
    ],
    [
     "同時登入多個雲端",

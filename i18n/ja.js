@@ -310,6 +310,12 @@ SIM_LANG("ja", {
   "Compared with the last hardware check.": "前回のハードウェアチェックとの比較です。",
   "Compared with sample values: check the hardware first.": "サンプル値との比較です：先にハードウェアを確認してください。",
   "Labs on local KVM are still planned.": "ローカル KVM 上のラボはまだ計画中です。",
+  "SUSE Labs app": "SUSE Labs アプリ",
+  "SSH tunnel by hand (any VM)": "手動の SSH トンネル(任意の VM)",
+  "Click the icon. A loading screen appears, the app connects to the lab VM by itself, starts the console if needed and opens it in a window of its own, without an address bar. For Windows, macOS and Linux.": "アイコンをクリックします。ロード画面が表示され、アプリがラボ VM に自動で接続し、必要に応じてコンソールを起動して、アドレスバーのない専用ウィンドウで開きます。Windows、macOS、Linux に対応します。",
+  "Easier with the SUSE Labs app on your computer: one icon, and it brings this connection up by itself.": "お使いのコンピューターの SUSE Labs アプリならもっと簡単です。アイコンひとつで、この接続を自動で確立します。",
+  "VirtualBox with NAT": "VirtualBox(NAT)",
+  "Start the app again with its icon. It signs you in.": "アイコンからアプリをもう一度起動してください。自動でサインインします。",
   "Sample": "サンプル",
   "What is real here?": "ここで本物なのは?",
   "These findings are made up. In the simulator nothing is looked for and nothing is downloaded.": "これらの結果は架空のものです。シミュレーターでは検索もダウンロードも行われません。",
@@ -933,7 +939,6 @@ SIM_LANG("ja", {
   "Local KVM (libvirt)": "ローカル KVM（libvirt）",
   "This installation": "このインストール",
   "Mode": "モード",
-  "SSH tunnel (any VM)": "SSH トンネル（任意の VM）",
   "Version": "バージョン",
   "Operator": "運用者",
   "one person per installation": "1 インストールにつき 1 人",
@@ -1716,7 +1721,7 @@ SIM_LANG("ja", {
   "Check the lab VM": "ラボ VM を確認",
   "Check the host": "ホストを確認",
   "Checking the lab VM…": "ラボ VM を確認しています…",
-  "Run this on the host. The script only reads hardware data and sends it to the console; the code is valid for {n} minutes. The host reaches the console through the port forwarding.": "これをホストで実行してください。スクリプトはハードウェア情報を読み取ってコンソールに送るだけです。コードの有効期間は {n} 分です。ホストはポートフォワーディング経由でコンソールに接続します。",
+  "Run this on the host. The script only reads hardware data and sends it to the console; the code is valid for {n} minutes. The host reaches the console through the SSH tunnel or the app, so leave it open.": "これをホストで実行してください。スクリプトはハードウェア情報を読み取ってコンソールに送るだけです。コードの有効期間は {n} 分です。ホストは SSH トンネルまたはアプリ経由でコンソールに接続するため、開いたままにしてください。",
   "Simulation: sample host": "シミュレーション：サンプルのホスト",
   "Laptop": "ノート PC",
   "Workstation": "ワークステーション",
@@ -1869,7 +1874,7 @@ SIM_LANG("ja", {
   "fbn": "GitHub アカウントが必要です。issue は公開されるので、社内の情報は書かないでください。",
   "prep_h": "本番のコンソールに向けた準備",
   "real_h": "ここで本物なのは?",
-  "real": [["このページ", "他のページへのリンクだけです。ラボ、費用、ジョブ、ログイン、新しいコンテンツはすべてサンプルです。ボタンはこの画面の表示を変えるだけです。"], ["ラボ", "Rancher Rodeo、Harvester Rodeo、MLM Lab は実在します。AWS で動作し、ターミナルのメニューから起動します。"], ["実際のコンソール", "すでに存在しますが、これまではシミュレートされたラボでのみ動作しており、クラウドアカウントではまだ動かしていません。"], ["作成中", "コードはありますが、実際のラボではまだ試していません。"], ["計画中", "アイデアまたはプレビューで、まだコードはありません。"]],
+  "real": [["このページ", "他のページへのリンクだけです。ラボ、費用、ジョブ、ログイン、新しいコンテンツはすべてサンプルです。ボタンはこの画面の表示を変えるだけです。"], ["ラボ", "Rancher Rodeo、Harvester Rodeo、MLM Lab は実在します。AWS で動作し、ターミナルのメニューから起動します。"], ["実際のコンソール", "すでに存在しますが、これまではシミュレートされたラボでのみ動作しており、クラウドアカウントではまだ動かしていません。"], ["デスクトップ用アプリ", "作成済みで、Linux の Chrome と Firefox で試しました。Windows と macOS ではまだ試しておらず、ダウンロードもまだできません。"], ["作成中", "コードはありますが、実際のラボではまだ試していません。"], ["計画中", "アイデアまたはプレビューで、まだコードはありません。"]],
   "prep": "コンソールとバックエンドの間の API、アーキテクチャ、セキュリティ方針は文書化されています。バックエンドはすでにこの API を実装しており、このページは同じ画面をサンプルデータで表示しています。",
   "prepn": "ドキュメントはシミュレーターのリポジトリにあります：API 草案、決定事項、ラボスクリプトのマシンモード、セキュリティ方針。非公開リポジトリへのアクセス権が必要です。",
   "prepl": "ドキュメントを開く"
@@ -1906,6 +1911,10 @@ SIM_LANG("ja", {
    [
     "実際のコンソールでの最初のステップ",
     "インストール後、コンソールはこのページを自動で開きます。ラボを選び、サインインし、認証情報を入力し、予算を設定します。最後のステップで、最初のビルドまでに足りないものが分かります。"
+   ],
+   [
+    "Web アドレスではなくアプリ",
+    "ロード画面、専用ウィンドウ、お別れ画面。SUSE Labs アプリなら、アイコンひとつでデスクトップからコンソールを開けます。コンソールが VM、WSL、手元のコンピューター、Kubernetes のどこで動いていても、接続経路は自動で見つけます。"
    ],
    [
     "複数のクラウドにログイン",

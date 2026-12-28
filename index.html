@@ -691,11 +691,11 @@ const TYPES=[['m8id.xlarge',4,16,.27],['m8id.2xlarge',8,32,.55],['m8id.4xlarge',
 /* samples: the same host sizes on the other clouds, and the computer behind "Local KVM" */
 const HOSTT={GCP:[['n2-standard-4',.25],['n2-standard-8',.5],['n2-standard-16',1],['n2-standard-32',2],['n2-standard-48',3],['n2-standard-64',4]],Azure:[['Standard_D4s_v5',.23],['Standard_D8s_v5',.46],['Standard_D16s_v5',.92],['Standard_D32s_v5',1.84],['Standard_D48s_v5',2.76],['Standard_D64s_v5',3.68]]};
 const VMDISK=60;
-const MODES=[['local','Same machine','http://127.0.0.1:8690/ · Linux or macOS native, WSL 2'],['tunnel','SSH tunnel (any VM)','ssh -L 8690:127.0.0.1:8690 you@<vm> then http://localhost:8690/'],['vbox','VirtualBox NAT','VBoxManage controlvm <vm> natpf1 "suse-labs-gui,tcp,127.0.0.1,8690,,8690"'],['container','Container','suse-labs install all --container then http://localhost:8690/']];
+const MODES=[['app','SUSE Labs app',''],['local','Same machine','http://127.0.0.1:8690/ · Linux or macOS native, WSL 2'],['tunnel','SSH tunnel by hand (any VM)','ssh -L 8690:127.0.0.1:8690 you@<vm> then http://localhost:8690/'],['vbox','VirtualBox with NAT','VBoxManage controlvm <vm> natpf1 "ssh,tcp,127.0.0.1,2222,,22"\nssh -p 2222 -L 8690:127.0.0.1:8690 you@127.0.0.1 then http://localhost:8690/'],['container','Container','suse-labs install all --container then http://localhost:8690/']];
 
 const hot=self.claude?.hot;
 let S;
-const fresh=()=>({clock:0,speed:60,month:61.8,login:372,sso:null,provider:'AWS',loc:'eu-central-1',tab:'images',jobView:null,seq:3,mode:'tunnel',budget:{amt:100,warn:80},orph:null,
+const fresh=()=>({clock:0,speed:60,month:61.8,login:372,sso:null,provider:'AWS',loc:'eu-central-1',tab:'images',jobView:null,seq:3,mode:'app',budget:{amt:100,warn:80},orph:null,
   labs:{rancher:{img:{manager:'OK',ops:'OK',production:'OK'},sb:null,cred:{'AppCo token':1,'SCC registration code':1,'SUSE Observability licence':1,'Docker Hub token':0},scen:[]},
         harvester:{img:{host:'OK'},sb:{st:'running',left:221,perm:false,ttl:6,loc:'eu-central-1'},cred:{},scen:[]},
         mlm:{img:{host:'STALE'},sb:null,cred:{},scen:[]}},
@@ -1062,7 +1062,7 @@ function suNet(){const U=S.su;U.net={wait:1};if(LIVE){LIVE.check();return}setTim
 function suWays(){const U=S.su,N=U.net||{},w=S.setup?.way||'direct',ba=LIVE?S.setup.browser_address:U.addr,only=U.labs.filter(id=>id!=='rancher'),k8=w==='kubernetes',port=LIVE?location.port||'8690':'8690';
   return `<h3>From your browser to the console</h3><div class="row sp sul"><span><i class="uok" aria-hidden="true">✓</i> ${k8?'The console runs in Kubernetes':w==='container'?'The console runs as a container':'The console runs directly on the lab VM'}</span><span class="tag ok">connected</span></div>
    <p class="note" style="margin:0">It only listens on its own computer, so nobody else in the network can open it.</p>
-   ${k8?'<p class="note" style="margin:0">The commands for the next time are in the notes of the Helm chart: helm get notes, with the name of your release.</p>':`<div class="suk"><span class="k">Open it the next time</span><pre class="mono cmd" translate="no">suse-labs console</pre><span class="k">From another computer, through SSH</span><pre class="mono cmd" translate="no">ssh -L ${port}:localhost:${port} user@lab-vm</pre></div>`}
+   ${k8?'<p class="note" style="margin:0">The commands for the next time are in the notes of the Helm chart: helm get notes, with the name of your release.</p>':`<div class="suk"><span class="k">Open it the next time</span><pre class="mono cmd" translate="no">suse-labs console</pre><span class="k">From another computer, through SSH</span><pre class="mono cmd" translate="no">ssh -L ${port}:localhost:${port} user@lab-vm</pre></div>${LIVE?.app?.()?'':'<p class="note" style="margin:0">Easier with the SUSE Labs app on your computer: one icon, and it brings this connection up by itself.</p>'}`}
    <h3>From the console to the internet</h3>${N.checks?N.checks.map(c=>`<div class="row sp sul"><span>${c.state==='ok'?'<i class="uok" aria-hidden="true">✓</i> ':''}${SUCN[c.id]}</span><span class="tag ${{ok:'ok',warn:'wa',bad:'ba'}[c.state]}">${{ok:'ok',warn:'tight',bad:'problem'}[c.state]}</span></div>${c.state==='ok'?'':`<p class="note warnline" style="margin:0">${c.detail?`<span class="mono" translate="no">${esc(c.detail)}</span> · `:''}<span>${SUCW[c.why]}</span></p>`}`).join('')
     +(N.proxy?`<div class="row sp sul"><span>Proxy</span><span class="mono" translate="no">${esc(N.proxy)}</span></div>`:'')+'<div class="row"><button class="btn sm" data-a="suCheck">Check again</button></div>':N.err?`<div class="banner ba">${esc(N.err)}</div><div class="row"><button class="btn sm" data-a="suCheck">Check again</button></div>`:'<p style="margin:0"><b>Checking the connection…</b></p>'}
    <h3>From your browser to the labs</h3>${!only.length?'<p class="note" style="margin:0">The labs you picked can be opened from everywhere. Nothing to do.</p>':`<p style="margin:0">These labs only let known addresses in: <b translate="no">${only.map(id=>esc(LABS[id].name)).join(', ')}</b></p>
@@ -1511,7 +1511,7 @@ function hwCard(kvm){const C=CS(),H=HW(),busy=activeJob('system','hwchk'),r=hwRe
    ${!H.open&&!H.vm&&!H.host?'<button class="btn" data-a="hwOpen">Check hardware</button>':`<div class="row hwbtns"><button class="btn" data-a="hwVm"${busy?' disabled':''}>Check the lab VM</button><button class="btn" data-a="hwHost"${H.wait?' disabled':''}>Check the host</button></div>
     <span class="k" id="hwvsmpl">Simulation: sample VM</span>${pickBtn('hwVm','hwvsmpl')}`}
    ${busy?'<p><b>Checking the lab VM…</b></p>':''}
-   ${H.wait?`<div class="hwhost"><p class="note" style="margin:0">Run this on the host. The script only reads hardware data and sends it to the console; the code is valid for 10 minutes. The host reaches the console through the port forwarding.</p>
+   ${H.wait?`<div class="hwhost"><p class="note" style="margin:0">Run this on the host. The script only reads hardware data and sends it to the console; the code is valid for 10 minutes. The host reaches the console through the SSH tunnel or the app, so leave it open.</p>
     <div class="row hwos" role="group" aria-label="Operating system">${[['win','Windows (PowerShell)'],['linux','Linux'],['mac','macOS']].map(o=>`<button class="btn sm${H.os===o[0]?' on':''}" data-a="hwOs" data-os="${o[0]}" aria-pressed="${H.os===o[0]}">${o[1]}</button>`).join('')}</div>
     <pre class="cmd" translate="no">${esc(HWCMD[H.os])}</pre>
     <span class="k" id="hwsmpl">Simulation: sample host</span>${pickBtn('hwHost','hwsmpl')}
@@ -1865,8 +1865,8 @@ function vSystem(){const m=MODES.find(x=>x[0]===S.mode),R=sysRows(),chk=activeJo
   <span class="note">Ollama and Strata run on the lab VM or on another computer. The console only checks that they answer and which version they report; you update them where they run.</span></section>`}
   ${R.repos.length?`<section class="card"><h2>Repositories</h2><div class="scroll deps"><table><thead><tr><th>Repository</th><th>Ref</th><th>Size</th>${found||LIVE?'<th>State</th>':''}</tr></thead><tbody>
   ${R.repos.map(r=>`<tr><td>${esc(r.n)}</td><td><span class="mono">${esc(r.v)}</span>${next(r)}${note(r)}</td><td>${r.size}</td>${found||LIVE?`<td>${state(r)}</td>`:''}</tr>`).join('')}</tbody></table></div>${LIVE?'':'<span class="note">Shallow clones; tracks will move to a cache.</span>'}</section>`:''}
-  ${LIVE?`<section class="card"><h2>Protection</h2><div class="kv"><span>Listens on</span><span>127.0.0.1 only</span><span>Sign-in</span><span>one-time link with a token, printed when the console starts</span><span>Other websites</span><span>cannot send requests: origin check and CSRF token</span><span>Session</span><span>ends after 12 hours or when you log out</span></div></section>`:`<section class="card">${art('network')}<h2>How the browser reaches this console</h2><div class="radio">${MODES.map(x=>`<label><input type="radio" name="mode" value="${x[0]}" data-c="mode"${S.mode===x[0]?' checked':''}> ${x[1]}${x[0]==='container'?tag('container'):''}</label>`).join('')}</div>
-  ${S.mode==='container'?planned('container'):''}<pre class="mono" style="margin:0;padding:12px;border-radius:8px;background:var(--soft);white-space:pre-wrap;font-size:12.5px">${esc(m[2])}</pre><span class="note">Login with a one-time link; the port stays on loopback. Access from other devices is not planned for now.</span>
+  ${LIVE?`<section class="card"><h2>Protection</h2><div class="kv"><span>Listens on</span><span>127.0.0.1 only</span><span>Sign-in</span><span>one-time link with a token, printed when the console starts</span><span>Other websites</span><span>cannot send requests: origin check and CSRF token</span><span>Session</span><span>ends after 12 hours or when you log out</span></div></section>`:`<section class="card">${art('network')}<h2>How the browser reaches this console</h2><div class="radio">${MODES.map(x=>`<label><input type="radio" name="mode" value="${x[0]}" data-c="mode"${S.mode===x[0]?' checked':''}> ${x[1]}${x[0]==='container'?tag('container'):x[0]==='app'?tag('desktop'):''}</label>`).join('')}</div>
+  ${S.mode==='container'?planned('container'):''}${m[2]?`<pre class="mono" style="margin:0;padding:12px;border-radius:8px;background:var(--soft);white-space:pre-wrap;font-size:12.5px">${esc(m[2])}</pre>`:'<p style="margin:0">Click the icon. A loading screen appears, the app connects to the lab VM by itself, starts the console if needed and opens it in a window of its own, without an address bar. For Windows, macOS and Linux.</p>'}<span class="note">Login with a one-time link; the port stays on loopback. Access from other devices is not planned for now.</span>
 <h3>Protection</h3><div class="kv"><span>Listens on</span><span>127.0.0.1 only</span><span>Sign-in</span><span>one-time link with a token, printed when the console starts</span><span>Other websites</span><span>cannot send requests: origin check and CSRF token</span><span>Session</span><span>ends after 12 hours or when you log out</span></div></section>`}
   ${suCard()}
   ${LIVE?'':hardCard()}
@@ -2342,7 +2342,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-28a',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-28b',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
@@ -2391,7 +2391,7 @@ function closeIntro(){$('intro')?.remove();store.set('suse-labs-sim-intro','1')}
 /* ---------- guided tour ---------- */
 const FTS={fleet:'fleet',assistant:'assistant',logins:'logins',setup:'setup',composer:'composer',system:'budget','plan-edge':'edge',builder:'builder'};
 const ftOf=()=>TSTEPS[TR.i][6]||FTS[TSTEPS[TR.i][0]];
-const TSTEPS=[['overview',null,'.grid.tot','wave'],['setup',null,'.suw>.card','laptop',1],['logins',null,'.two>.card','thinking'],['logins',null,'.card:has(.tkb)','thumbs',1],['lab-rancher','images','.two>.card','coffee'],['lab-rancher','sandbox','.two>.card','laptop'],['lab-harvester','access','.pvcard','amazed'],['lab-harvester','sandbox','.dead','thinking'],['jobs',null,'.log','coffee'],
+const TSTEPS=[['overview',null,'.grid.tot','wave'],['setup',null,'.suw>.card','laptop',1],['system',null,'.card:has([name=mode])','amazed',1,,'desktop'],['logins',null,'.two>.card','thinking'],['logins',null,'.card:has(.tkb)','thumbs',1],['lab-rancher','images','.two>.card','coffee'],['lab-rancher','sandbox','.two>.card','laptop'],['lab-harvester','access','.pvcard','amazed'],['lab-harvester','sandbox','.dead','thinking'],['jobs',null,'.log','coffee'],
   ['fleet',null,'.two>.card','jump',1,'plan'],['fleet',null,'.card:has(.flt)','laptop',1,'seats'],['fleet',null,'.card:has(.pwr)','amazed',1,'links'],
   ['system',null,'.card:has(.updbox)','thumbs'],['system',null,'.card.cnt','amazed',1,,'content'],['system',null,'.card:has(.bkv)','thinking',1],['plan-edge',null,'.spec','laptop',1],['composer',null,'.opt.bun','thinking',1],['builder',null,'.tbdoc','amazed',1],['assistant',null,'.chwrap>.card','amazed',1],['assistant',null,'@.chatb','jump',1]];
 const TOUR=SIM_PICK('tour');
@@ -2531,7 +2531,7 @@ function splash(){try{const q=new URLSearchParams(location.search);
 /* farewell: three per look that take turns, like the opener. It plays when someone picks "Exit app"
    in the menu or goes back from the first page. A swipe that closes the app cannot be noticed by a page.
    ?bye=<look>&v=1..3 shows one in the browser. */
-const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||!!LIVE?.app?.();
 function farewell(force,fv){if($('splash'))return;const look=force||S.look,calm=matchMedia('(prefers-reduced-motion: reduce)').matches,NV=seasonOn()?4:3,vk='suse-labs-sim-byev-'+look,last=+store.get(vk)||0;
   let v=+fv;if(!(v>=1&&v<=NV)){const c=[1,2,3,4].filter(n=>n<=NV&&n!==last),first=NV>3&&!store.get('suse-labs-sim-globe');v=first?4:c[Math.floor(Math.random()*c.length)]}if(v===4)store.set('suse-labs-sim-globe','1');store.set(vk,String(v));
   const logo=`<svg class="spl-logo" viewBox="0 0 270 90" aria-hidden="true"><path class="spl-g" d="${SPG}" fill="#30BA78"/><path class="spl-w" d="${SPW}" fill="#FFFFFF"/></svg>`;

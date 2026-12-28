@@ -310,6 +310,12 @@ SIM_LANG("cs", {
   "Compared with the last hardware check.": "Porovnáno s poslední kontrolou hardwaru.",
   "Compared with sample values: check the hardware first.": "Porovnáno s ukázkovými hodnotami: nejdřív zkontrolujte hardware.",
   "Labs on local KVM are still planned.": "Laby na lokálním KVM jsou zatím plánované.",
+  "SUSE Labs app": "Aplikace SUSE Labs",
+  "SSH tunnel by hand (any VM)": "Tunel SSH ručně (jakýkoli VM)",
+  "Click the icon. A loading screen appears, the app connects to the lab VM by itself, starts the console if needed and opens it in a window of its own, without an address bar. For Windows, macOS and Linux.": "Klikni na ikonu. Objeví se načítací obrazovka, aplikace se sama připojí k VM labu, v případě potřeby spustí konzoli a otevře ji ve vlastním okně bez adresního řádku. Pro Windows, macOS a Linux.",
+  "Easier with the SUSE Labs app on your computer: one icon, and it brings this connection up by itself.": "Snazší s aplikací SUSE Labs na tvém počítači: jedna ikona a připojení si naváže sama.",
+  "VirtualBox with NAT": "VirtualBox s NAT",
+  "Start the app again with its icon. It signs you in.": "Spusť aplikaci znovu ikonou. Přihlásí tě.",
   "Sample": "Ukázka",
   "What is real here?": "Co je tu skutečné?",
   "These findings are made up. In the simulator nothing is looked for and nothing is downloaded.": "Tyto nálezy jsou vymyšlené. V simulátoru se nic nehledá ani nestahuje.",
@@ -931,7 +937,6 @@ SIM_LANG("cs", {
   "Local KVM (libvirt)": "Lokální KVM (libvirt)",
   "This installation": "Tato instalace",
   "Mode": "Režim",
-  "SSH tunnel (any VM)": "SSH tunel (libovolná VM)",
   "Version": "Verze",
   "Operator": "Obsluha",
   "one person per installation": "jedna osoba na instalaci",
@@ -1711,7 +1716,7 @@ SIM_LANG("cs", {
   "Check the lab VM": "Zkontrolovat VM labu",
   "Check the host": "Zkontrolovat hostitele",
   "Checking the lab VM…": "Kontroluji VM labu…",
-  "Run this on the host. The script only reads hardware data and sends it to the console; the code is valid for {n} minutes. The host reaches the console through the port forwarding.": "Spusťte to na hostiteli. Skript jen čte údaje o hardwaru a posílá je konzoli; kód platí {n} minut. Hostitel se ke konzoli dostane přes přesměrování portů.",
+  "Run this on the host. The script only reads hardware data and sends it to the console; the code is valid for {n} minutes. The host reaches the console through the SSH tunnel or the app, so leave it open.": "Spusťte to na hostiteli. Skript jen čte údaje o hardwaru a posílá je konzoli; kód platí {n} minut. Hostitel se ke konzoli dostane přes tunel SSH nebo aplikaci, nech je proto otevřené.",
   "Simulation: sample host": "Simulace: ukázkový hostitel",
   "Laptop": "Notebook",
   "Workstation": "Pracovní stanice",
@@ -1864,7 +1869,7 @@ SIM_LANG("cs", {
   "fbn": "Potřebujete účet na GitHubu. Issues jsou tam veřejné, nepište do nich nic interního.",
   "prep_h": "Připraveno pro skutečnou konzoli",
   "real_h": "Co je tu skutečné?",
-  "real": [["Tato stránka", "Jen odkazy na jiné stránky. Laby, náklady, úlohy, přihlášení i nový obsah jsou ukázky. Tlačítka mění jen to, co tu vidíte."], ["Laby", "Rancher Rodeo, Harvester Rodeo a MLM Lab skutečně existují. Běží na AWS a spouštějí se ze svých nabídek v terminálu."], ["Skutečná konzole", "Existuje, ale zatím běžela jen se simulovanými laby, ne s cloudovým účtem."], ["Ve výstavbě", "Kód existuje, ale ještě nebyl vyzkoušen se skutečnými laby."], ["Plánováno", "Nápad nebo ukázka, zatím bez kódu."]],
+  "real": [["Tato stránka", "Jen odkazy na jiné stránky. Laby, náklady, úlohy, přihlášení i nový obsah jsou ukázky. Tlačítka mění jen to, co tu vidíte."], ["Laby", "Rancher Rodeo, Harvester Rodeo a MLM Lab skutečně existují. Běží na AWS a spouštějí se ze svých nabídek v terminálu."], ["Skutečná konzole", "Existuje, ale zatím běžela jen se simulovanými laby, ne s cloudovým účtem."], ["Aplikace pro plochu", "Vytvořena a vyzkoušena v Linuxu s Chrome a Firefoxem. Ve Windows a macOS zatím nevyzkoušena a zatím není ke stažení."], ["Ve výstavbě", "Kód existuje, ale ještě nebyl vyzkoušen se skutečnými laby."], ["Plánováno", "Nápad nebo ukázka, zatím bez kódu."]],
   "prep": "API mezi konzolí a backendem, architektura a bezpečnostní koncept jsou sepsány. Backend toto API už implementuje; tato stránka ukazuje stejné rozhraní s ukázkovými daty.",
   "prepn": "Dokumenty jsou v repozitáři simulátoru: návrh API, rozhodnutí, strojový režim skriptů labů a bezpečnostní koncept. Vyžaduje přístup k soukromému repozitáři.",
   "prepl": "Otevřít dokumenty"
@@ -1901,6 +1906,10 @@ SIM_LANG("cs", {
    [
     "První kroky ve skutečné konzoli",
     "Po instalaci konzole tuto stránku otevře sama: vybrat laby, přihlásit se, zadat přihlašovací údaje, nastavit rozpočet. Poslední krok ukáže, co ještě chybí před prvním sestavením."
+   ],
+   [
+    "Aplikace, ne webová adresa",
+    "Načítací obrazovka, vlastní okno, rozloučení: aplikace SUSE Labs přinese konzoli na tvou plochu jako ikonu. Cestu si najde sama, ať konzole běží ve VM, ve WSL, na tvém počítači nebo v Kubernetes."
    ],
    [
     "Přihlášení k více cloudům",

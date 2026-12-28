@@ -19,6 +19,7 @@ SIM_HUB({
   "container": {"name": "Container mode", "status": "construction"},
   "content": {"name": "New player content", "status": "construction"},
   "builder": {"name": "Track builder", "status": "planned"},
-  "setup": {"name": "First setup", "status": "construction"}
+  "setup": {"name": "First setup", "status": "construction"},
+  "desktop": {"name": "Desktop app", "status": "construction"}
  }
 });

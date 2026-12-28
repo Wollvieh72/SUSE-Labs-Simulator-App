@@ -310,6 +310,12 @@ SIM_LANG("zh", {
   "Compared with the last hardware check.": "与上次硬件检查比较。",
   "Compared with sample values: check the hardware first.": "与示例值比较：请先检查硬件。",
   "Labs on local KVM are still planned.": "本地 KVM 上的实验仍在计划中。",
+  "SUSE Labs app": "SUSE Labs 应用",
+  "SSH tunnel by hand (any VM)": "手动 SSH 隧道（任意虚拟机）",
+  "Click the icon. A loading screen appears, the app connects to the lab VM by itself, starts the console if needed and opens it in a window of its own, without an address bar. For Windows, macOS and Linux.": "点击图标。出现加载画面后，应用会自行连接到实验室虚拟机，必要时启动控制台，并在没有地址栏的独立窗口中打开。适用于 Windows、macOS 和 Linux。",
+  "Easier with the SUSE Labs app on your computer: one icon, and it brings this connection up by itself.": "在您的计算机上使用 SUSE Labs 应用更简单：点击一个图标，它就会自行建立此连接。",
+  "VirtualBox with NAT": "使用 NAT 的 VirtualBox",
+  "Start the app again with its icon. It signs you in.": "请通过图标重新启动应用。它会为您登录。",
   "Sample": "示例",
   "What is real here?": "这里哪些是真实的?",
   "These findings are made up. In the simulator nothing is looked for and nothing is downloaded.": "这些发现是虚构的。模拟器不会查找或下载任何内容。",
@@ -933,7 +939,6 @@ SIM_LANG("zh", {
   "Local KVM (libvirt)": "本地 KVM（libvirt）",
   "This installation": "本安装",
   "Mode": "模式",
-  "SSH tunnel (any VM)": "SSH 隧道（任意虚拟机）",
   "Version": "版本",
   "Operator": "操作员",
   "one person per installation": "每个安装一人",
@@ -1716,7 +1721,7 @@ SIM_LANG("zh", {
   "Check the lab VM": "检查实验室虚拟机",
   "Check the host": "检查主机",
   "Checking the lab VM…": "正在检查实验室虚拟机…",
-  "Run this on the host. The script only reads hardware data and sends it to the console; the code is valid for {n} minutes. The host reaches the console through the port forwarding.": "请在主机上运行。该脚本只读取硬件数据并发送给控制台；代码有效期为 {n} 分钟。主机通过端口转发访问控制台。",
+  "Run this on the host. The script only reads hardware data and sends it to the console; the code is valid for {n} minutes. The host reaches the console through the SSH tunnel or the app, so leave it open.": "请在主机上运行。该脚本只读取硬件数据并发送给控制台；代码有效期为 {n} 分钟。主机通过 SSH 隧道或应用访问控制台，因此请保持其打开。",
   "Simulation: sample host": "模拟：示例主机",
   "Laptop": "笔记本电脑",
   "Workstation": "工作站",
@@ -1869,7 +1874,7 @@ SIM_LANG("zh", {
   "fbn": "需要一个 GitHub 账号。那里的 issue 是公开的，请勿写入内部信息。",
   "prep_h": "为真正的控制台做好准备",
   "real_h": "这里哪些是真实的?",
-  "real": [["本页面", "只有指向其他页面的链接是真实的。实验室、费用、任务、登录和新内容均为示例。按钮只会改变您在此看到的内容。"], ["实验室", "Rancher Rodeo、Harvester Rodeo 和 MLM Lab 真实存在。它们在 AWS 上运行,并通过终端菜单启动。"], ["真实控制台", "它已经存在,但目前只在模拟实验室中运行过,尚未使用云账户。"], ["建设中", "代码已经存在,但尚未在真实实验室中试用。"], ["规划中", "只是想法或预览,背后还没有代码。"]],
+  "real": [["本页面", "只有指向其他页面的链接是真实的。实验室、费用、任务、登录和新内容均为示例。按钮只会改变您在此看到的内容。"], ["实验室", "Rancher Rodeo、Harvester Rodeo 和 MLM Lab 真实存在。它们在 AWS 上运行,并通过终端菜单启动。"], ["真实控制台", "它已经存在,但目前只在模拟实验室中运行过,尚未使用云账户。"], ["桌面应用", "已完成，并在 Linux 上用 Chrome 和 Firefox 试过。尚未在 Windows 或 macOS 上测试，也尚不提供下载。"], ["建设中", "代码已经存在,但尚未在真实实验室中试用。"], ["规划中", "只是想法或预览,背后还没有代码。"]],
   "prep": "控制台与后端之间的 API、架构和安全方案均已成文。后端已经实现了这套 API;本页面用示例数据展示同样的界面。",
   "prepn": "相关文档位于模拟器的仓库中：API 草案、决策记录、实验室脚本的机器模式和安全方案。需要私有仓库的访问权限。",
   "prepl": "打开文档"
@@ -1906,6 +1911,10 @@ SIM_LANG("zh", {
    [
     "真实控制台中的第一步",
     "安装后,控制台会自动打开此页面:选择实验室、登录、输入凭据、设置预算。最后一步显示首次构建前还缺少什么。"
+   ],
+   [
+    "是应用，不是网址",
+    "加载画面、独立窗口、告别画面：SUSE Labs 应用用一个图标把控制台带到您的桌面。无论控制台运行在虚拟机、WSL、您的计算机还是 Kubernetes 中，它都能自行建立连接。"
    ],
    [
     "同时登录多个云",

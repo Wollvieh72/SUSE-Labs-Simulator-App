@@ -310,6 +310,12 @@ SIM_LANG("es", {
   "Compared with the last hardware check.": "Comparado con la última comprobación de hardware.",
   "Compared with sample values: check the hardware first.": "Comparado con valores de ejemplo: comprueba primero el hardware.",
   "Labs on local KVM are still planned.": "Los labs en KVM local aún están planificados.",
+  "SUSE Labs app": "Aplicación SUSE Labs",
+  "SSH tunnel by hand (any VM)": "Túnel SSH manual (cualquier VM)",
+  "Click the icon. A loading screen appears, the app connects to the lab VM by itself, starts the console if needed and opens it in a window of its own, without an address bar. For Windows, macOS and Linux.": "Haz clic en el icono. Aparece una pantalla de carga, la aplicación se conecta sola a la VM del lab, inicia la consola si hace falta y la abre en su propia ventana, sin barra de direcciones. Para Windows, macOS y Linux.",
+  "Easier with the SUSE Labs app on your computer: one icon, and it brings this connection up by itself.": "Más fácil con la aplicación SUSE Labs en tu equipo: un icono, y ella misma establece esta conexión.",
+  "VirtualBox with NAT": "VirtualBox con NAT",
+  "Start the app again with its icon. It signs you in.": "Vuelve a iniciar la aplicación con su icono. Ella inicia tu sesión.",
   "Sample": "Ejemplo",
   "What is real here?": "¿Qué es real aquí?",
   "These findings are made up. In the simulator nothing is looked for and nothing is downloaded.": "Estos hallazgos son inventados. En el simulador no se busca ni se descarga nada.",
@@ -933,7 +939,6 @@ SIM_LANG("es", {
   "Local KVM (libvirt)": "KVM local (libvirt)",
   "This installation": "Esta instalación",
   "Mode": "Modo",
-  "SSH tunnel (any VM)": "Túnel SSH (cualquier VM)",
   "Version": "Versión",
   "Operator": "Operador",
   "one person per installation": "una persona por instalación",
@@ -1716,7 +1721,7 @@ SIM_LANG("es", {
   "Check the lab VM": "Comprobar la VM del lab",
   "Check the host": "Comprobar el host",
   "Checking the lab VM…": "Comprobando la VM del lab…",
-  "Run this on the host. The script only reads hardware data and sends it to the console; the code is valid for {n} minutes. The host reaches the console through the port forwarding.": "Ejecuta esto en el host. El script solo lee datos del hardware y los envía a la consola; el código es válido {n} minutos. El host llega a la consola a través de la redirección de puertos.",
+  "Run this on the host. The script only reads hardware data and sends it to the console; the code is valid for {n} minutes. The host reaches the console through the SSH tunnel or the app, so leave it open.": "Ejecuta esto en el host. El script solo lee datos del hardware y los envía a la consola; el código es válido {n} minutos. El host llega a la consola por el túnel SSH o la aplicación, así que déjalos abiertos.",
   "Simulation: sample host": "Simulación: host de ejemplo",
   "Laptop": "Portátil",
   "Workstation": "Estación de trabajo",
@@ -1869,7 +1874,7 @@ SIM_LANG("es", {
   "fbn": "Necesitas una cuenta de GitHub. Los issues allí son públicos, así que no incluyas nada interno.",
   "prep_h": "Preparado para la consola real",
   "real_h": "¿Qué es real aquí?",
-  "real": [["Esta página", "Solo los enlaces a otras páginas. Labs, costes, trabajos, sesiones y contenidos nuevos son ejemplos. Los botones solo cambian lo que ves aquí."], ["Los labs", "Rancher Rodeo, Harvester Rodeo y MLM Lab existen de verdad. Funcionan en AWS y se inician desde sus menús en la terminal."], ["La consola real", "Existe, pero hasta ahora solo ha funcionado con labs simulados, no con una cuenta de nube."], ["En construcción", "El código existe, pero aún no se ha probado con labs reales."], ["Planificado", "Una idea o una vista previa, todavía sin código detrás."]],
+  "real": [["Esta página", "Solo los enlaces a otras páginas. Labs, costes, trabajos, sesiones y contenidos nuevos son ejemplos. Los botones solo cambian lo que ves aquí."], ["Los labs", "Rancher Rodeo, Harvester Rodeo y MLM Lab existen de verdad. Funcionan en AWS y se inician desde sus menús en la terminal."], ["La consola real", "Existe, pero hasta ahora solo ha funcionado con labs simulados, no con una cuenta de nube."], ["La aplicación de escritorio", "Creada y probada en Linux con Chrome y Firefox. Aún no se ha probado en Windows ni macOS y no se puede descargar."], ["En construcción", "El código existe, pero aún no se ha probado con labs reales."], ["Planificado", "Una idea o una vista previa, todavía sin código detrás."]],
   "prep": "La API entre consola y backend, la arquitectura y el concepto de seguridad están documentados. El backend ya implementa esta API; esta página muestra la misma interfaz con datos de ejemplo.",
   "prepn": "Los documentos están en el repositorio del simulador: borrador de la API, decisiones, modo máquina de los scripts de los labs y concepto de seguridad. Requiere acceso al repositorio privado.",
   "prepl": "Abrir los documentos"
@@ -1906,6 +1911,10 @@ SIM_LANG("es", {
    [
     "Primeros pasos en la consola real",
     "Tras la instalación, la consola abre esta página por sí sola: elegir labs, iniciar sesión, introducir credenciales, fijar un presupuesto. El último paso muestra lo que falta antes de tu primera imagen."
+   ],
+   [
+    "Una aplicación, no una dirección web",
+    "Pantalla de carga, ventana propia, despedida: la aplicación SUSE Labs lleva la consola a tu escritorio con un icono. Encuentra el camino sola, tanto si la consola está en una VM, en WSL, en tu equipo o en Kubernetes."
    ],
    [
     "Sesión iniciada en varias nubes",
