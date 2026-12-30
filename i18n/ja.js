@@ -1593,7 +1593,6 @@ SIM_LANG("ja", {
   "What gets built": "構築される内容",
   "not started": "未起動",
   "permanent": "常時稼働",
-  "SSH, web and NodePorts open to everyone": "SSH・Web・NodePort は誰からでもアクセス可能",
   "Instance type": "インスタンスタイプ",
   "Technical": "テクニカル",
   "About": "このサイトについて",
@@ -2183,7 +2182,7 @@ SIM_LANG("ja", {
    ],
    [
     "クラウドでも自分のコンピューターでも",
-    "各ラボに必要な条件が表示されます。ハードウェアチェックで、ローカル KVM でも動かせるかがわかります。Edge、Telco、AI Factory のラボも計画中です。"
+    "各ラボに必要な条件が表示されます。ハードウェアチェックで、ローカル KVM でも動かせるかがわかります。ここでの例は Edge Rodeo です。まだ計画中のため、どのクラウドにもそう表示されます。"
    ],
    [
     "自分だけのラボを組み立てる",

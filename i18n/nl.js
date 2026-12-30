@@ -1593,7 +1593,6 @@ SIM_LANG("nl", {
   "What gets built": "Wat er wordt gebouwd",
   "not started": "niet gestart",
   "permanent": "permanent",
-  "SSH, web and NodePorts open to everyone": "SSH, web en NodePorts open voor iedereen",
   "Instance type": "Instancetype",
   "Technical": "Technisch",
   "About": "Over",
@@ -2183,7 +2182,7 @@ SIM_LANG("nl", {
    ],
    [
     "Cloud of je eigen computer",
-    "Elk lab zegt wat het nodig heeft. De hardwarecheck laat zien of het ook op lokale KVM zou kunnen draaien. Labs voor Edge, Telco en AI Factory zijn gepland."
+    "Elk lab zegt wat het nodig heeft. De hardwarecheck laat zien of het ook op lokale KVM zou kunnen draaien. Het voorbeeld hier is Edge Rodeo. Dat is nog gepland, daarom staat dat bij elke cloud."
    ],
    [
     "Je eigen lab samenstellen",

@@ -1588,7 +1588,6 @@ SIM_LANG("cs", {
   "What gets built": "Co se sestaví",
   "not started": "nespuštěno",
   "permanent": "trvale",
-  "SSH, web and NodePorts open to everyone": "SSH, web a NodePorts otevřené pro všechny",
   "Instance type": "Typ instance",
   "Technical": "Technický",
   "About": "O aplikaci",
@@ -2178,7 +2177,7 @@ SIM_LANG("cs", {
    ],
    [
     "Cloud, nebo vlastní počítač",
-    "Každý lab říká, co potřebuje. Kontrola hardwaru ukáže, zda by mohl běžet i na místním KVM. Plánují se laby Edge, Telco a AI Factory."
+    "Každý lab říká, co potřebuje. Kontrola hardwaru ukáže, zda by mohl běžet i na místním KVM. Příkladem je zde Edge Rodeo. Zatím je jen plánované, proto to stojí u každého cloudu."
    ],
    [
     "Sestavte si vlastní lab",

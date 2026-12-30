@@ -1593,7 +1593,6 @@ SIM_LANG("zht", {
   "What gets built": "將要建置的內容",
   "not started": "未啟動",
   "permanent": "永久",
-  "SSH, web and NodePorts open to everyone": "SSH、Web 與 NodePort 對所有人開放",
   "Instance type": "執行個體類型",
   "Technical": "技術",
   "About": "關於",
@@ -2183,7 +2182,7 @@ SIM_LANG("zht", {
    ],
    [
     "雲端或自己的電腦",
-    "每個實驗室都會說明所需條件。硬體檢查會顯示它能否在本機 KVM 上執行。Edge、Telco 和 AI Factory 實驗室已在計畫中。"
+    "每個實驗室都會說明所需條件。硬體檢查會顯示它能否在本機 KVM 上執行。此處以 Edge Rodeo 為例。它仍在計畫中，因此每個雲端都標為計畫中。"
    ],
    [
     "組建自己的實驗室",

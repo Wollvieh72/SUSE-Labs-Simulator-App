@@ -1,6 +1,6 @@
 // Service worker of the SUSE Labs console simulator: keeps all files for offline use.
 // VERSION and FILES are written by tools/build-sw.py; do not edit them by hand.
-const VERSION = '9c40d6a45fbc';
+const VERSION = '4cac899721b2';
 const FILES = [
  "./",
  "index.html",
@@ -23,6 +23,8 @@ const FILES = [
  "assets/flag-en.svg",
  "assets/flag-es.svg",
  "assets/flag-fr.svg",
+ "assets/flag-hi.svg",
+ "assets/flag-it.svg",
  "assets/flag-ja.svg",
  "assets/flag-nl.svg",
  "assets/flag-zh.svg",
@@ -127,6 +129,8 @@ const FILES = [
  "i18n/en.js",
  "i18n/es.js",
  "i18n/fr.js",
+ "i18n/hi.js",
+ "i18n/it.js",
  "i18n/ja.js",
  "i18n/nl.js",
  "i18n/zh.js",

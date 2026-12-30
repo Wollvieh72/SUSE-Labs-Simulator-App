@@ -155,7 +155,7 @@ SIM_LANG("en", {
    ],
    [
     "Cloud or your own computer",
-    "Every lab says what it needs. The hardware check tells you whether it could also run on local KVM. Edge, Telco and AI Factory labs are planned."
+    "Every lab says what it needs. The hardware check tells you whether it could also run on local KVM. The example here is the Edge Rodeo. It is still planned, so every cloud says “planned”."
    ],
    [
     "Put together your own lab",

@@ -1593,7 +1593,6 @@ SIM_LANG("de", {
   "What gets built": "Was gebaut wird",
   "not started": "nicht gestartet",
   "permanent": "dauerhaft",
-  "SSH, web and NodePorts open to everyone": "SSH, Web und NodePorts für alle offen",
   "Instance type": "Instanztyp",
   "Technical": "Technisch",
   "About": "Über",
@@ -2183,7 +2182,7 @@ SIM_LANG("de", {
    ],
    [
     "Cloud oder eigener Rechner",
-    "Jedes Lab sagt, was es braucht. Der Hardware-Check zeigt, ob es auch auf lokalem KVM laufen könnte. Edge-, Telco- und AI-Factory-Labs sind geplant."
+    "Jedes Lab sagt, was es braucht. Der Hardware-Check zeigt, ob es auch auf lokalem KVM laufen könnte. Das Beispiel hier ist das Edge Rodeo. Es ist noch geplant, deshalb steht das hinter jeder Cloud."
    ],
    [
     "Eigenes Lab zusammenstellen",
