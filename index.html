@@ -78,6 +78,8 @@ select.in,input.in,textarea.in{min-height:44px;border:1px solid var(--line);bord
 .tabs button{flex:none;min-height:46px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected=true]{border-bottom-color:var(--acc);color:var(--acc);font-weight:600}
 .two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start}
+a.btn{display:inline-grid;place-items:center;text-decoration:none}
+.two.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 .log{background:#0F1A17;color:#C9D9D2;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .log{scroll-margin-top:76px}.log .hd{padding:12px 16px;border-bottom:1px solid #22352F;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
 .log .hd b{color:#fff}.log .hd span{font-size:12px;color:#9FB8AE}
@@ -304,6 +306,7 @@ nav.side a .soon{margin-left:-4px;padding-left:6px;padding-right:6px;flex:none}
 .chin{flex-wrap:nowrap}.chin .in{flex:1 1 auto;min-width:0}
 .ct code{font-size:.92em}.live .ct{white-space:pre-wrap}
 .ivbar{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.rbar{display:flex;gap:3px;height:12px;border-radius:6px;overflow:hidden}.rbar i,.rleg i{background:var(--mute)}.rbar .r-real,.rleg .r-real{background:#30BA78}.rbar .r-sim,.rleg .r-sim{background:#F2B233}.rleg{display:flex;flex-wrap:wrap;gap:6px 22px;margin:4px 0}.rleg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}.rgrid{columns:2 380px;column-gap:18px}.rgrid>.card{break-inside:avoid;margin:0 0 18px}.rls{list-style:none;margin:0;padding:0}.rls li{padding:11px 0;border-top:1px solid var(--line)}.rls li:first-child{border-top:0;padding-top:2px}.rls .row{flex-wrap:nowrap;align-items:flex-start;gap:12px}.rls .tag{flex:none}.rls b{font-weight:600}.rls .k{display:block;margin-top:4px}.rnx{margin:0;padding-left:22px}.rnx li{margin:7px 0}
 .real{margin:0;display:grid;gap:8px}.real dt{font-weight:700}.real dd{margin:0}@media(min-width:600px){.real div{display:grid;grid-template-columns:150px 1fr;gap:12px}}#real{scroll-margin-top:12px}
 .flink{border:0;background:none;color:#9FD8BD;text-decoration:underline;font-size:13px;padding:0;min-height:32px;display:block;cursor:pointer}
 .ibtn{display:flex;gap:10px;flex:none}@media(max-width:600px){.ibtn .btn{flex:1}}
@@ -411,7 +414,7 @@ body.technical .card [style*="border-radius"],.technical .top button{border-radi
 @container (min-width:560px){.technical .sx-r .sx-a i::before{left:-4px;top:50%;transform:translateY(-50%)}}@container (min-width:800px){.technical .sx-f.o>.sx-a i::before{left:-4px;top:50%;transform:translateY(-50%)}}
 .technical .sx-n:nth-child(1){background:var(--sky)}.technical .sx-n:nth-child(3){background:var(--mint)}.technical .sx-n:nth-child(5){background:var(--peach)}.technical .sx-f.o>.sx-n{background:var(--card)}.technical .sx-n small{color:var(--ink)}.technical .sx-c>span:not(.plogo){background:var(--card);border:1px solid var(--line);padding:3px 6px}
 @media(max-width:600px){.tt{grid-template-columns:1fr}.tt .ilu{height:170px;border-right:2px solid var(--line);border-bottom:0}.tt .tot{height:auto;padding:0 0 2px 2px}.tlab{grid-template-columns:1fr}.tlab .ilu{border-left:0;border-bottom:2px solid var(--line);height:150px;order:-1}}
-@media(max-width:420px){.top{gap:4px;padding:10px}.top>img{height:26px!important}.top button{width:40px;height:40px}.top .lbtn{height:40px;padding:0 6px}.top .infob{margin-left:0}}
+@media(max-width:500px){.top{gap:4px;padding:10px}.top>img{height:26px!important}.top button{width:40px;height:40px}.top .lbtn{height:40px;padding:0 6px}.top .infob{margin-left:0}}
 
 /* ---------- look "playful": pastel world, sticker cards, marker headings, chunky buttons. Text colours stay as in "serious" ---------- */
 body.playful{--pm:light-dark(#CFF3E2,#1A4535);--ps:light-dark(#DCE5FF,#1E2950);--pp:light-dark(#FFE2D1,#47291B);--pl:light-dark(#FFF1BD,#3E3518)}
@@ -427,6 +430,11 @@ body.playful .card:hover{box-shadow:9px 9px 0 var(--pm)}body.playful .card:nth-c
 body.playful .card>h2::before,body.playful .card>.row>h2::before{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;background:#30BA78;margin-right:9px;vertical-align:1px;box-shadow:0 0 0 3px var(--pm)}
 body.playful .card:nth-child(3n+2)>h2::before,body.playful .card:nth-child(3n+2)>.row>h2::before{background:#2453FF;box-shadow:0 0 0 3px var(--ps)}
 body.playful .card:nth-child(3n)>h2::before,body.playful .card:nth-child(3n)>.row>h2::before{background:#FE7C3F;box-shadow:0 0 0 3px var(--pp)}
+/* where a card tells a state, its dot tells it too; elsewhere the colours only alternate */
+body.playful .card[data-dot=ok]>h2::before,body.playful .card[data-dot=ok]>.row>h2::before{background:#30BA78;box-shadow:0 0 0 3px color-mix(in srgb,#30BA78 25%,transparent)}
+body.playful .card[data-dot=wa]>h2::before,body.playful .card[data-dot=wa]>.row>h2::before{background:#E0A100;box-shadow:0 0 0 3px color-mix(in srgb,#E0A100 25%,transparent)}
+body.playful .card[data-dot=ba]>h2::before,body.playful .card[data-dot=ba]>.row>h2::before{background:#C8321E;box-shadow:0 0 0 3px color-mix(in srgb,#C8321E 25%,transparent)}
+body.playful .card[data-dot=ne]>h2::before,body.playful .card[data-dot=ne]>.row>h2::before{background:#8A9A94;box-shadow:0 0 0 3px color-mix(in srgb,#8A9A94 25%,transparent)}
 body.playful .bar h1{position:relative;isolation:isolate;padding:0 8px;margin-left:-8px;width:fit-content;font-weight:800}
 /* a plain area, not a gradient: older Safari keeps the light colour of a gradient after a change to dark */
 body.playful .bar h1::before{content:"";position:absolute;inset:58% 0 8%;z-index:-1;background-color:var(--pl)}
@@ -607,7 +615,7 @@ body.dockside .top{gap:4px;padding:10px}body.dockside .top .langw>svg,body.docks
 @media(max-height:560px){#splash.bye.v4 .spl-logo{display:none}#splash.bye{padding:10px 20px 100px;gap:8px}.bye-gk,.bye-ship{width:auto;max-width:34vw}.bye-moon{width:190px;margin-top:20px}.bye-sleep{width:170px;margin:-30px 0 -44px}.bye-ship{width:130px}.spl-hang{height:46vh;margin-left:-23vh}.spl-low{margin-top:34vh;gap:4px}.spl-low .spl-logo,.spl-tiles{width:120px}.spl-mas{width:120px}.bye-gk{height:34vh}.bye-orbit{height:80px}.bye-orbit span{display:none}.bye-end{bottom:38px}.bye-end p{display:none}.spl-foot{bottom:10px}}
 
 </style>
-<script>let HUB=null;function SIM_HUB(d){HUB=d}</script>
+<script>let HUB=null;let ROAD=null;function SIM_HUB(d){HUB=d}function SIM_ROAD(d){ROAD=d}</script>
 <script src="features.js"></script>
 <script>const SIM_L={};function SIM_LANG(l,d){SIM_L[l]=d}function SIM_PICK(k){const o={};for(const l in SIM_L)if(SIM_L[l][k])o[l]=SIM_L[l][k];return o}</script>
 <script src="i18n/en.js"></script>
@@ -709,7 +717,7 @@ const fresh=()=>({clock:0,speed:60,month:61.8,login:372,sso:null,provider:'AWS',
         {id:2,lab:'harvester',kind:'start',title:'Start sandbox',steps:LABS.harvester.steps,i:6,t:0,st:'done',start:-160,end:-137,log:['✓ all steps done']},
         {id:1,lab:'rancher',kind:'destroy',title:'Destroy sandbox',steps:[['terminate',2],['clean up',1]],i:2,t:0,st:'done',start:-300,end:-297,log:['✓ terminated, nothing tagged left']}],
   look:'serious',comp:{b:'suite',dist:'rke2',topo:'ha',agents:1,down:true,prod:{rancher:1,security:1,obs:1,storage:1},os:'16.1',n:2,size:1,fence:'sbd',qd:false,res:'web',trento:false,life:'temp',pause:false,name:''},
-  fleet:{lab:'harvester',seats:8,ttl:8,name:'workshop-1',st:null,seats_:[],claims:0,open:0},
+  fleet:{lab:'harvester',seats:8,ttl:8,name:'workshop-1',st:null,seats_:[],open:0,at:'',por:1,title:''},
   sel:'rancher'});
 
 const $=id=>document.getElementById(id);
@@ -751,7 +759,7 @@ const ORPH=[['EBS volume · 120 GiB','vol-0c41f2a9','aborted start · Rancher Ro
 const DOCS='https://github.com/Wollvieh72/SUSE-Labs-Frontend-Simulator/tree/main/docs';
 const FEEDBACK='https://github.com/Wollvieh72/SUSE-Labs-Simulator-App/issues/new/choose';
 const PLANNED={pledge:['Edge Rodeo','roadmap','The lab content exists at SUSE Technical Marketing and runs on one KVM host built by rodeo-cli. It is not in the AWS labs yet.'],pltelco:['Telco Cloud Rodeo','roadmap','The lab content exists at SUSE Technical Marketing and runs on one KVM host built by rodeo-cli. It is not in the AWS labs yet.'],plaif:['AI Factory Rodeo','roadmap','The track exists at SUSE Technical Marketing and runs on Instruqt. It is not in the AWS labs yet.'],chat:['Assistant','plan 5','The chat, its tools and the connection to Ollama and Strata are written and work with simulated labs. They have not been tried with a real model and real labs yet.'],life:['Lifecycle','plan 4','The versions as data, the interview, the image check and the look for changed tracks are written. Still open: running all chapters automatically, a weekly check, and preparing an update as a branch.'],composer:['Custom labs','roadmap project 5','rodeo-cli can already build a lab that is described in a file. The construction kit of this console does not exist yet: it only knows the three fixed labs (Rancher, Harvester, MLM). Bundles, recipes and the HA cluster builder show the idea.'],
- fleet:['Fleet','roadmap project 1','Building and removing the seats is written and works with simulated labs. rodeo-cli already has a claim portal for AWS; connecting it to this console is still open.'],
+ fleet:['Fleet','roadmap project 1','Building the seats, a start at a given time, the page for the participants (from rodeo-cli) and names of your own are written and work with simulated labs. None of it has been tried with a real cloud account yet.'],
  scen:['Scenarios','roadmap project 6','These are ideas and material, not finished chapters. You turn them into chapters in the track builder.'],
  builder:['Track builder','roadmap project 6','The tool behind it exists: the Rodeo Builder in rodeo-cli, a page of its own. The way back is written, too: the console reads what you built there, tries it out in a sandbox and gives it to new ones. It has run with simulated labs only.'],
  logins:['Logins and credentials','plan 3','This page and the part of the console behind it are written. The AWS login has not been tried with a real account yet; Google Cloud, Microsoft Azure and local KVM are only simulated so far.'],
@@ -864,13 +872,17 @@ function tick(){const dt=S.speed/60;S.clock+=dt;if(S.login>0&&!S.awsKey)S.login=
     const pct=Math.min(99,Math.round(j.t/len*100));if(Math.random()<Math.min(1,dt))j.log.push(clockStr(S.clock)+'  '+nm+(nm==='channel sync'?'  sles16-pool '+pct+'%':'  … '+pct+'%'));
     if(j.t>=len){j.log.push(clockStr(S.clock)+'  ✓ '+nm);j.t=0;j.i++;if(j.i>=j.steps.length)finish(j);else j.log.push(clockStr(S.clock)+'  → '+j.steps[j.i][0])}
     if(j.log.length>220)j.log.splice(0,j.log.length-220)}
-  if(S.fleet.st&&!LIVE&&!S.fleet.demo){const F=S.fleet,ST=['launch host','restore nested VMs','re-home','lab player','health check'];let busy=0;
+  if(S.fleet.st&&!LIVE&&!S.fleet.demo){const F=S.fleet,ST=['launch host','restore nested VMs','re-home','lab player','health check'];let busy=0;const wait=F.st==='planned'&&S.clock<F.bMin,pt=F.portal;
+    if(F.st==='planned'&&!wait)F.st='running';
+    if(pt&&F.st!=='removing'&&['planned','starting'].includes(pt.st)&&!(wait&&S.names?.domain)){pt.on=1;pt.st='starting';pt.t=(pt.t||0)+dt;if(pt.t>=3){pt.st='ready';pt.url=pt.url||'https://203-0-113-9.sslip.io/'}}
+    if(F.sMin!=null&&!F.begun&&S.clock>=F.sMin&&F.st!=='removing'){F.begun=1;F.open=1;toast('The workshop has begun: access is open')}
+    if(pt?.st==='ready'&&F.open&&F.st!=='removing'){pt.c=(pt.c||0)+dt;const free=F.seats_.find(s=>s.st==='ready'&&!flHas(s)),n=pt.claimed;if(free&&pt.c>=4&&n<FNAMES.length){pt.c=0;pt.claimed++;free.by=FNAMES[n];free.cl=1}}
     for(const s of F.seats_){if(s.st==='provisioning'){busy++;s.p+=dt/12*100;s.step=ST[Math.min(4,Math.floor(s.p/20))];if(s.bad&&s.p>60){s.st='failed';s.bad=0;s.err='AWS has no free capacity for this instance type right now. Try again later or in another region.';busy--}else if(s.p>=100){s.st='ready';s.p=100}}
       if(s.st==='removing'){s.p-=dt/2*100;if(s.p<=0)s.st='gone'}}
     F.seats_=F.seats_.filter(s=>s.st!=='gone');
-    if(F.st!=='removing')for(const s of F.seats_){if(busy>=4)break;if(s.st==='queued'){s.st='provisioning';s.p=0;s.err='';busy++}}
-    if(F.st==='removing'&&!F.seats_.length){F.st=null;F.links=null;F.open=0;F.claims=0;toast('Workshop removed, nothing tagged left')}
-    else if(F.st!=='removing'){const w=F.seats_.some(s=>['queued','provisioning','removing'].includes(s.st));if(F.st==='running'&&!w){F.st='ready';const b=F.seats_.filter(s=>s.st==='failed').length;toast(b?'Workshop built, seats that failed: '+b:'Workshop ready: all '+F.seats_.length+' seats healthy')}else if(w)F.st='running';
+    if(F.st!=='removing'&&!wait)for(const s of F.seats_){if(busy>=4)break;if(s.st==='queued'){s.st='provisioning';s.p=0;s.err='';busy++}}
+    if(F.st==='removing'&&!F.seats_.length){Object.assign(F,{st:null,links:null,open:0,portal:null,ppl:null,at:''});toast('Workshop removed, nothing tagged left')}
+    else if(F.st!=='removing'&&!wait){const w=F.seats_.some(s=>['queued','provisioning','removing'].includes(s.st));if(F.st==='running'&&!w){F.st='ready';const b=F.seats_.filter(s=>s.st==='failed').length;toast(b?'Workshop built, seats that failed: '+b:'Workshop ready: all '+F.seats_.length+' seats healthy')}else if(w)F.st='running';
       if(F.end<=S.clock){F.seats_.forEach(s=>{if(flLive(s)||s.st==='queued')s.st='ended'})}}
     if(F.st)spend(F.lab,flN(F),dt/60)}
   if(S.sso==='waiting'){S.ssoT=(S.ssoT||0)+1;if(S.ssoT>=3){S.sso=null;S.ssoT=0;S.awsKey=0;S.login=480;toast('Login valid for 8 h')}}
@@ -898,6 +910,7 @@ function side(){const r=route();const cur=n=>r===n?' aria-current="page"':'';
   <a href="#assistant"${cur('assistant')}>Assistant${tag('assistant')}</a>
   <a href="#jobs"${cur('jobs')}>Jobs${running_?`<span class="pill">${running_}</span>`:''}</a>
   <a href="#system"${cur('system')}>System</a>
+  <a href="#status"${cur('status')}>Status & roadmap</a>
   <div class="foot"><label for="look">Look</label><select id="look" data-c="look">${[['serious','Serious'],['playful','Playful'],['technical','Technical']].map(x=>`<option value="${x[0]}"${S.look===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select>${LIVE?LIVE.foot():`<div style="height:10px"></div><label for="speed">Simulation speed</label><select id="speed" data-c="speed"><option value="1"${S.speed==1?' selected':''}>Real time</option><option value="60"${S.speed==60?' selected':''}>1 s = 1 min</option><option value="300"${S.speed==300?' selected':''}>1 s = 5 min</option></select><div style="height:10px"></div><label for="failn">Next lab start</label><select id="failn" data-c="failn">${[['','works'],['quota','fails: quota'],['stop','is interrupted']].map(x=>`<option value="${x[0]}"${(S.failNext||'')===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><div style="margin-top:8px">Sample data, nothing real is started.</div><div style="margin-top:4px">API and security concept are prepared.</div><a href="#" class="about" data-a="intro">About this simulation</a><a href="#" class="about" data-a="tour">Guided tour</a><a href="#" class="about" data-a="reset">Reset simulation</a><a href="#" class="about" data-a="exit">Exit app</a>${INST.ev||INST.ios?'<a href="#" class="about" data-a="install">Install as app</a>':INST.ext?`<a class="about" href="${APPURL}" target="_blank" rel="noopener">Install as app<span aria-hidden="true"> ↗</span></a>`:''}`}</div>`}
 
 /* ---------- common parts ---------- */
@@ -951,7 +964,7 @@ function cntMini(){const c=CNT();return `<div class="cnti"><div class="row sp"><
    <div class="mws">${SMPL.map(x=>{const t=smpOf(x.n),L=labP(x.sim.lab),go=c.mini===x.n;return `<div class="mi"><img src="assets/lab/${x.sim.cover}" alt="" width="1800" height="930" decoding="sync"><b translate="no">${esc(x.title)}</b><span class="k"><span translate="no">${esc(L.name)}</span> · <span>${x.ch.length} chapters</span> · <span>${x.ch.reduce((a,c)=>a+c.min,0)} min</span></span>${t?`<button class="btn sm pri" data-a="miniLook" data-k="${x.n}">View in the lab player</button>`:`<button class="btn sm" data-a="miniGet" data-k="${x.n}"${c.mini?' disabled':''}>${go?'Downloading…':'Download'}</button>`}</div>`}).join('')}</div></div>`}
 function vOverview(){const rb=rateBy();
   const jobsRun=S.jobs.filter(j=>j.st==='running');
-  const hello=P()?`<section class="hero"><img src="assets/geeko-wave.png" alt=""><div><h2>Hi! ${running().length?running().length+' lab'+(running().length>1?'s are':' is')+' up and running.':'Nothing running right now.'}</h2><p>${jobsRun.length?jobsRun.length+' job'+(jobsRun.length>1?'s are':' is')+' busy in the background. Grab a coffee.':'All quiet. Time to start something?'}</p></div></section>`:'';
+  const hello=P()?`<section class="hero"><img src="assets/geeko-wave.png" alt=""><div><h2>Hi! ${running().length?running().length+' lab'+(running().length>1?'s are':' is')+' up and running.':'Nothing running right now.'}</h2><p>${jobsRun.length?jobsRun.length+' job'+(jobsRun.length>1?'s are':' is')+' busy in the background. Grab a coffee.':running().length?'No jobs at the moment. Have fun!':'All quiet. Time to start something?'}</p></div></section>`:'';
   return header('Overview')+suNote()+needLogin()+(budPct()>=bud().warn?`<div class="banner wa"><b>${PROV[budTop()][1]}:</b> <b>${budPct()} % of the monthly budget are used.</b> <a href="#system">Budget alarm</a></div>`:'')+hello+`
   ${X()?'<div class="tt">'+art('home'):''}<section class="grid tot" aria-label="Totals">
     <div class="card"><span class="k">Running now</span><span class="big">${money(sum(rb))}<small> / h</small></span>${byCloud(rb)}</div>
@@ -1140,7 +1153,7 @@ function tImages(id,L,st,j){const anyB=S.jobs.find(x=>x.lab===id&&x.kind==='buil
   <div class="kv"><span>Cost of a build</span>${cst(provOf(id),'about '+money(L.rate*.9))}<span>Duration</span><span>${dur((BUILD[id==='mlm'?'host':'def']).reduce((a,s)=>a+s[1],0))}</span></div><p class="note">A build replaces the image only when its checks pass.</p></section>
   ${b?logPanel(b):`<section class="card">${geeko('coffee',say('<h2>No build running</h2><p class="note" style="margin:4px 0 0">Builds run on the server and survive closing the browser.</p>','<h2>Nothing cooking</h2><p class="note" style="margin:4px 0 0">Tea break. Builds run on the server, so you can close the browser any time.</p>'))}</section>`}</div>${amiCard(id)}`}
 /* the timer on the hosts that ends a sandbox: extend, switch off, switch on again */
-function deadCard(id,sb){return `<section class="card dead"><div class="row sp"><h2>Dead-man switch</h2><span class="tag ${sb.perm?'wa':'ok'}">${sb.perm?'off':'on'}</span></div>
+function deadCard(id,sb){return `<section class="card dead" data-dot="${sb.perm?'wa':'ok'}"><div class="row sp"><h2>Dead-man switch</h2><span class="tag ${sb.perm?'wa':'ok'}">${sb.perm?'off':'on'}</span></div>
    ${sb.perm?`<p class="note" style="margin:0">${isKvm(id)?permText(id):'This sandbox runs and costs money until you remove it.'}</p>
     <div class="row"><label class="row" style="gap:6px" for="deadh">Remove it in <select class="in" id="deadh" data-c="deadh" style="min-height:40px">${[2,4,6,8,12,24,48,72].map(h=>`<option value="${h}"${(S.deadh||6)==h?' selected':''}>${h} h</option>`).join('')}</select></label><button class="btn pri" data-a="deadOn" data-id="${id}">Switch on</button></div>`
    :`<div class="kv"><span>Ends at</span><span class="mono">${clockStr(S.clock+sb.left)}${sb.left>1440?' +'+Math.floor(sb.left/1440)+' d':''}</span></div>
@@ -1159,7 +1172,7 @@ function tSandbox(id,L,st,j){const sb=st.sb;const other=sbOther(id),imgOK=other|
   if(sb?.st==='running')return `<div class="two"><section class="card hi"><div class="row sp"><h2>Sandbox running</h2>${LIVE?'':'<span class="tag ok">Health green</span>'}</div>
    <div class="row"><span class="mono" style="font-size:30px">${sb.perm?'permanent':hm(sb.left)}</span><span class="k">${sb.perm?(isKvm(id)?'no dead-man switch: runs until you remove it':'no dead-man switch: costs run until you remove it'):'until the dead-man switch removes it'}</span></div>
    ${sb.perm?'':`<div class="prog"><i style="width:${Math.max(0,sb.left/(sb.ttl*60)*100)}%"></i></div>`}
-   <div class="kv">${IVB[id]?.length>1?`<span>Version</span><span translate="no">${esc((IVB[id].find(x=>x.id===sb.bundle)||IVB[id][0]).v)}</span>`:''}<span>Cost</span>${costH(id)}<span>Instances</span><span>${L.inst.length}</span><span>Chapters added</span><span>${tbOf(id).length?nx(tbOf(id).map(t=>t.name).join(', ')):LABS[id]?'track of the lab':'none'}</span></div>
+   <div class="kv">${IVB[id]?.length>1?`<span>Version</span><span translate="no">${esc((IVB[id].find(x=>x.id===sb.bundle)||IVB[id][0]).v)}</span>`:''}<span>Cost</span>${costH(id)}<span>Instances</span><span>${L.inst.length}</span>${tbOf(id).length?`<span>Chapters added</span><span>${nx(tbOf(id).map(t=>t.name).join(', '))}</span>`:''}</div>
    ${isKvm(id)?`<h3>Use of the host</h3>${useBars({cpu:L.vcpu,mem:L.mem,disk:L.vm.length*VMDISK})}`:''}<div class="row"><button class="btn" data-a="health" data-id="${id}"${j?' disabled':''}>Health check</button><button class="btn dan" data-a="askDestroy" data-id="${id}">Remove sandbox</button></div></section>
    ${deadCard(id,sb)}
    ${LIVE?LIVE.health(id):`<section class="card">${P()?geeko('thumbs','<h2>Health checks</h2><span class="note">All green, have fun!</span>'):'<h2>Health checks</h2>'}${(id==='rancher'?['SSH on 3 instances','Rancher API','downstream clusters','SUSE Observability','Harbor','lab player']:['SSH','nested VMs','services','DNS','certificates',...(plOf(id)==='yes'?['lab player']:[])]).map(c=>`<div class="row sp"><span>${c}</span><span class="tag ok">green</span></div>`).join('')}</section>`}</div>`;
@@ -1167,7 +1180,7 @@ function tSandbox(id,L,st,j){const sb=st.sb;const other=sbOther(id),imgOK=other|
    ${sbVers(id).length>1?`<div class="row"><label for="sbver">Version</label><select class="in" id="sbver" data-c="sbVer" translate="no">${sbVers(id).map(x=>`<option value="${id}|${x.id}"${sbVer(id)===x?' selected':''}>${esc(x.v)}</option>`).join('')}</select></div>${other?`<p class="note" style="margin:0">${other.st==='tested'?'tested':'candidate, not tested yet'}</p>${Object.keys(st.img).some(r=>amiOk(id,other.v,r))?'':'<p class="note" style="margin:0">There is no image of this version yet. Everything is installed fresh, so the start takes longer.</p>'}`:''}`:''}
    <div class="radio"><label><input type="radio" name="life" value="temp" data-c="life"${S.comp.life!=='perm'?' checked':''}> Temporary · dead-man switch after <select class="in" id="ttl" data-c="ttl" style="min-height:36px">${[2,4,6,8,12,24].map(h=>`<option${(S.ttl||6)==h?' selected':''}>${h}</option>`).join('')}</select> h</label>
    <label><input type="radio" name="life" value="perm" data-c="life"${S.comp.life==='perm'?' checked':''}> ${isKvm(id)?'Permanent, no dead-man switch':`Permanent, no dead-man switch · about ${money(L.rate*24)} per day`}</label></div>
-   <button class="btn pri" data-a="start" data-id="${id}"${imgOK&&loggedIn()&&!j?'':' disabled'}>Start sandbox</button>${other&&!Object.keys(st.img).some(r=>amiOk(id,other.v,r))?'':`<p class="note">Starts from the images in ${locOf(id)}, then re-homing and a health check.</p>`}</section>
+   <button class="btn pri" data-a="start" data-id="${id}"${imgOK&&loggedIn()&&!j?'':' disabled'}>Start sandbox</button>${other&&!Object.keys(st.img).some(r=>amiOk(id,other.v,r))?'':`<p class="note">Starts from the images in ${locOf(id)}, then sets the new addresses and checks the lab.</p>`}</section>
    ${leftCard(id)}<section class="card"><h2>What you get</h2>${L.inst.map(i=>`<div class="row sp"><span>${i[0]}</span><span class="mono">${i[1]}</span></div>`).join('')}<span class="k">${costH(id)}</span></section>${NEEDS[id]?specCard(NEEDS[id]):''}</div>`}
 /* user names and passwords the lab made up; the console fetches them only when asked */
 function pwCard(id){const p=S.pw?.id===id?S.pw.l:null;if(labState(id).sb?.st!=='running')return '';
@@ -1523,7 +1536,7 @@ git diff --stat a6315d0 tmm/main -- tracks/ modules/ challenges.yml</pre>`:''}${
    <div class="row sp"><span class="k">${LIVE?C.at?`Last check at ${LIVE.when(C.at)}`:'Not checked yet':C.at!=null?`Last check at ${clockStr(C.at)}`:'Checked weekly'}</span><button class="btn sm" data-a="lcCheck" data-id="${id}"${(LIVE?S.cnt?.checking:run||!loggedIn())?' disabled':''}>Check now</button></div>
    <p class="sample" style="margin:0">Stage 1 content · Stage 2 flow · Stage 3 infrastructure · Stage 4 rework. From stage 3 on, the image check decides whether a new image is needed.</p></section></div>
   <div class="two"><section class="card"><h2>Sources</h2><div class="scroll"><table class="lcsrc"><thead><tr><th>Source</th><th>Pinned</th><th>Upstream</th></tr></thead><tbody>
-   ${C.src.map(x=>`<tr><td>${x[0]}<div class="k mono" translate="no" style="font-size:12px">${x[1]}</div></td><td class="mono">${x[2]}</td><td>${x[3]==null?(x[2]==='fork'?'<span class="tag wa">issue #434 open</span>':'<span class="tag ne">not checked</span>'):x[3]===x[2]?'<span class="tag ok">up to date</span>':`<span class="mono">${x[3]}</span>`}</td></tr>`).join('')}</tbody></table></div></section>
+   ${C.src.map(x=>`<tr><td>${x[0]}<div class="k mono" translate="no" style="font-size:12px">${x[1]}</div></td><td class="mono">${x[2]}</td><td>${x[3]==null?(x[2]==='fork'?'<span class="tag wa">not in a release yet</span>':'<span class="tag ne">not checked</span>'):x[3]===x[2]?'<span class="tag ok">up to date</span>':`<span class="mono">${x[3]}</span>`}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="card"><h2>Product support</h2><div class="scroll"><table><thead><tr><th>Product</th><th>End of maintenance</th><th>End of life</th></tr></thead><tbody>
    ${C.prod.map(p=>{const s_=prodState(p);return `<tr><td>${p[0]} ${mono(p[1])}<div><span class="tag ${s_[0]}">${s_[1]}</span></div></td><td class="mono">${p[2]}</td><td class="mono">${p[3]||'—'}</td></tr>`}).join('')}</tbody></table></div>
    <span class="note"><a href="https://www.suse.com/lifecycle" target="_blank" rel="noopener">SUSE lifecycle</a>, as of ${S.lcd||LCD}</span></section></div>
@@ -1857,40 +1870,85 @@ function vComposer(){const c=S.comp,f=fam(c.b),r=calc();
 
 /* ---------- fleet ---------- */
 /* seat: {id, st, p, by, step, err, job, end}; the console fills the same fields from its API */
+const FNAMES=['Ana','Ben','Chloé','Dana','Elif','Farid'];
 const FST={queued:['ne','queued'],provisioning:['wa','being built'],ready:['ok','ready'],unhealthy:['wa','checks are red'],failed:['ba','failed'],ended:['ne','ended'],removing:['wa','being removed'],stuck:['ba','not removed']};
 const flLive=s=>['provisioning','ready','unhealthy'].includes(s.st),flN=F=>F.seats_.filter(flLive).length;
+/* ---------- fleet: time, page for the participants, invitation, names ---------- */
+const flHas=s=>!!(s.by||s.cl),flBuild=F=>Math.ceil(F.seats/4)*({rancher:35,harvester:15,mlm:20}[F.lab]||20),flLead=F=>flBuild(F)+30;
+const flLocal=t=>{const d=new Date(t);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+const flOk=v=>{const t=Date.parse(v)-Date.now();return t>3e5&&t<30*864e5};
+const flDay=t=>flLocal(t).replace('T',' ');
+const flTomorrow=()=>{const d=new Date(Date.now()+864e5);d.setHours(9,0,0,0);return flLocal(d)};
+/* the invitation: what a participant needs, in the language of the page or in English */
+function flInvite(F,L){const en=S.invEn||LANG==='en',T=x=>en?x:tr(x),loc=en?'en-GB':docLang(LANG),o={weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'};
+  let when;const f=new Intl.DateTimeFormat(loc,o),e=new Date(F.eIso);try{when=F.sIso?f.formatRange(new Date(F.sIso),e):T('now, until {end}').replace('{end}',()=>f.format(e))}catch(x){when=(F.sIso?f.format(new Date(F.sIso))+' – ':'')+f.format(e)}
+  const p=F.portal,put=(k,v)=>T(k).replace(/\{\w+\}/,()=>v);
+  return [T('Hello,'),'',put('you are invited to a hands-on workshop: {title}',p.title||L.name),'',put('When: {when}',when),put('Address: {url}',p.url),put('Code: {code}',p.code),'',T('How it works:'),
+    ...['Open the address in a browser as soon as the workshop begins.','Enter the code, your name, your e-mail address and a PIN of your own.','You get a lab of your own with instructions. Everything runs in the browser, there is nothing to install.'].map((x,i)=>(i+1)+'. '+T(x)),'',
+    T('On another device, your e-mail address and the PIN bring you back to your lab.'),T('Your name and e-mail address are only used to assign your lab. They are deleted after the workshop, together with the labs.')].join('\n')}
+const FPT={planned:['ne','planned'],starting:['wa','being set up'],ready:['ok','ready'],failed:['ba','failed'],removing:['wa','being removed'],stuck:['ba','not removed']};
+function flPortal(F,L,gone){const p=F.portal;if(!p)return gone?'':`<section class="card"><h2>Page for the participants</h2><p class="note" style="margin:0">Everybody gets the same address and the same code, and there a lab of their own. The page runs on a small machine of its own.</p><div class="row"><button class="btn" data-a="fleetPorAdd">Add the page</button></div></section>`;
+  const c=(k,v)=>`<span>${k}</span><span class="row" style="gap:8px"><code translate="no" style="overflow-wrap:anywhere">${esc(v)}</code><button class="btn sm" data-a="copy" data-v="${esc(v)}" aria-label="Copy: ${k}">Copy</button></span>`,inv=p.url&&F.eIso?flInvite(F,L):'';
+  return `<section class="card fpo"><div class="row sp"><h2>Page for the participants</h2><span class="tag ${FPT[p.st][0]}">${FPT[p.st][1]}</span></div>
+   ${p.err?`<div class="banner ba"><div>${esc(p.err)}</div>${p.st==='failed'?'<div class="row"><button class="btn sm" data-a="fleetPorAdd">Try again</button></div>':''}</div>`:''}
+   ${gone?'':`<div class="kv">${p.url?c('Address',p.url):'<span>Address</span><span>known as soon as its machine runs</span>'}${c('Code',p.code)}<span>Labs given out</span><span>${p.claimed} of ${F.seats_.length}</span></div>
+   ${p.st==='ready'?`<div class="row"><button class="btn" data-a="${F.ppl?'fleetPplHide':'fleetPpl'}">${F.ppl?'Hide participants':'Show participants'}</button></div>`:''}
+   ${F.ppl?`<div class="ppl">${F.ppl.length?F.ppl.map(x=>`<div class="pwr"><b translate="no">${esc(x.name)} · ${esc(x.seat)}</b><span class="k" translate="no" style="overflow-wrap:anywhere">${esc(x.email)}</span></div>`).join('')+`<div class="row"><button class="btn sm" data-a="copy" data-v="${esc(F.ppl.map(x=>[x.seat,x.name,x.email].join('\t')).join('\n'))}">Copy all</button></div>`:'<p class="note" style="margin:0">Nobody has taken a lab yet.</p>'}<span class="note">Names and e-mail addresses are only asked for now. The console does not keep them, they are gone with the workshop.</span></div>`:''}`}</section>
+  ${inv&&!gone?`<section class="card fin"><div class="row sp"><h2>Invitation</h2>${LANG==='en'?'':`<div class="seg" role="group" aria-label="Language of the invitation"><button data-a="invLang" data-v="" aria-pressed="${!S.invEn}" translate="no">${LANGS.find(l=>l[0]===LANG)[1]}</button><button data-a="invLang" data-v="1" aria-pressed="${!!S.invEn}" translate="no">English</button></div>`}</div>
+   <textarea class="in" id="invt" readonly rows="19" style="font-family:inherit" translate="no" aria-label="Invitation">${esc(inv)}</textarea><div class="row"><button class="btn pri" data-a="copy" data-v="${esc(inv)}">Copy the invitation</button></div>
+   <span class="note">For a mail, a chat or a calendar entry of your own. The console sends nothing itself.</span></section>`:''}`}
+/* names of the seats under a domain of the user */
+function flNames(){const N=S.names||{},v=S.clv||{};
+  return `<section class="card fdo"><h2>Names and certificate</h2>${N.domain?`<div class="kv"><span>Domain</span><span class="mono">${esc(N.domain)}</span><span>Zone</span><span class="mono">${esc(N.zone||'')}</span>${N.until?`<span>Certificate until</span><span class="mono">${flDay(N.until)}</span>`:''}</div>${N.err?`<div class="banner ba">${esc(N.err)}</div>`:''}<span class="note">Every lab gets a name of its own and a certificate that browsers trust. Address and code of the page are known in advance.</span><div class="row"><button class="btn" data-a="namesOff">Without a domain</button></div>`
+   :S.clf==='names'?`<label class="note" for="clf-dom">Domain</label><input class="in" id="clf-dom" data-v="dom" value="${esc(v.dom||'')}" placeholder="labs.example.com" autocapitalize="none" autocomplete="off" spellcheck="false"><label class="note" for="clf-mail">E-mail address for Let's Encrypt (optional)</label><input class="in" id="clf-mail" data-v="mail" type="email" value="${esc(v.mail||'')}" autocomplete="off">
+    <span class="note">With Save you accept the terms of <a href="https://letsencrypt.org/repository/" target="_blank" rel="noopener">Let's Encrypt ↗</a>. The domain has to be in a public zone of Route 53 in your account.</span><div class="row"><button class="btn pri" data-a="namesOn">Save</button><button class="btn" data-a="namesNo">Cancel</button></div>`
+   :`<p class="note" style="margin:0">Without a domain the browsers of the participants warn about the certificate of the lab. With a domain of yours they do not.</p><div class="row"><button class="btn" data-a="namesAsk">Use a domain</button></div>`}</section>`}
 function vFleet(){const F=S.fleet,L=lab(F.lab);if(F.st)return vWorkshop(F,L);
-  const need=F.seats*L.vcpu,quota=quotaIn(S.loc),fit=LIVE||need<=quota&&imgReady(F.lab),okN=/^[a-z][a-z0-9-]{1,29}$/.test(F.name);
+  const need=F.seats*L.vcpu,quota=quotaIn(S.loc),fit=LIVE||need<=quota&&imgReady(F.lab),okN=/^[a-z][a-z0-9-]{1,29}$/.test(F.name),okT=!F.at||flOk(F.at);
   return header('Fleet')+(LIVE?'':planned('fleet'))+needLogin()+`<p class="note">Many seats of one lab for an event. Every participant gets a sandbox and a link of their own. AWS allows up to 20 seats per workshop.</p><div class="two">
   <section class="card">${art('fleet')}<h2>New workshop</h2>
    <label class="note" for="fname">Name</label><input class="in" id="fname" data-c="fname" value="${esc(F.name)}" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false">
    ${okN?'':'<div class="banner ba">Small letters, digits and hyphens, starting with a letter.</div>'}
    <label class="note" for="flab">Lab</label><select class="in" id="flab" data-c="flab">${Object.keys(LABS).map(id=>`<option value="${id}"${F.lab===id?' selected':''}>${LABS[id].name}</option>`).join('')}</select>
    <label class="note" for="seats">Seats: <b id="seatsv">${F.seats}</b> of max. 20</label><input type="range" id="seats" min="1" max="20" value="${F.seats}" data-c="seats" style="width:100%;min-height:44px;accent-color:#16623F">
+   <span class="note" id="fsl">Start</span><div class="seg" style="align-self:start" role="group" aria-labelledby="fsl"><button data-a="fleetNow" aria-pressed="${!F.at}">Now</button><button data-a="fleetLater" aria-pressed="${!!F.at}">At a given time</button></div>
+   ${F.at?`<input class="in" type="datetime-local" id="fat" data-c="fat" value="${esc(F.at)}" aria-label="Start">${okT?'':'<div class="banner ba">The start must be in the future, at most 30 days ahead.</div>'}`:''}
    <label class="note" for="fttl">Lifetime</label><select class="in" id="fttl" data-c="fttl">${[4,8,12,24,48,72].map(h=>`<option value="${h}"${F.ttl==h?' selected':''}>${h} h</option>`).join('')}</select>
-   <span class="note">All seats end together, counted from now. Four seats are built at a time, so start early enough.</span>
-   <button class="btn pri" data-a="askFleet"${loggedIn()&&fit&&okN?'':' disabled'}>Start workshop</button></section>
+   <span class="note">${F.at?'The hours count from the start. Building begins earlier by itself, and access opens at the start.':'All seats end together, counted from now. Four seats are built at a time, so start early enough.'}</span>
+   <span class="note" id="fpl">Page for the participants</span><div class="seg" style="align-self:start" role="group" aria-labelledby="fpl"><button data-a="fleetPor" data-v="1" aria-pressed="${!!F.por}">With page</button><button data-a="fleetPor" data-v="" aria-pressed="${!F.por}">Without</button></div>
+   ${F.por?`<label class="note" for="ftitle">Heading of the page</label><input class="in" id="ftitle" data-c="ftitle" value="${esc(F.title)}" placeholder="${esc(L.name)}" maxlength="80" autocomplete="off">`:''}
+   <span class="note">${F.por?'Everybody gets the same address and the same code, and there a lab of their own. The page runs on a small machine of its own.':'You hand out one link per seat yourself.'}</span>
+   <button class="btn pri" data-a="askFleet"${loggedIn()&&fit&&okN&&okT?'':' disabled'}>${F.at?'Plan workshop':'Start workshop'}</button></section>
   <section class="card"><h2>Preflight</h2>
    ${LIVE?LIVE.preflight():`<div class="row sp"><span>vCPU needed</span><b>${need} of ${quota}</b></div><div class="prog${need>quota?' w':''}"><i style="width:${Math.min(100,need/quota*100)}%"></i></div>
    ${need>quota?'<div class="banner ba">Over your vCPU quota in '+S.loc+'. Fewer seats, or ask AWS for more quota weeks ahead.</div>':'<div class="banner ok">Fits your quota in '+S.loc+' (sample: '+quotaIn(S.loc)+' vCPU).</div>'}`}
-   <div class="kv">${LIVE?'':`<span>Images in ${S.loc}</span><span>${imgReady(F.lab)?'ready':'need a build'}</span>`}<span>Building time</span><span>${dur(Math.ceil(F.seats/4)*({rancher:35,harvester:15,mlm:20}[F.lab]||20))}</span><span>Cost</span>${cst('AWS',money(L.rate*F.seats)+' / h',money(L.rate*F.seats*F.ttl)+' for '+F.ttl+' h')}</div>
-   <span class="note">rodeo-cli has a portal on which participants take a seat with a code. It is not connected to this console yet; until then you hand out the links.</span></section></div>`}
-function vWorkshop(F,L){const n=k=>F.seats_.filter(s=>s.st===k).length,un=F.seats_.filter(s=>!s.by).length,gone=F.st==='removing',ed=(S.clf||'').startsWith('seat:')?S.clf.slice(5):'';
-  const T={running:['wa','Provisioning'],paused:['ba','Paused'],ready:['ok','Ready'],removing:['wa','Being removed']}[F.st];
+   <div class="kv">${LIVE?'':`<span>Images in ${S.loc}</span><span>${imgReady(F.lab)?'ready':'need a build'}</span>`}<span>Building time</span><span>${dur(flBuild(F))}</span>${F.at&&okT?`<span>Building begins</span><span class="mono">${flDay(new Date(Date.parse(F.at)-flLead(F)*6e4))}</span>`:''}<span>Cost</span>${cst('AWS',money(L.rate*F.seats)+' / h',money(L.rate*F.seats*F.ttl)+' for '+F.ttl+' h')}</div>
+  </section>${flNames()}</div>`}
+function vWorkshop(F,L){const n=k=>F.seats_.filter(s=>s.st===k).length,un=F.seats_.filter(s=>!flHas(s)).length,gone=F.st==='removing',ed=(S.clf||'').startsWith('seat:')?S.clf.slice(5):'';
+  const T={planned:['ne','Planned'],running:['wa','Provisioning'],paused:['ba','Paused'],ready:['ok','Ready'],removing:['wa','Being removed']}[F.st];
   return header('Fleet')+(LIVE?'':planned('fleet'))+`<section class="card">${P()&&F.st==='ready'&&n('ready')===F.seats_.length?geeko('jump','<b>Every seat is ready.</b> Let them in!'):''}<div class="row sp"><h2>Workshop <span translate="no">${esc(F.name)}</span></h2><span class="tag ${T[0]}">${T[1]}</span></div>
    ${F.paused?`<div class="banner ba"><div><b>No further seats are started.</b> ${esc(F.paused)}</div><div class="row"><button class="btn sm" data-a="fleetGo">Go on</button></div></div>`:''}
-   <div class="kv"><span>Lab</span><span>${esc(L.name)}</span><span>Seats</span><span>${n('ready')} of ${F.seats_.length} ready</span><span>Claimed</span><span>${F.seats_.filter(s=>s.by).length}</span><span>Cost</span>${cst('AWS',money(L.rate*flN(F))+' / h')}<span>Ends at</span><span class="mono">${F.end!=null?flEnd(F.end):'–'}</span><span>Participants</span><span>${F.open?'<span class="tag ok">can get in</span>':'<span class="tag ne">cannot get in yet</span>'}</span></div>
-   ${gone?'':`<div class="row">${F.open?'<button class="btn" data-a="fleetClose">Close access</button>':'<button class="btn pri" data-a="fleetOpen">Open access</button>'}<button class="btn" data-a="${F.links?'fleetHide':'fleetLinks'}"${n('ready')+n('unhealthy')?'':' disabled'}>${F.links?'Hide links':'Show links'}</button></div>
+   <div class="kv"><span>Lab</span><span>${esc(L.name)}</span><span>Seats</span><span>${n('ready')} of ${F.seats_.length} ready</span><span>Claimed</span><span>${F.seats_.filter(flHas).length}</span>${F.sIso?`<span>Start</span><span class="mono">${flDay(F.sIso)}</span>`:''}${F.st==='planned'?`<span>Building begins</span><span class="mono">${flDay(F.bIso)}</span>`:''}<span>Cost</span>${cst('AWS',money(L.rate*flN(F)+(F.portal?.on?.03:0))+' / h')}<span>Ends at</span><span class="mono">${F.sIso&&F.eIso?flDay(F.eIso):F.end!=null?flEnd(F.end):'–'}</span><span>Participants</span><span>${F.open?'<span class="tag ok">can get in</span>':'<span class="tag ne">cannot get in yet</span>'}</span></div>
+   ${F.st==='planned'?`<div class="banner wa"><div>When building begins, the console has to run and you have to be logged in. If not, it begins as soon as both is the case.</div></div><div class="row">${S.clf==='ftime'?`<input class="in" type="datetime-local" id="clf-at" data-v="at" value="${esc(S.clv?.at||'')}" aria-label="Start" style="flex:1;min-width:190px"><button class="btn sm pri" data-a="fleetMove">Save</button><button class="btn sm" data-a="fleetMoveNo">Cancel</button>`:`<button class="btn" data-a="fleetTime">Change the time</button>${LIVE?'':'<button class="btn" data-a="fleetSkip">Skip the waiting (simulator)</button>'}`}</div>`:''}
+   ${gone||F.st==='planned'?'':`<div class="row">${F.open?'<button class="btn" data-a="fleetClose">Close access</button>':'<button class="btn pri" data-a="fleetOpen">Open access</button>'}<button class="btn" data-a="${F.links?'fleetHide':'fleetLinks'}"${n('ready')+n('unhealthy')?'':' disabled'}>${F.links?'Hide links':'Show links'}</button></div>
    <div class="row"><span class="note">Extend all seats</span><div class="seg" role="group" aria-label="Extend">${[1,2,4,8].map(h=>`<button data-a="fleetExt" data-h="${h}">+${h} h</button>`).join('')}</div></div>
-   <span class="note">Open access opens only the lab player for everyone, not SSH. Before that only your own address gets in.</span>
-   <div class="row">${un&&un<F.seats_.length?`<button class="btn" data-a="askUnclaimed">Remove unclaimed seats</button>`:''}<button class="btn dan" data-a="askFleetDestroy">Remove workshop</button></div>`}</section>
-  ${F.links&&!gone?`<section class="card"><div class="row sp"><h2>Links for the participants</h2><button class="btn sm" data-a="copy" data-v="${esc(F.links.map(x=>[x.seat,F.seats_.find(s=>s.id===x.seat)?.by||'',x.url||''].join('\t')).join('\n'))}">Copy all</button></div>
+   <span class="note">Open access opens only the lab player for everyone, not SSH. Before that only your own address gets in.</span>`}
+   ${gone?'':`<div class="row">${un&&un<F.seats_.length&&F.st!=='planned'?`<button class="btn" data-a="askUnclaimed">Remove unclaimed seats</button>`:''}<button class="btn dan" data-a="askFleetDestroy">Remove workshop</button></div>`}</section>
+  ${flPortal(F,L,gone)}${F.links&&!gone?`<section class="card"><div class="row sp"><h2>Links for the participants</h2><button class="btn sm" data-a="copy" data-v="${esc(F.links.map(x=>[x.seat,F.seats_.find(s=>s.id===x.seat)?.by||'',x.url||''].join('\t')).join('\n'))}">Copy all</button></div>
    <p class="note" style="margin:0">Whoever has a link gets into that seat. Give everyone only their own.</p>${F.links.map(x=>`<div class="pwr"><b translate="no">${esc(x.seat)}${(b=>b?' · '+esc(b):'')(F.seats_.find(s=>s.id===x.seat)?.by)}</b><div class="row sp">${x.url?`<code translate="no" style="overflow-wrap:anywhere">${esc(x.url)}</code><button class="btn sm" data-a="copy" data-v="${esc(x.url)}" aria-label="Copy the link: ${esc(x.seat)}">Copy</button>`:'<span class="k">no link yet</span>'}</div></div>`).join('')}</section>`:''}
   <section class="card"><h2>Seats</h2><div class="scroll"><table class="mc flt"><thead><tr><th>Seat</th><th>State</th><th>Claimed by</th><th>Action</th></tr></thead><tbody>${F.seats_.map(s=>`<tr><td class="mono">${s.id}</td>
    <td><span class="tag ${FST[s.st][0]}">${FST[s.st][1]}</span>${s.st==='provisioning'?`<div class="prog w" style="min-width:90px;margin-top:6px"><i style="width:${s.p}%"></i></div>${s.step?`<div class="usub">${esc(s.step)}</div>`:''}`:''}${s.err?`<div class="usub">${esc(s.err)}</div>`:''}</td>
    <td>${ed===s.id?`<div class="row"><input class="in" id="clf-by" data-v="by" maxlength="80" autocomplete="off" aria-label="Claimed by" value="${esc(S.clv?.by||'')}" style="min-width:130px;flex:1"><button class="btn sm pri" data-a="seatSave" data-k="${s.id}">Save</button></div>`:`<button class="lnk" data-a="seatEdit" data-k="${s.id}" aria-label="Claimed by: ${s.id}">${s.by?`<span translate="no">${esc(s.by)}</span>`:'Enter a name'}</button>`}</td>
-   <td><div class="row">${gone?'':`${['failed','ended'].includes(s.st)?`<button class="btn sm" data-a="seatRetry" data-k="${s.id}">Build again</button>`:''}${s.st==='unhealthy'?`<button class="btn sm" data-a="seatCheck" data-k="${s.id}">Check</button>`:''}${s.job?`<button class="lnk" data-a="openJob" data-id="${s.job}">Show log</button>`:''}${s.st==='removing'?'':`<button class="lnk" data-a="askSeat" data-k="${s.id}" aria-label="Remove: ${s.id}">Remove</button>`}`}</div></td></tr>`).join('')}</tbody></table></div><span class="note">Names stay on the computer of the console and are deleted with the workshop.</span></section>`}
+   <td><div class="row">${gone?'':`${['failed','ended'].includes(s.st)?`<button class="btn sm" data-a="seatRetry" data-k="${s.id}">Build again</button>`:''}${s.st==='unhealthy'?`<button class="btn sm" data-a="seatCheck" data-k="${s.id}">Check</button>`:''}${s.job?`<button class="lnk" data-a="openJob" data-id="${s.job}">Show log</button>`:''}${s.st==='removing'?'':`<button class="lnk" data-a="askSeat" data-k="${s.id}" aria-label="Remove: ${s.id}">Remove</button>`}`}</div></td></tr>`).join('')}</tbody></table></div><span class="note">Names you enter stay on the computer of the console and are deleted with the workshop. Names from the page for the participants are only shown.</span></section>`}
 const flEnd=m=>clockStr(m)+(m-S.clock>1440?' +'+Math.floor((m-S.clock)/1440)+' d':'');
+
+/* ---------- status and roadmap: the data is in features.js ---------- */
+const RLV={real:['ok','works on real AWS','real AWS'],sim:['wa','built, tested in simulation only','simulated'],planned:['ne','planned','planned']};
+function vStatus(){const R=ROAD||{groups:[],next:[]},all=R.groups.flatMap(g=>g[1]),n=k=>all.filter(i=>i[0]===k).length;
+  return header('Status &amp; roadmap')+`<p class="note">What works today, what has only been tested in simulation, and what comes next. This page changes with every test.${LIVE?'':' <b>The states on this page are real, not sample data.</b>'}</p>
+  <section class="card rmx"><div class="rbar" aria-hidden="true">${Object.keys(RLV).map(k=>`<i class="r-${k}" style="flex:${n(k)}"></i>`).join('')}</div><div class="rleg">${Object.keys(RLV).map(k=>`<span><i class="r-${k}" aria-hidden="true"></i><b>${n(k)}</b> <span>${RLV[k][1]}</span></span>`).join('')}</div><span class="note"><span>As of</span> <span class="mono">${esc(R.updated||'')}</span></span></section>
+  <div class="rgrid">${R.groups.map(([g,it])=>`<section class="card"><h2>${esc(g)}</h2><ul class="rls">${it.map(([l,t,at,d])=>`<li><div class="row sp"><b>${esc(t)}</b><span class="tag ${RLV[l][0]}">${RLV[l][2]}</span></div>${at||d?`<span class="k">${at?`<span class="mono">${esc(at)}</span>${d?' · ':''}`:''}${d?`<span>${esc(d)}</span>`:''}</span>`:''}</li>`).join('')}</ul></section>`).join('')}</div>
+  <section class="card"><h2>What comes next</h2><ol class="rnx">${R.next.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`}
 
 /* ---------- jobs, system ---------- */
 function vJobs(){const j=S.jobs.find(x=>x.id===S.jobView)||S.jobs[0];
@@ -1925,7 +1983,7 @@ function vSystem(){const m=MODES.find(x=>x[0]===S.mode),R=sysRows(),chk=activeJo
    :found?`<div class="row sp"><b class="uok">✓ Everything is up to date</b><span class="k">Checked at ${R.at}</span></div><button class="btn" data-a="update">Check again</button>`
    :'<button class="btn" data-a="update">Check for updates</button>'}</div>${R.miss?.length?`<div class="banner wa">Could not be asked: ${R.miss.map(esc).join(', ')}</div>`:''}
   <span class="note">An update also installs what the new versions need in addition. If the console did not start with them, it goes back to the old ones.</span>`;
-  return header('System')+`<div class="two"><section class="card"><h2>Dependencies</h2>${table}
+  return header('System')+`<div class="two wide"><section class="card"><h2>Dependencies</h2>${table}
   <span class="note">${found&&!LIVE?`Newest tool versions as of ${UPD_AS}. The real console looks them up live; here nothing is installed.<br>`:''}<span>Git logo by Jason Long, CC BY 3.0. All logos are trademarks of their owners.</span></span>
   ${LIVE?'</section>':`<h3 class="aidh">For the assistant <span class="soon">planned</span></h3><div class="scroll deps"><table><thead><tr><th>Tool</th><th>Version</th><th>State</th></tr></thead><tbody>
   ${AIDEPS().map(d=>`<tr><td><span class="dep"><i><img src="assets/${d[0]}.svg" alt=""></i><span>${d[1]}<span class="usub aiw">${d[3]}</span></span></span></td><td><span class="mono">${d[2]}</span></td><td>${{ok:'<span class="tag ok">ok</span>',reach:'<span class="tag ok">reachable</span>',idle:'<span class="tag ne">not in use</span>',opt:'<span class="tag ne">optional</span>',nogpu:'<span class="tag wa">no graphics card</span>'}[d[4]]}</td></tr>`).join('')}</tbody></table></div>
@@ -2082,7 +2140,7 @@ let down=false;
 const route=()=>{const r=location.hash.slice(1)||'overview';return r==='session'?'logins':r};
 if(LIVE)document.querySelectorAll('.simonly').forEach(e=>e.remove()); // the real console shows no samples
 function render(){const r=route();if(S.su&&r!=='setup')suLeave();document.body.classList.toggle('playful',S.look==='playful');document.body.classList.toggle('technical',X());side();
-  let v;if(r==='logins')v=vLogins();else if(r==='setup')v=vSetup();else if(r==='composer')v=vComposer();else if(r==='fleet')v=vFleet();else if(r==='jobs')v=vJobs();else if(r==='system')v=vSystem();else if(r==='assistant')v=vAssist();else if(r==='scenarios')v=vScen();else if(r==='builder')v=vBuilder();else if(r.startsWith('builder-'))v=tbT(r.slice(8))?vTrack(tbT(r.slice(8))):vBuilder();else if(r.startsWith('plan-'))v=vPlan(r.slice(5));else if(r.startsWith('lab-'))v=vLab(r.slice(4));else v=vOverview();
+  let v;if(r==='logins')v=vLogins();else if(r==='setup')v=vSetup();else if(r==='composer')v=vComposer();else if(r==='fleet')v=vFleet();else if(r==='jobs')v=vJobs();else if(r==='system')v=vSystem();else if(r==='status')v=vStatus();else if(r==='assistant')v=vAssist();else if(r==='scenarios')v=vScen();else if(r==='builder')v=vBuilder();else if(r.startsWith('builder-'))v=tbT(r.slice(8))?vTrack(tbT(r.slice(8))):vBuilder();else if(r.startsWith('plan-'))v=vPlan(r.slice(5));else if(r.startsWith('lab-'))v=vLab(r.slice(4));else v=vOverview();
   const ox=document.querySelector('.tabs')?.scrollLeft||0,tk=r+S.tab,keep=viewKeep(),at=render.tk===tk&&scrollY>0?spot():null,V=$('view');if(LIVE)v=LIVE.page(r,v);if(at)V.style.minHeight=V.offsetHeight+'px';pvStay();drawing=true;try{V.innerHTML=v}finally{drawing=false}trTree(V);mcRoles();artPlace();viewBack(keep,render.tk===tk);const tb=document.querySelector('.tabs'),sel=tb?.querySelector('[aria-selected=true]');if(tb&&sel){if(tb.scrollWidth>tb.clientWidth)tb.scrollLeft=render.tk===tk?ox:Math.max(0,sel.offsetLeft-tb.offsetLeft-16);const more=()=>{tb.classList.toggle('ml',tb.scrollLeft>4);tb.classList.toggle('mr',tb.scrollLeft+tb.clientWidth<tb.scrollWidth-4)};more();tb.addEventListener('scroll',more,{passive:true})}render.tk=tk;pvPlace();if(at){trTree(V);V.style.minHeight='';toSpot(at)}modal();modeSync();dockRender();cAfter()}
 function mcRoles(){for(const t of document.querySelectorAll('#view .mc')){t.setAttribute('role','table');for(const [s,x] of [['thead,tbody','rowgroup'],['tr','row'],['th','columnheader'],['td','cell']])t.querySelectorAll(s).forEach(e=>e.setAttribute('role',x))}}
 /* The page is drawn again every second. What the reader looks at must stay where it is: it is found again by its place in the page,
@@ -2114,7 +2172,7 @@ function viewBack(k,same){const V=$('view'),q=s=>[...V.querySelectorAll(s)];
 function updStart(l){if(!l.length||labBusy()||activeJob('system'))return;job('system','update','Install updates',l.map(x=>[x[1],.08]),{items:l.map(x=>x[0])})}
 function modal(){const M=S.modal;if(!M){$('modal').innerHTML='';return}
   if($('mconfirm'))return;
-  $('modal').innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card"><h2 id="mt">${esc(M.title)}</h2><p style="margin:0">${esc(M.text)}</p>${M.note?`<div class="banner wa">${esc(M.note)}</div>`:''}
+  $('modal').innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card"${M.danger?' data-dot="ba"':''}><h2 id="mt">${esc(M.title)}</h2><p style="margin:0">${esc(M.text)}</p>${M.note?`<div class="banner wa">${esc(M.note)}</div>`:''}
   <label class="note" for="mconfirm">Type <b class="mono">${esc(M.word)}</b> to confirm</label><input class="in" id="mconfirm" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
   <div class="row"><button class="btn" style="flex:1" data-a="mclose">Cancel</button><button class="btn ${M.danger?'dan':'pri'}" style="flex:1" id="mok" data-a="mok" disabled>${esc(M.ok)}</button></div></div></div>`;
   $('mconfirm').focus()}
@@ -2132,7 +2190,7 @@ const A={
   buddy:()=>{buddyTip();return false},
   intro:()=>{showIntro();return false},
   pick:d=>{if(PK.on===d.k)pickClose();else pickOpen(d.k);return false},pickSet:d=>{PICKS[d.k].set(d.v);pickClose(1)},
-  about:()=>{showAbout();return false},aboutReal:()=>{showAbout();$('real')?.scrollIntoView();return false},aboutClose:()=>{closeAbout();return false},aboutIntro:()=>{closeAbout();showIntro();return false},
+  about:()=>{showAbout();return false},aboutReal:()=>{showAbout();$('real')?.scrollIntoView();return false},aboutClose:()=>{closeAbout();return false},aboutStatus:()=>{closeAbout()},aboutIntro:()=>{closeAbout();showIntro();return false},
   introClose:()=>{closeIntro();return false},
   pvMax:()=>{pvToggle(!PV.max)},
   pvTab:d=>{PV.hold=true;pvView(d.v)},
@@ -2252,18 +2310,27 @@ const A={
     const L={id,name,prov:r.where,loc:r.where==='KVM'?'':clLoc(r.where),mem:r.mem,ini:'C',sub:'custom · '+r.vm.length+' VMs · '+r.t[0],rate:r.rate,vcpu:r.cpu,roles:['lab host'],inst:[['lab host',r.t[0],(r.where==='KVM'?'192.168.122.':'172.31.0.')+(40+n)]],uis:[['Lab player','https://<ip>:8443/']],creds:['SCC registration code'],img:{'lab host':'OK'},sb:{st:'starting',perm:c.life==='perm',ttl:6},cred:{'SCC registration code':1},scen:[],steps:[],comp:JSON.parse(JSON.stringify(c)),vm:r.vm};S.custom.push(L);
     const steps=[...(r.where==='KVM'?[]:[['launch lab host',2]]),['lab-in-a-box',4],['create '+r.vm.length+' VMs',6],['install blocks',Math.max(6,r.startMin-20)],['health check',3]];
     job(id,'start','Start custom lab',steps,{loc:L.loc});S.tab='sandbox';location.hash='lab-'+id;toast('Starting '+name);return false},
-  askFleet:()=>{const F=S.fleet;ask({title:'Start the workshop?',text:F.seats+' seats of '+lab(F.lab).name+' for '+F.ttl+' h, about '+money(lab(F.lab).rate*F.seats*F.ttl)+' in total.',word:F.name,ok:'Start workshop',act:'doFleet'})},
-  doFleet:()=>{const F=S.fleet;F.st='running';F.open=0;F.links=null;F.end=S.clock+F.ttl*60;F.seats_=Array.from({length:F.seats},(_,i)=>({id:'student-'+String(i+1).padStart(2,'0'),st:'queued',p:0,by:'',bad:F.seats>3&&i===2}))},
+  askFleet:()=>{const F=S.fleet;ask({title:F.at?'Plan workshop':'Start the workshop?',text:tr(F.seats+' seats of '+lab(F.lab).name+' for '+F.ttl+' h, about '+money(lab(F.lab).rate*F.seats*F.ttl)+' in total.')+(F.at?' '+tr('Start')+': '+flDay(F.at):''),word:F.name,ok:F.at?'Plan workshop':'Start workshop',act:'doFleet'})},
+  doFleet:()=>{const F=S.fleet,t0=F.at?Date.parse(F.at):Date.now(),m=S.clock+(t0-Date.now())/6e4,D=S.names?.domain;F.st=F.at?'planned':'running';F.open=0;F.links=null;F.ppl=null;F.begun=0;F.end=m+F.ttl*60;F.sMin=F.at?m:null;F.bMin=m-flLead(F);F.sIso=F.at?new Date(t0).toISOString():null;F.bIso=new Date(t0-flLead(F)*6e4).toISOString();F.eIso=new Date(t0+F.ttl*36e5).toISOString();
+    F.portal=F.por?{st:F.at&&D?'planned':'starting',url:D?'https://portal-k7q2mx4b.'+D+'/':'',code:'RODEO-SAMPLE23-'+flLocal(t0).slice(0,10).replace(/-/g,''),title:F.title.trim()||lab(F.lab).name,claimed:0}:null;F.seats_=Array.from({length:F.seats},(_,i)=>({id:'student-'+String(i+1).padStart(2,'0'),st:'queued',p:0,by:'',bad:F.seats>3&&i===2}))},
   fleetOpen:()=>{S.fleet.open=1;toast('The lab players are open for everyone')},fleetClose:()=>{S.fleet.open=0;toast('The lab players are closed again')},fleetGo:()=>{},
   fleetLinks:()=>{const F=S.fleet;F.links=F.seats_.filter(s=>s.st==='ready'||s.st==='unhealthy').map((s,i)=>({seat:s.id,url:'https://203-0-113-'+(20+i)+'.sslip.io/enter?t=sample-'+s.id.slice(-2)}))},fleetHide:()=>{S.fleet.links=null},
-  fleetExt:d=>{S.fleet.end+=d.h*60;toast('Extended by '+d.h+' h')},
+  fleetExt:d=>{const F=S.fleet;F.end+=d.h*60;if(F.eIso)F.eIso=new Date(Date.parse(F.eIso)+d.h*36e5).toISOString();toast('Extended by '+d.h+' h')},
+  fleetNow:()=>{S.fleet.at=''},fleetLater:()=>{S.fleet.at=S.fleet.at||flTomorrow()},fleetPor:d=>{S.fleet.por=d.v?1:0},invLang:d=>{S.invEn=d.v?1:0},
+  fleetPorAdd:()=>{const F=S.fleet,D=S.names?.domain;F.portal={st:'starting',url:D?'https://portal-k7q2mx4b.'+D+'/':'',code:'RODEO-SAMPLE23-'+flLocal(Date.now()).slice(0,10).replace(/-/g,''),title:lab(F.lab).name,claimed:0}},
+  fleetTime:()=>{S.clf='ftime';S.clv={at:flLocal(S.fleet.sIso)}},fleetMoveNo:()=>{S.clf=null;S.clv={}},
+  fleetMove:()=>{const F=S.fleet,v=S.clv.at;if(!flOk(v)){toast('The start must be in the future, at most 30 days ahead.');return}const d=(Date.parse(v)-Date.parse(F.sIso))/6e4;F.sMin+=d;F.bMin+=d;F.end+=d;for(const k of ['sIso','bIso','eIso'])F[k]=new Date(Date.parse(F[k])+d*6e4).toISOString();S.clf=null;S.clv={};toast('The workshop has a new time. Address and code stay the same.')},
+  fleetSkip:()=>{const F=S.fleet,d=F.bMin-S.clock;F.bMin-=d;F.sMin-=d;F.end-=d},
+  fleetPpl:()=>{const F=S.fleet;F.ppl=F.seats_.filter(s=>s.cl).map(s=>({seat:s.id,name:s.by,email:s.by.toLowerCase().replace('é','e')+'@example.com'}))},fleetPplHide:()=>{S.fleet.ppl=null},
+  namesAsk:()=>{S.clf='names';S.clv={};setTimeout(()=>$('clf-dom')?.focus(),60)},namesNo:()=>{S.clf=null;S.clv={}},namesOff:()=>{S.names=null},
+  namesOn:()=>{const d=(S.clv.dom||'').trim().toLowerCase();if(!/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(d)){toast('This is not a domain, for example labs.example.com.');return}S.names={domain:d,zone:d.split('.').slice(-2).join('.'),until:new Date(Date.now()+89*864e5).toISOString()};S.clf=null;S.clv={}},
   seatEdit:d=>{S.clf='seat:'+d.k;S.clv={by:S.fleet.seats_.find(s=>s.id===d.k)?.by||''};setTimeout(()=>$('clf-by')?.focus(),60)},
   seatSave:d=>{const s=S.fleet.seats_.find(x=>x.id===d.k);if(s)s.by=(S.clv.by||'').trim();S.clf=null;S.clv={}},
   seatRetry:d=>{const s=S.fleet.seats_.find(x=>x.id===d.k);if(s){s.st='queued';s.err='';s.p=0;S.fleet.st='running'}},seatCheck:()=>{},
   askSeat:d=>ask({title:'Remove this seat?',text:'Its sandbox is deleted with everything the participant did in it.',word:d.k,ok:'Remove seat',danger:1,act:'doSeat',k:d.k}),
   doSeat:M=>{const s=S.fleet.seats_.find(x=>x.id===M.k);if(s){s.p=s.st==='queued'||s.st==='failed'?1:100;s.st='removing'}},
   askUnclaimed:()=>ask({title:'Remove unclaimed seats?',text:'Removes every seat without a name.',word:S.fleet.name,ok:'Remove unclaimed seats',danger:1,act:'doUnclaimed'}),
-  doUnclaimed:()=>{S.fleet.seats_.forEach(s=>{if(!s.by){s.st='removing';s.p=100}})},
+  doUnclaimed:()=>{S.fleet.seats_.forEach(s=>{if(!flHas(s)){s.st='removing';s.p=100}})},
   askFleetDestroy:()=>ask({title:'Remove the workshop?',text:'Removes every seat with everything the participants did.',word:S.fleet.name,ok:'Remove workshop',danger:1,act:'doFleetDestroy'}),
   doFleetDestroy:()=>{const F=S.fleet;F.st='removing';F.links=null;F.seats_.forEach(s=>{s.st='removing';s.p=100})},
   update:()=>{job('system','check','Check for updates',[['git fetch',.08],['ask for the newest versions',.08]])},
@@ -2279,7 +2346,7 @@ const tbNow=()=>tbT(route().slice(8)),tbCur=()=>{const t=tbNow();return t&&[t,t.
 const clrSet=k=>v=>{(S.clr||(S.clr={}))[k]=v},C={trkLab:v=>{const t=tbNow();if(t&&t.lab!==v){t.lab=v;t.res=null;tbTouch(t)}},trkMode:v=>{const t=tbNow();if(t&&t.k!==v){t.k=v;t.res=null;tbTouch(t)}},tbwLab:v=>{const f=TB().f;f.lab=v;f.idea='';f.ch=0},tbwIdea:v=>{TB().f.idea=v},tbwCh:v=>{TB().f.ch=+v},tbwUrl:v=>{TB().f.url=v.trim()},tbwName:v=>{TB().f.name=v},tbName:v=>{const t=tbNow();if(t&&v.trim())t.name=v.trim()},tbLab:v=>{const t=tbNow();if(t&&v&&t.lab!==v){t.lab=v;t.play=null;tbTouch(t)}},
   tbTi:tbSet('t'),tbMi:v=>tbSet('min')(Math.max(1,Math.min(240,Math.round(+v)||10))),tbB:tbSet('b'),tbK:tbSet('k'),tbLib:v=>{const t=tbNow();if(!t||!v)return;const [k,a,n]=v.split('|');if(k==='o')t.ch.push({t:tbOrig(a)[+n],min:15,b:'',k:'',up:lab(a).name});else{const s=SCEN.find(s=>s[0]===a);t.ch.push(tbCh(t.lab,tr(a),tr(s[7])))}TB().c[t.id]=t.ch.length-1;tbTouch(t);toast('Chapter added')},
   suLab:v=>{const l=S.su.labs,i=l.indexOf(v);i<0?l.push(v):l.splice(i,1);LIVE?.setup({labs:l})},tbPs:v=>{const [l,t]=v.split('|');TB().sel[l]=t?[t,0]:null},tbPc:v=>{const [l,i]=v.split('|');TB().sel[l]=[TB().sel[l][0],+i]},where:v=>{S.comp.where=v},deadh:v=>{S.deadh=+v},failn:v=>{S.failNext=v},clrGCP:clrSet('GCP'),clrAzure:clrSet('Azure'),clWay:v=>{S.clv.way=v},tkSel:v=>{const [k,i]=v.split('|'),s=S.tk.sel;s[k]=s[k]===i?null:i},vkeep:v=>{if(v==='enc'){S.clf='enc';S.clv={};return}if(S.clf==='enc')S.clf=null;S.vkeep=v;toast('Setting saved')},look:v=>{S.look=v;store.set('suse-labs-sim-look',v)},budAmt:v=>{bud().amt=Math.max(10,Math.round(+v)||100);toast('Budget alarm saved')},sbVer:v=>{S.sbv=v},budWarn:v=>{bud().warn=+v;toast('Budget alarm saved')},speed:v=>S.speed=+v,provider:v=>S.provider=v,loc:v=>switchLoc(v),ttl:v=>S.ttl=+v,life:v=>S.comp.life=v,clife:v=>S.comp.life=v,agents:v=>S.comp.agents=+v,n:v=>S.comp.n=+v,size:v=>S.comp.size=+v,res:v=>S.comp.res=v,
-  fname:v=>S.fleet.name=v.trim(),flab:v=>S.fleet.lab=v,seats:v=>S.fleet.seats=+v,fttl:v=>S.fleet.ttl=+v,mode:v=>S.mode=v};
+  fname:v=>S.fleet.name=v.trim(),flab:v=>S.fleet.lab=v,seats:v=>S.fleet.seats=+v,fttl:v=>S.fleet.ttl=+v,fat:v=>S.fleet.at=v||flTomorrow(),ftitle:v=>S.fleet.title=v,mode:v=>S.mode=v};
 /* the menu of the phone closes with every choice, also with the page that is open already (then the address does not change), and it is closed when somebody comes back to the app */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)$('app').classList.remove('open')});
 document.addEventListener('click',e=>{if(e.target.closest('#side a')||!e.target.closest('#side')&&!e.target.closest('[data-a=menu]'))$('app').classList.remove('open');const el=e.target.closest('[data-a]');if(!el)return;const fn=A[el.dataset.a];if(!fn)return;GT.x=e.clientX||innerWidth/2;GT.y=e.clientY||innerHeight/2;if(el.dataset.a==='gate'&&(e.ctrlKey||e.metaKey||e.shiftKey))return;
@@ -2414,7 +2481,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2026-12-28l',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2026-12-30a',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
@@ -2451,7 +2518,7 @@ function showAbout(){const T=ABOUT[LANG]||ABOUT.en;let o=$('about');const first=
     <div class="kv"><span>${T.ver}</span><span>${APPVER?`<span class="mono">${APPVER}</span>`:HUB?`<span class="mono">${HUB.version}</span> · ${HUB.date}`:T.verv}</span><span>${T.build}</span><span class="mono">${SIMBUILD}</span></div>
     <p class="abs">${T.vern}</p>
     <h3>${T.repos}</h3><div class="kv">${REPOS.map(r=>`<span class="mono">${r[1]}</span><span class="mono">${rv(r)}</span>`).join('')}</div>
-    <h3>${T.what_h}</h3><p>${T.what}</p>${LIVE?'':`<h3 id="real">${T.real_h}</h3><dl class="real">${T.real.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`}<h3>${T.prep_h}</h3><p>${T.prep}</p><p class="abs">${T.prepn} <a href="${DOCS}" target="_blank" rel="noopener">${T.prepl} ↗</a></p><h3>${T.based_h}</h3><p>${T.based}</p>
+    <h3>${T.what_h}</h3><p>${T.what}</p>${LIVE?'':`<h3 id="real">${T.real_h}</h3><dl class="real">${T.real.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl><p><a href="#status" data-a="aboutStatus">${tr('Status & roadmap').replace('&','&amp;')}</a></p>`}<h3>${T.prep_h}</h3><p>${T.prep}</p><p class="abs">${T.prepn} <a href="${DOCS}" target="_blank" rel="noopener">${T.prepl} ↗</a></p><h3>${T.based_h}</h3><p>${T.based}</p>
     <h3>${T.legal_h}</h3><ul class="abl abs">${T.legal.filter((x,i)=>!LIVE||i!==1).map(x=>`<li>${x}</li>`).join('')}<li>${T.legal_lf} <a href="assets/THIRD-PARTY.txt" target="_blank" rel="noopener">${T.legal_src} ↗</a></li></ul>
     <h3>${T.priv_h}</h3><p class="abs">${T.priv}</p><h3>${T.fb_h}</h3><p>${T.fb}</p><p><a class="btn" href="${FEEDBACK}" target="_blank" rel="noopener">${T.fbl} ↗</a></p><p class="abs">${T.fbn}</p></div>
    <div class="ifoot"><small></small><div class="ibtn"><button class="btn" data-a="aboutIntro">${T.intro}</button><button class="btn pri" data-a="aboutClose">${T.close}</button></div></div></div>`;
@@ -2464,15 +2531,15 @@ function closeIntro(){$('intro')?.remove();store.set('suse-labs-sim-intro','1')}
 const FTS={fleet:'fleet',assistant:'assistant',logins:'logins',setup:'setup',composer:'composer',system:'budget','plan-edge':'edge',builder:'builder'};
 const ftOf=()=>TSTEPS[TR.i][6]||FTS[TSTEPS[TR.i][0]];
 const TSTEPS=[['overview',null,'.grid.tot','wave'],['setup',null,'.suw>.card','laptop',1],['system',null,'.card:has([name=mode])','amazed',1,,'desktop'],['logins',null,'.two>.card','thinking'],['logins',null,'.card:has(.tkb)','thumbs',1],['lab-rancher','images','.two>.card','coffee'],['lab-rancher','sandbox','.two>.card','laptop'],['lab-harvester','access','.pvcard','amazed'],['lab-harvester','sandbox','.dead','thinking'],['jobs',null,'.log','coffee'],
-  ['fleet',null,'.two>.card','jump',1,'plan'],['fleet',null,'.card:has(.flt)','laptop',1,'seats'],['fleet',null,'.card:has(.pwr)','amazed',1,'links'],
-  ['system',null,'.card:has(.updbox)','thumbs'],['system',null,'.card.cnt','amazed',1,,'content'],['system',null,'.card:has(.bkv)','thinking',1],['plan-edge',null,'.spec','laptop',1],['composer',null,'.opt.bun','thinking',1],['builder',null,'.tbdoc','amazed',1],['assistant',null,'.chwrap>.card','amazed',1],['assistant',null,'@.chatb','jump',1]];
+  ['fleet',null,'.two>.card','jump',1,'plan'],['fleet',null,'.card:has(.flt)','laptop',1,'seats'],['fleet',null,'.card:has(#invt)','amazed',1,'links'],
+  ['system',null,'.card:has(.updbox)','thumbs'],['system',null,'.card.cnt','amazed',1,,'content'],['system',null,'.card:has(.bkv)','thinking',1],['plan-edge',null,'.spec','laptop',1],['composer',null,'.opt.bun','thinking',1],['builder',null,'.tbdoc','amazed',1],['assistant',null,'.chwrap>.card','amazed',1],['assistant',null,'@.chatb','jump',1],['status',null,'.rmx','thumbs']];
 const TOUR=SIM_PICK('tour');
 const TR={on:false,i:0,t:null};
 /* the tour brings a workshop of its own to these steps; the user's one comes back unchanged */
 function tourFleet(k){if(!k){if(TR.fl){S.fleet=TR.fl;TR.fl=null}return}
   TR.fl=TR.fl||S.fleet;const L='https://203-0-113-',N=['Ana','Ben','Chloé'],F={...fresh().fleet,demo:1};S.fleet=F;if(k==='plan')return;
   Object.assign(F,{st:'running',open:k==='links'?1:0,end:S.clock+400,seats_:Array.from({length:8},(_,i)=>({id:'student-0'+(i+1),p:[100,100,60,100,72,45,20,0][i],by:N[i===3?2:i]&&i<2||i===3?N[i===3?2:i]:'',st:i<2||i===3?'ready':i===2?'failed':i<7?'provisioning':'queued',step:i>3&&i<7?['re-home','restore nested VMs','launch host'][i-4]:'',err:i===2?'AWS has no free capacity for this instance type right now. Try again later or in another region.':''}))});
-  if(k==='links')F.links=[1,2,4].map(n=>({seat:'student-0'+n,url:L+(19+n)+'.sslip.io/enter?t=sample-0'+n}))}
+  F.eIso=new Date(Date.now()+5*36e5).toISOString();F.portal={st:'ready',on:1,url:L+'9.sslip.io/',code:'RODEO-SAMPLE23-'+flLocal(Date.now()).slice(0,10).replace(/-/g,''),title:lab(F.lab).name,claimed:3}}
 function tourStart(){if($('intro'))closeIntro();if(PV.max)pvToggle(false);S.modal=null;$('modal').innerHTML='';$('app').classList.remove('open');TR.on=true;TR.from=document.activeElement;document.body.classList.add('touring');
   let o=$('tour');if(!o){o=document.createElement('div');o.id='tour';o.setAttribute('translate','no');document.body.append(o)}o.innerHTML='';tourGo(0)}
 /* without an entry in the history: nobody wants to go back through the tour step by step */

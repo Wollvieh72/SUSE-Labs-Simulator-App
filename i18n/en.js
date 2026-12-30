@@ -13,8 +13,8 @@ SIM_LANG("en", {
   "l1": [
    "<b>Three lab repositories on AWS</b>: Rancher Rodeo, Harvester Rodeo and MLM Lab. Each has its own terminal menu: AWS SSO login, image builds, starting and removing a sandbox with a dead-man switch, addresses and credentials, and an infrastructure view with costs.",
    "<b>An all-in-one menu (AIO)</b> on top: one login for all three labs, the AWS costs of every lab at a glance, and a dependency check that offers to install missing tools.",
-   "<b>The lab player for all three labs</b>: the whole track in the browser, without hosts entries. It builds on the player in rodeo-cli; the multi-host changes it needs are on their way upstream."
-  ],
+   "<b>The lab player for all three labs</b>: the whole track in the browser, without hosts entries. It builds on the player in rodeo-cli."
+   ],
   "h2": "Still to come",
   "l2": [
    "The installer, this browser console, workshops with many seats (fleet), the custom-lab kit, the track builder, an assistant with a local model, more labs from the TMM catalogue, and GCP, Azure and local KVM besides AWS. In the console these parts are marked <i>planned</i> or <i>under construction</i>."
@@ -23,7 +23,7 @@ SIM_LANG("en", {
   "f": "You can open this note again under “About this simulation” in the menu.",
   "h3": "Already prepared for the real console",
   "l3": [
-   "<b>Every button maps to an API call.</b> The interface between this console and its backend is drafted as an OpenAPI description with 46 calls: login, labs, images, sandboxes, jobs, costs and cleanup.",
+   "<b>Every button maps to an API call.</b> The interface between this console and its backend is drafted as an OpenAPI description with 107 calls: login, labs, images, sandboxes, jobs, costs and cleanup.",
    "<b>The architecture is decided.</b> A Python backend on the Linux computer of the console, reachable only there, with jobs that survive restarts and clean up after a cancel. The lab scripts get a machine mode, so terminal menus and console share the same logic.",
    "<b>A security concept is written.</b> Sign-in with a one-time link, no requests from other websites, secrets that can be written but never read back, a confirmation for everything destructive, and tags on every cloud resource."
   ]
@@ -59,7 +59,7 @@ SIM_LANG("en", {
   "fbn": "Needs a GitHub account. Issues there are public, so leave out anything internal.",
   "prep_h": "Prepared for the real console",
   "real_h": "What is real here?",
-  "real": [["This page", "Nothing but the links to other pages. Labs, costs, jobs, logins and new content are samples. Buttons only change what you see here."], ["The labs", "Rancher Rodeo, Harvester Rodeo and MLM Lab are real and run on AWS, started from their menus in the terminal."], ["The real console", "It exists, but so far it has only run with simulated labs, not with a cloud account."], ["The app for the desktop", "Built and tried on Linux with Chrome and Firefox. Not tried on Windows or macOS yet, and not available for download."], ["Under construction", "The code is there, but has not been tried with real labs yet."], ["Planned", "An idea or a preview, no code behind it yet."]],
+  "real": [["This page", "Nothing but the links to other pages. Labs, costs, jobs, logins and new content are samples. Buttons only change what you see here."], ["The labs", "Rancher Rodeo, Harvester Rodeo and MLM Lab are real and run on AWS, started from their menus in the terminal."], ["The real console", "It exists, but so far it has only run with simulated labs, not with a cloud account. The way it controls a lab worked on real AWS for the first time on 30 December 2026, with the MLM Lab."], ["The app for the desktop", "Built and tried on Linux with Chrome and Firefox. Not tried on Windows or macOS yet, and not available for download."], ["Under construction", "The code is there, but has not been tried with real labs yet."], ["Planned", "An idea or a preview, no code behind it yet."]],
   "prep": "The API between console and backend, the architecture and the security concept are written down. The backend already implements this API; this page shows the same interface with sample data.",
   "prepn": "The documents are in the simulator repository: API draft, decisions, machine mode of the lab scripts and security concept. Access to the private repository is needed.",
   "prepl": "Open the documents"
@@ -131,15 +131,15 @@ SIM_LANG("en", {
    ],
    [
     "Plan a workshop",
-    "Pick a lab and up to 20 seats. The preflight shows whether your quota is enough, how long building takes and what it costs."
+    "Pick a lab, up to 20 seats and a start: now or at a given time. The preflight shows whether your quota is enough, how long building takes and what it costs."
    ],
    [
     "Every seat builds itself",
     "Four at a time. If one fails, you build only that one again, the others are not touched. Seat 3 is such a case."
    ],
    [
-    "One link per person",
-    "Open access, hand out the links, done. Afterwards remove empty seats or the whole workshop at once. A portal with a code comes later."
+    "One invitation for everyone",
+    "The console writes the invitation with address and code, you send it. Everybody gets a lab of their own there, and you see who has which one. Afterwards you remove empty seats or the whole workshop at once."
    ],
    [
     "Stay up to date",
@@ -172,6 +172,10 @@ SIM_LANG("en", {
    [
     "Chat on every page",
     "This button opens the chat next to any page: as a side panel, a floating window or full screen. The conversation stays the same."
+   ],
+   [
+    "Where things stand",
+    "What already runs on real AWS, what has only been tested in simulation, and what comes next. This page grows with every test."
    ]
   ]
  }
