@@ -2,7 +2,7 @@
    Changed with tools/release.py, not by hand; the process is in docs/releasing.md.
    status: planned | construction | new | done   since: the Hub version in which the feature was finished */
 SIM_HUB({
- "version": "0.2.9",
+ "version": "0.2.10",
  "date": "2026-12-31",
  "features": {
   "edge": {"name": "Edge Rodeo", "status": "planned"},
@@ -27,7 +27,7 @@ SIM_HUB({
    no names of colleagues, no customers, nothing internal. New texts go into all languages in i18n/.
    [level, what, date of the test on real AWS, note]   level: real (works on real AWS) | sim (tested in simulation only) | planned */
 SIM_ROAD({
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "groups": [
   ["Labs on AWS", [
    ["real", "Three labs: Rancher Rodeo, Harvester Rodeo, MLM Lab", "", "Started from their menus in the terminal."],
@@ -36,7 +36,7 @@ SIM_ROAD({
   ["Machine mode: how the console controls the labs", [
    ["real", "Read state, images, quota and leftovers of all three labs", "2026-12-30", ""],
    ["real", "MLM Lab: start, health check, extend, cancel, remove", "2026-12-30", "Nothing was left behind. Cancelled only shortly after the start so far."],
-   ["sim", "MLM Lab: dead-man switch off and on, link to the lab player", "", ""],
+   ["real", "MLM Lab: dead-man switch off and on, link to the lab player", "2026-12-31", ""],
    ["sim", "Harvester Rodeo and Rancher Rodeo: from start to removal", "", ""],
    ["sim", "Build images", "", ""]
   ]],
