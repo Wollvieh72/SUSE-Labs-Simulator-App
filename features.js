@@ -2,8 +2,8 @@
    Changed with tools/release.py, not by hand; the process is in docs/releasing.md.
    status: planned | construction | new | done   since: the Hub version in which the feature was finished */
 SIM_HUB({
- "version": "0.2.8",
- "date": "2026-12-30",
+ "version": "0.2.9",
+ "date": "2026-12-31",
  "features": {
   "edge": {"name": "Edge Rodeo", "status": "planned"},
   "telco": {"name": "Telco Cloud Rodeo", "status": "planned"},
