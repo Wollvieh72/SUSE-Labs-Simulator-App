@@ -2097,7 +2097,7 @@ SIM_LANG("it", {
    ],
    [
     "La vera console",
-    "Esiste, ma finora ha funzionato solo con lab simulati, non con un account cloud. Il modo in cui controlla un lab ha funzionato su AWS reale per la prima volta il 30 dicembre 2026, con l'MLM Lab."
+    "Esiste. Le sue parti vengono provate una dopo l'altra su AWS reale; alcune finora hanno funzionato solo con lab simulati. Lo stato attuale è nella pagina “Stato e roadmap”."
    ],
    [
     "L'app per il desktop",
@@ -2105,7 +2105,7 @@ SIM_LANG("it", {
    ],
    [
     "In costruzione",
-    "Il codice c'è, ma non è ancora stato provato con lab reali."
+    "Il codice c'è, ma non tutto è già stato provato con lab reali."
    ],
    [
     "Previsto",
