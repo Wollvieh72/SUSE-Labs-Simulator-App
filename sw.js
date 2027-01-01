@@ -1,6 +1,7 @@
 // Service worker of the SUSE Labs console simulator: keeps all files for offline use.
-// VERSION and FILES are written by tools/build-sw.py; do not edit them by hand.
-const VERSION = '834cbdc7019b';
+// VERSION, BUILD and FILES are written by tools/build-sw.py; do not edit them by hand.
+const VERSION = '99d396cea33b';
+const BUILD = '2027-01-01c';
 const FILES = [
  "./",
  "index.html",
@@ -153,10 +154,22 @@ const CACHE = 'suse-labs-sim-' + VERSION;
 self.addEventListener('install', e => {
   // 'reload' goes past the browser's own cache, which may hold a file for ten minutes after a release.
   // No skipWaiting: the new version waits until the user takes it (message 'take') or the app is closed.
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))));
+  e.waitUntil((async () => {
+    // for some minutes after a release the server may still hand out the version of before: it must not replace the newer one
+    for (const k of await caches.keys()) {
+      const has = k.startsWith('suse-labs-sim-') && k !== CACHE && await (await caches.open(k)).match('__build');
+      if (has && await has.text() > BUILD) throw new Error('older than the installed version');
+    }
+    const c = await caches.open(CACHE);
+    await c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})));
+    await c.put('__build', new Response(BUILD));
+  })());
 });
 
-self.addEventListener('message', e => { if (e.data === 'take') self.skipWaiting(); });
+self.addEventListener('message', e => {
+  if (e.data === 'take') self.skipWaiting();
+  if (e.data === 'build') e.ports[0].postMessage(BUILD);
+});
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
