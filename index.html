@@ -2518,7 +2518,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2027-01-01c',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2027-01-01d',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
