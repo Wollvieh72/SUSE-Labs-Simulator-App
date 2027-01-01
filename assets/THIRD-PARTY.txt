@@ -34,6 +34,9 @@ Strata
 
 Drawn for this project
   app/*, flag-* (simplified flags; they stand for languages, not for countries or states)
+  swiss.js - drawings of the Swiss look (panorama, chalet, figures, animals, bank, fondue pot): drawn for this simulator, no material of others.
+    Heidi and her grandfather are characters of the book by Johanna Spyri (1880), drawn without a film or series as a model.
+    geeko-*-ch.webp: the Geeko of SUSE with a hat drawn for this simulator.
 
 ----------------------------------------------------------------------------------------------------
 Devicon
