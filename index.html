@@ -1491,25 +1491,35 @@ function ivNeed(a){const l=(IVN[a.product]||[]).filter(n=>[].concat(a.need||[]).
   return [l.map(n=>n[0]).join('+'),l.map(n=>n[1]),m,l.map(n=>n[3]).filter(Boolean),l.some(n=>n[4])?1:0]}
 /* Free text (only here in the simulator for now): this preview knows sample sentences and some key words. In the real console the
    model translates what somebody writes into the topics of the catalogue. It never picks the image: that is ivResult(). */
-const IVX={goal:['A customer wants to see it before they decide.',['poc']],product:['It is about virtual machines.',['harvester']],
- need:{harvester:['A network like the one from VMware, and a VM that moves while it is running.',['nsx','live']],rancher:['We want to find out which pod disturbs the others.',['obs']],mlm:['There are 40 servers to patch, and some old CentOS machines.',['patch','lib']]},
- mat:['It only has to work for a demo.',['exp']],ver:['The same version as at the customer.','ask'],where:['On my own computer, without a cloud.',['kvm']],player:['The guests work through it on their own.',['yes']],
- more:{harvester:['And snapshots would be nice, if there is time.',['snap']],rancher:['And zero trust would be nice, if there is time.',['zero']],mlm:['And content from dev to prod would be nice, if there is time.',['clm']]}};
-const ivx=k=>{const x=IVX[k];return Array.isArray(x)?x:x[iv().a.product]};
+/* three sentences for every question: a clear one, one from everyday life, and one where it asks back or finds nothing in the catalogue */
+const IVX={goal:[['A customer wants to see it before they decide.',['poc']],['New colleagues should get to know it, with their own hands on the keyboard.',['train']],['My boss said I should take a look at it.','ask','Do you want to try something out yourself, or show it to somebody? Pick the reason above.']],
+ product:[['It is about virtual machines.',['harvester']],['We have Linux servers from several vendors and want to look after them in one place.',['mlm']],['It is about containers and virtual machines together.','ask','Rancher looks after the containers, Harvester after the virtual machines. Which one matters more? Pick it above.']],
+ need:{harvester:[['A network like the one from VMware, and a VM that moves while it is running.',['nsx','live']],['If somebody breaks a VM, we want to go back to the day before.',['snap']],['Virtual desktops for the whole office, with graphics cards.',[]]],
+  rancher:[['We want to find out which pod disturbs the others.',['obs']],['One Rancher for the clusters of all branches, and nobody gets in who should not.',['down','zero']],['Our old Windows programs should run in containers without any change.',[]]],
+  mlm:[['There are 40 servers to patch, and some old CentOS machines.',['patch','lib']],['An update should run in the test environment first and only then in production.',['clm']],['We want to manage the phones of our sales team.',[]]]},
+ mat:[['It only has to work for a demo.',['exp']],['The customer wants to use it in production right afterwards.',['ga']],['It should be stable, but also brand new.','ask','Both at once is not always possible. What matters more: stable or brand new? Pick it above.']],
+ ver:[['I do not mind, it should simply work.',['auto']],['The version that you have already tested.',['1.8']],['The same version as at the customer.','ask','Which version does the customer use? Pick it above. If you do not know, let the interview decide.']],
+ where:[['On my own computer, without a cloud.',['kvm']],['Our company already has everything at Amazon.',['aws']],['The data must not leave the country.','ask','On your own hardware, or in a cloud with a region in your country? Pick it above.']],
+ player:[['The guests work through it on their own.',['yes']],['I show it myself and need no instructions.',['no']],['We have exercises of our own, but yours look good too.','ask','Do you want to use the existing track, or build your own on top of it? Pick it above.']],
+ more:{harvester:[['And snapshots would be nice, if there is time.',['snap']],['A colleague asked whether a VM can move without a break.',['live']]],rancher:[['And zero trust would be nice, if there is time.',['zero']],['And if something is slow, we want to see why.',['obs']]],mlm:[['And content from dev to prod would be nice, if there is time.',['clm']],['And there are still a few old CentOS machines.',['lib']]]}};
+for(const l of Object.values(IVX.more))l.push(['Ten people take part, and it has to be over after two hours.',[]]);
+/* only sentences that fit: what was picked already, or is not among the answers, is left out */
+const ivAll=k=>IVQ[k==='more'?'need':k][2](iv().a).map(o=>o[0]).filter(i=>k!=='more'||![].concat(iv().a.need||[]).includes(i));
+const ivx=k=>{const x=IVX[k],all=ivAll(k);return (Array.isArray(x)?x:x[iv().a.product]).filter(y=>y[1]==='ask'||!y[1].length||y[1].some(i=>all.includes(i)))};
 const IVW={goal:[['poc',/\bpoc\b|proof of concept|customer|kunde/i],['compare',/compar|vergleich|\bvs\b/i],['bug',/\bbug|reproduc|fehler|problem/i],['train',/training|schulung|workshop/i],['track',/\btrack\b/i],['feature',/feature|funktion/i]],
  product:[['harvester',/harvester|virtuali[sz]|\bvms?\b|vmware|kubevirt/i],['rancher',/rancher|kubernetes|\bk8s\b|cluster/i],['mlm',/\bs?mlm\b|multi-linux|suse manager|uyuni|patch/i]],
  need:[['guest',/guest cluster|gastcluster/i],['nsx',/\bnsx\b/i],['net',/overlay|\bvpc\b/i],['nat',/\bnat\b/i],['live',/live.?migra|vmotion/i],['snap',/snapshot|restore/i],['down',/downstream/i],['zero',/zero.?trust|neuvector|suse security/i],['obs',/observab|noisy/i],['patch',/patch|\bcve/i],['lib',/liberat|\brhel\b|centos/i],['clm',/lifecycle|dev.{1,9}prod/i]],
  mat:[['ga',/\bga\b|producti/i],['exp',/experiment|\bdemo\b/i]],ver:[['1.8',/\b1\.8\b/],['1.9',/\b1\.9\b/]],where:[['aws',/\baws\b|amazon/i],['gcp',/\bgcp\b|google/i],['azure',/azure/i],['kvm',/\bkvm\b|laptop|lokal|\blocal/i]],player:[['no',/without|ohne/i],['new',/\bnew\b|neue/i],['yes',/player/i]]};
-/* what it understood: ids of answers, 'ask' for a question back, or nothing */
-function ivRead(k,t){const x=ivx(k),q=k==='more'?'need':k,all=IVQ[q][2](iv().a).map(o=>o[0]);let ids=[tr(x[0]),x[0]].includes(t.trim())?x[1]:IVW[q].filter(w=>w[1].test(t)).map(w=>w[0]);
-  if(ids==='ask')return 'ask';ids=ids.filter(i=>all.includes(i)&&!(k==='more'&&[].concat(iv().a.need||[]).includes(i)));return q==='need'?ids:ids.slice(0,1)}
+/* what it understood: ids of answers, a question back as text, or nothing */
+function ivRead(k,t){const x=ivx(k).find(y=>[tr(y[0]),y[0]].includes(t.trim())),q=k==='more'?'need':k,all=ivAll(k);if(x?.[1]==='ask')return x[2];
+  const ids=(x?x[1]:IVW[q].filter(w=>w[1].test(t)).map(w=>w[0])).filter(i=>all.includes(i));return q==='need'?ids:ids.slice(0,1)}
 const ivText=k=>{const I=iv(),t=I.say[k]||'',lv=aiLevel(),can=lv==='small'||lv==='large',R=I.read?.k===k?I.read:null,q=k==='more'?'need':k;
   const nm=i=>`<b>${IVQ[q][2](I.a).find(o=>o[0]===i)[1]}</b>`;
   return `<div class="ivtx"><label class="k" for="ivsay">${k==='more'?'Everything that did not fit anywhere':'Or in your own words'}</label><textarea class="in" id="ivsay" rows="2" data-c="ivNote" maxlength="600" aria-describedby="ivsayh">${esc(t)}</textarea>
-   ${can?'<div class="row"><button class="btn sm" data-a="ivEx">Try a sample sentence</button><button class="btn sm" data-a="ivAsk">Understand this</button></div>':''}
+   ${can?`<div class="row"><button class="btn sm" data-a="ivEx">${ivx(k).some(x=>tr(x[0])===t)?'Another sample sentence':'Try a sample sentence'}</button><button class="btn sm" data-a="ivAsk">Understand this</button></div>`:''}
    <span class="k" id="ivsayh">${can?'This preview only knows the sample sentences and some key words.':'Kept as a note, next to your recipe.'}</span>
    ${lv==='small'&&t.length>160?'<div class="banner wa">That is a lot at once for a small model. Better split it, or use the buttons.</div>':''}
-   ${!R?'':R.ids==='ask'?'<div class="ivrd"><b>A question back</b><span>Which version does the customer use? Pick it above. If you do not know, let the interview decide.</span></div>'
+   ${!R?'':typeof R.ids==='string'?`<div class="ivrd"><b>A question back</b><span>${R.ids}</span></div>`
      :R.ids.length?`<div class="ivrd"><span>Understood as:</span><div class="ivrl">${R.ids.map(nm).join('')}</div><div class="row"><button class="btn sm pri" data-a="ivYes">That is right</button><button class="btn sm" data-a="ivNo">No, I pick myself</button></div></div>`
      :'<div class="ivrd"><b>The catalogue knows nothing about this</b><span>So nothing is recommended for it. Your text stays as a note. You can start fresh without an image and try it out.</span></div>'}</div>`};
 const ivNotes=()=>ivSteps().map(k=>[k==='more'?'Anything else':IVQ[k][1],(iv().say[k]||'').trim()]).filter(x=>x[1]);
@@ -2360,7 +2370,7 @@ const A={
   exit:()=>{farewell();return false},
   sgrp:()=>{store.set('suse-labs-sim-planned',store.get('suse-labs-sim-planned')==='0'?'1':'0');side();document.querySelector('.sgb')?.focus({preventScroll:true});return false},
   openJob:d=>{S.jobView=+d.id;if(location.hash!=='#jobs'){PV.log=true;location.hash='jobs';return false}setTimeout(logShow,0)},
-  ivOpen:()=>{S.iv={on:1,i:0,a:{}}},ivSkip:()=>{iv().on=0},ivNext:()=>{iv().i++},ivEx:()=>{const I=iv(),k=ivSteps()[I.i];I.say[k]=tr(ivx(k)[0]);I.read=null;const e=$('ivsay');if(e)e.value=I.say[k]},
+  ivOpen:()=>{S.iv={on:1,i:0,a:{}}},ivSkip:()=>{iv().on=0},ivNext:()=>{iv().i++},ivEx:()=>{const I=iv(),k=ivSteps()[I.i],x=ivx(k),n=x.findIndex(y=>tr(y[0])===(I.say[k]||''));I.say[k]=tr(x[(n+1)%x.length][0]);I.read=null;const e=$('ivsay');if(e)e.value=I.say[k]},
   ivAsk:()=>{const I=iv(),k=ivSteps()[I.i],t=(I.say[k]||'').trim();if(t)I.read={k,ids:ivRead(k,t)};else $('ivsay')?.focus()},ivNo:()=>{iv().read=null},
   ivYes:()=>{const I=iv(),{k,ids}=I.read;I.read=null;if(k==='more'){I.a.need=[...[].concat(I.a.need||[]),...ids];const Q=ivSteps(),n=Q.findIndex(q=>q!=='more'&&I.a[q]==null);I.i=n<0?Q.length:n}else{if(k==='need')I.a.need=[];for(const v of ids)A.ivSet({k,v});if(k==='need')I.i++}},ivBack:()=>{const I=iv();I.i=Math.max(0,Math.min(I.i,ivSteps().length)-1)},
   ivSet:d=>{const I=iv(),mul=d.k==='need'&&!LIVE;I.read=null;if(mul){const l=[].concat(I.a.need||[]),i=l.indexOf(d.v);i<0?l.push(d.v):l.splice(i,1);d={k:d.k,v:l.length?l:undefined}}if(I.a[d.k]!==d.v){I.a[d.k]=d.v;const o=Object.keys(IVQ);for(const k of o.slice(o.indexOf(d.k)+1))delete I.a[k]}if(!mul)I.i++},
@@ -2607,7 +2617,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2027-01-02b',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2027-01-02c',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
