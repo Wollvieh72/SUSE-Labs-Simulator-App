@@ -2031,7 +2031,8 @@ SIM_LANG("at", {
   "new": "neu",
   "under construction": "im Bau",
   "Under construction": "Im Bau",
-  "New": "Neu"
+  "New": "Neu",
+  "Time lapse: {n} times faster than reality": "Zeitraffer: {n}-mal so schnell wie in echt, nur ned schrecken!"
  },
  "intro": {
   "t": "A Blick nach vorn: die SUSE-Labs-Konsole",

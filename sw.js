@@ -1,7 +1,7 @@
 // Service worker of the SUSE Labs console simulator: keeps all files for offline use.
 // VERSION, BUILD and FILES are written by tools/build-sw.py; do not edit them by hand.
-const VERSION = '7649e2a27693';
-const BUILD = '2027-01-01e';
+const VERSION = 'bdf7f4ce7c6d';
+const BUILD = '2027-01-02a';
 const FILES = [
  "./",
  "index.html",

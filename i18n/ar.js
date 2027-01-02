@@ -2032,7 +2032,8 @@ SIM_LANG("ar", {
   "new": "جديد",
   "under construction": "قيد الإنشاء",
   "Under construction": "قيد الإنشاء",
-  "New": "جديد"
+  "New": "جديد",
+  "Time lapse: {n} times faster than reality": "عرض مسرَّع: أسرع من الواقع بمقدار {n} مرة"
  },
  "intro": {
   "t": "نظرة إلى المستقبل: وحدة تحكم SUSE Labs",

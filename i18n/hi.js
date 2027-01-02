@@ -2031,7 +2031,8 @@ SIM_LANG("hi", {
   "new": "नया",
   "under construction": "निर्माणाधीन",
   "Under construction": "निर्माणाधीन",
-  "New": "नया"
+  "New": "नया",
+  "Time lapse: {n} times faster than reality": "तेज़ गति: असल से {n} गुना तेज़"
  },
  "intro": {
   "t": "आगे की एक झलक: SUSE Labs कंसोल",

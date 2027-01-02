@@ -2026,7 +2026,8 @@ SIM_LANG("cs", {
   "new": "nové",
   "under construction": "ve výstavbě",
   "Under construction": "Ve výstavbě",
-  "New": "Nové"
+  "New": "Nové",
+  "Time lapse: {n} times faster than reality": "Zrychleně: {n}krát rychleji než ve skutečnosti"
  },
  "intro": {
   "t": "Pohled dopředu: konzole SUSE Labs",

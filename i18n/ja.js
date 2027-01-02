@@ -2031,7 +2031,8 @@ SIM_LANG("ja", {
   "new": "新着",
   "under construction": "作成中",
   "Under construction": "作成中",
-  "New": "新機能"
+  "New": "新機能",
+  "Time lapse: {n} times faster than reality": "早送り表示: 実際の {n} 倍の速さ"
  },
  "intro": {
   "t": "ひと足先に：SUSE Labs コンソール",

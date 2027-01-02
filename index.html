@@ -424,6 +424,8 @@ body.playful .side a{border-radius:22px}
 body.playful .side a[aria-current=page]{background:#30BA78;color:#08231C;font-weight:700}
 body.playful .side a[aria-current=page] .ico{background:#90EBCD}
 body.playful .side a:hover:not([aria-current]){background:rgba(144,235,205,.14)}
+/* the sample costs run in fast motion; nobody is to take that for the real pace */
+.lapse{display:flex;align-items:flex-start;gap:7px;margin:4px 0 6px;padding:5px 8px;border-radius:8px;background:var(--warns);color:var(--ink);font-size:13px;line-height:1.35}.lapse i{flex:none;width:15px;height:11px;margin-top:3px;background:currentColor;clip-path:polygon(0 0,50% 50%,50% 0,100% 50%,50% 100%,50% 50%,0 100%)}
 body.playful .card{border:2px solid var(--line);box-shadow:6px 6px 0 var(--pm);transition:box-shadow .15s}
 body.playful .card:nth-child(3n+2){box-shadow:6px 6px 0 var(--ps)}body.playful .card:nth-child(3n){box-shadow:6px 6px 0 var(--pp)}
 body.playful .card:hover{box-shadow:9px 9px 0 var(--pm)}body.playful .card:nth-child(3n+2):hover{box-shadow:9px 9px 0 var(--ps)}body.playful .card:nth-child(3n):hover{box-shadow:9px 9px 0 var(--pp)}
@@ -990,7 +992,7 @@ function vOverview(){const rb=rateBy();
   return header('Overview')+suNote()+needLogin()+(budPct()>=bud().warn?`<div class="banner wa"><b>${PROV[budTop()][1]}:</b> <b>${budPct()} % of the monthly budget are used.</b> <a href="#system">Budget alarm</a></div>`:'')+hello+`
   ${X()?'<div class="tt">'+art('home'):''}<section class="grid tot" aria-label="Totals">
     <div class="card"><span class="k">Running now</span><span class="big">${money(sum(rb))}<small> / h</small></span>${byCloud(rb)}${EGG()?'<div data-ch="bank"></div>':''}</div>
-    ${`<div class="card"><span class="k">This month so far</span><span class="big">${money(S.month)}</span>${budBar(budTop())}<span class="k">Budget of ${money(bud().amt)} per cloud</span>${byCloud(spentBy())}<span class="k"><span>Sandboxes and builds</span> <span class="mono">${money(Math.max(0,S.month-imgSum()))}</span><br><span>Images</span> <span class="mono">${money(imgSum())}</span></span>${EGG()?`<span class="ch-gag" translate="no">${EGG().gag}</span>`:''}</div>`}
+    ${`<div class="card"><span class="k">This month so far</span><span class="big">${money(S.month)}</span>${!LIVE&&S.speed>1?`<span class="lapse"><i aria-hidden="true"></i><span>Time lapse: ${S.speed} times faster than reality</span></span>`:''}${budBar(budTop())}<span class="k">Budget of ${money(bud().amt)} per cloud</span>${byCloud(spentBy())}<span class="k"><span>Sandboxes and builds</span> <span class="mono">${money(Math.max(0,S.month-imgSum()))}</span><br><span>Images</span> <span class="mono">${money(imgSum())}</span></span>${EGG()?`<span class="ch-gag" translate="no">${EGG().gag}</span>`:''}</div>`}
     <div class="card"><span class="k">Sandboxes</span><span class="big">${running().length}<small> running</small></span>${EGG()?'<div data-ch="cheese"></div>':''}</div>
     <div class="card"><span class="k">Jobs</span><span class="big">${jobsRun.length}<small> running</small></span>${EGG()&&jobsRun.some(j=>j.kind==='build')?'<div data-ch="pot"></div>':''}</div>${clOn('KVM')||S.custom.some(c=>c.prov==='KVM'&&c.sb)?`<div class="card hostc"><span class="cst">${pv('KVM')}<span class="k">Local host</span></span>${LIVE?'':useBars(hostUse())+hostNote()}<span class="k">Local labs cost no cloud money. What counts here is how much of the host is in use.</span></div>`:''}</section>${X()?'</div>':''}
   ${cntCard(0)}<section class="grid" aria-label="Labs">${allLabs().map(labCard).join('')}</section>
@@ -2522,7 +2524,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2027-01-01e',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2027-01-02a',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});

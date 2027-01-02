@@ -2031,7 +2031,8 @@ SIM_LANG("fr", {
   "new": "nouveau",
   "under construction": "en construction",
   "Under construction": "En construction",
-  "New": "Nouveau"
+  "New": "Nouveau",
+  "Time lapse: {n} times faster than reality": "Accéléré : {n} fois plus vite qu’en réalité"
  },
  "intro": {
   "t": "Un regard vers l'avenir : la console SUSE Labs",

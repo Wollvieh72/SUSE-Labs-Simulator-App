@@ -2031,7 +2031,8 @@ SIM_LANG("gsw", {
   "new": "neu",
   "under construction": "im Bau",
   "Under construction": "Im Bau",
-  "New": "Neu"
+  "New": "Neu",
+  "Time lapse: {n} times faster than reality": "Ziitraffer: {n}-mal so schnäll wie i echt"
  },
  "intro": {
   "t": "En Blick füre: d SUSE-Labs-Konsole",

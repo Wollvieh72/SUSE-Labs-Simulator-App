@@ -2031,7 +2031,8 @@ SIM_LANG("nl", {
   "new": "nieuw",
   "under construction": "in aanbouw",
   "Under construction": "In aanbouw",
-  "New": "Nieuw"
+  "New": "Nieuw",
+  "Time lapse: {n} times faster than reality": "Versneld: {n} keer zo snel als in het echt"
  },
  "intro": {
   "t": "Een vooruitblik: de SUSE Labs-console",

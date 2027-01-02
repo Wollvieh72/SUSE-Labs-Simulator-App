@@ -2031,7 +2031,8 @@ SIM_LANG("zht", {
   "new": "新",
   "under construction": "建置中",
   "Under construction": "建置中",
-  "New": "新功能"
+  "New": "新功能",
+  "Time lapse: {n} times faster than reality": "快轉示範：實際速度的 {n} 倍"
  },
  "intro": {
   "t": "搶先看：SUSE Labs 主控台",
