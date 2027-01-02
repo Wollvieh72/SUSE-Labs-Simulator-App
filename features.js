@@ -2,7 +2,7 @@
    Changed with tools/release.py, not by hand; the process is in docs/releasing.md.
    status: planned | construction | new | done   since: the Hub version in which the feature was finished */
 SIM_HUB({
- "version": "0.2.22",
+ "version": "0.2.23",
  "date": "2027-01-02",
  "features": {
   "edge": {"name": "Edge Rodeo", "status": "planned"},
@@ -27,7 +27,7 @@ SIM_HUB({
    no names of colleagues, no customers, nothing internal. New texts go into all languages in i18n/.
    [level, what, date of the test on real AWS, note]   level: real (works on real AWS) | sim (tested in simulation only) | planned */
 SIM_ROAD({
- "updated": "2026-12-31",
+ "updated": "2027-01-02",
  "groups": [
   ["Labs on AWS", [
    ["real", "Three labs: Rancher Rodeo, Harvester Rodeo, MLM Lab", "", "Started from their menus in the terminal."],
@@ -41,8 +41,9 @@ SIM_ROAD({
    ["sim", "Build images", "", ""]
   ]],
   ["Browser console", [
-   ["sim", "Labs, images, jobs and logs", "", "Next step: the first run with a real cloud account."],
-   ["sim", "Logins, credentials and first setup", "", ""],
+   ["real", "First setup with AWS login and credentials", "2027-01-02", "Google Cloud, Microsoft Azure and local KVM are only simulated so far."],
+   ["real", "Show state and images of all three labs", "2027-01-02", ""],
+   ["sim", "Start and remove labs, build images, jobs and logs", "", "Next step: start the MLM Lab from the console."],
    ["sim", "Costs, budget alarm and cleanup", "", ""],
    ["sim", "Assistant with a local model", "", ""],
    ["sim", "New player content, versions and lifecycle", "", ""],
@@ -66,7 +67,7 @@ SIM_ROAD({
   ]]
  ],
  "next": [
-  "Run the console with real AWS: MLM Lab first, then Harvester and Rancher, then the images.",
+  "Start labs from the console with real AWS: MLM Lab first, then Harvester and Rancher, then the images.",
   "Bring the three labs into one shape and one place.",
   "Describe labs as data, so that a new lab needs no new code.",
   "Try workshops with real labs.",

@@ -103,7 +103,7 @@ SIM_LANG("en", {
    ],
    [
     "Signed in to several clouds",
-    "Every cloud has its own login, and several can be active at once. You confirm a code on any device, even your phone."
+    "Every cloud has its own login, and several can be active at once. You confirm a code on any device, even your phone. Then you pick account and role from a list."
    ],
    [
     "Enter credentials once",
