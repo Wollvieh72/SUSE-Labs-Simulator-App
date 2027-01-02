@@ -2175,7 +2175,10 @@ SIM_LANG("ar", {
   "And if something is slow, we want to see why.": "وإذا كان شيء ما بطيئًا، فنريد أن نرى السبب.",
   "And there are still a few old CentOS machines.": "وما زالت هناك بعض أجهزة CentOS القديمة.",
   "Ten people take part, and it has to be over after two hours.": "يشارك عشرة أشخاص، ويجب أن ينتهي بعد ساعتين.",
-  "Another sample sentence": "جملة نموذجية أخرى"
+  "Another sample sentence": "جملة نموذجية أخرى",
+  "{n} of {n} connected": "المتصل: {n} من {n}",
+  "Switched on: {n}": "المُشغَّل: {n}",
+  "still waiting for a running lab: {n}": "ما زال ينتظر مختبرًا عاملًا: {n}"
  },
  "intro": {
   "t": "نظرة إلى المستقبل: وحدة تحكم SUSE Labs",

@@ -2174,7 +2174,10 @@ SIM_LANG("es", {
   "And if something is slow, we want to see why.": "Y si algo va lento, queremos ver por qué.",
   "And there are still a few old CentOS machines.": "Y todavía quedan algunas máquinas CentOS antiguas.",
   "Ten people take part, and it has to be over after two hours.": "Participan diez personas y tiene que acabar en dos horas.",
-  "Another sample sentence": "Otra frase de ejemplo"
+  "Another sample sentence": "Otra frase de ejemplo",
+  "{n} of {n} connected": "{n} de {n} conectados",
+  "Switched on: {n}": "Activados: {n}",
+  "still waiting for a running lab: {n}": "aún esperan un lab en marcha: {n}"
  },
  "intro": {
   "t": "Un adelanto: la consola de SUSE Labs",

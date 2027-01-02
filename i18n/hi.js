@@ -2174,7 +2174,10 @@ SIM_LANG("hi", {
   "And if something is slow, we want to see why.": "और अगर कुछ धीमा है, तो हम देखना चाहते हैं कि क्यों।",
   "And there are still a few old CentOS machines.": "और कुछ पुरानी CentOS मशीनें भी हैं।",
   "Ten people take part, and it has to be over after two hours.": "दस लोग भाग लेंगे, और दो घंटे बाद यह खत्म होना चाहिए।",
-  "Another sample sentence": "एक और नमूना वाक्य"
+  "Another sample sentence": "एक और नमूना वाक्य",
+  "{n} of {n} connected": "{n} / {n} जुड़े हैं",
+  "Switched on: {n}": "चालू: {n}",
+  "still waiting for a running lab: {n}": "अभी चलते लैब का इंतज़ार: {n}"
  },
  "intro": {
   "t": "आगे की एक झलक: SUSE Labs कंसोल",

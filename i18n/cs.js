@@ -2169,7 +2169,10 @@ SIM_LANG("cs", {
   "And if something is slow, we want to see why.": "A když je něco pomalé, chceme vidět proč.",
   "And there are still a few old CentOS machines.": "A je tu ještě pár starých strojů CentOS.",
   "Ten people take part, and it has to be over after two hours.": "Zúčastní se deset lidí a po dvou hodinách musí být konec.",
-  "Another sample sentence": "Jiná ukázková věta"
+  "Another sample sentence": "Jiná ukázková věta",
+  "{n} of {n} connected": "připojeno {n} z {n}",
+  "Switched on: {n}": "Zapnuto: {n}",
+  "still waiting for a running lab: {n}": "ještě čeká na běžící lab: {n}"
  },
  "intro": {
   "t": "Pohled dopředu: konzole SUSE Labs",

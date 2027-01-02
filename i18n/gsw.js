@@ -2174,7 +2174,10 @@ SIM_LANG("gsw", {
   "And if something is slow, we want to see why.": "Und wänn öppis langsam isch, wänd mir gseh, warum.",
   "And there are still a few old CentOS machines.": "Und es paar alti CentOS-Maschine git s au no.",
   "Ten people take part, and it has to be over after two hours.": "Zäh Lüüt mached mit, und nach zwei Stund mues Schluss sii.",
-  "Another sample sentence": "Andere Biischpilsatz"
+  "Another sample sentence": "Andere Biischpilsatz",
+  "{n} of {n} connected": "{n} vo {n} verbunde",
+  "Switched on: {n}": "Iigschalte: {n}",
+  "still waiting for a running lab: {n}": "warted no uf es laufends Lab: {n}"
  },
  "intro": {
   "t": "En Blick füre: d SUSE-Labs-Konsole",

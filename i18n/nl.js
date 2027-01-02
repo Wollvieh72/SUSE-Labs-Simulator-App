@@ -2174,7 +2174,10 @@ SIM_LANG("nl", {
   "And if something is slow, we want to see why.": "En als iets traag is, willen we zien waarom.",
   "And there are still a few old CentOS machines.": "En er zijn ook nog een paar oude CentOS-machines.",
   "Ten people take part, and it has to be over after two hours.": "Er doen tien mensen mee, en na twee uur moet het klaar zijn.",
-  "Another sample sentence": "Andere voorbeeldzin"
+  "Another sample sentence": "Andere voorbeeldzin",
+  "{n} of {n} connected": "{n} van {n} verbonden",
+  "Switched on: {n}": "Ingeschakeld: {n}",
+  "still waiting for a running lab: {n}": "wachten nog op een draaiend lab: {n}"
  },
  "intro": {
   "t": "Een vooruitblik: de SUSE Labs-console",

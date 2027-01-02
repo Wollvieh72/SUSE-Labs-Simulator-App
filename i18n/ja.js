@@ -2174,7 +2174,10 @@ SIM_LANG("ja", {
   "And if something is slow, we want to see why.": "何かが遅いときは、その理由を見たい。",
   "And there are still a few old CentOS machines.": "古い CentOS のマシンもまだ何台かあります。",
   "Ten people take part, and it has to be over after two hours.": "10 人が参加し、2 時間で終わらせる必要があります。",
-  "Another sample sentence": "別の例文"
+  "Another sample sentence": "別の例文",
+  "{n} of {n} connected": "{n} / {n} 接続済み",
+  "Switched on: {n}": "オン：{n}",
+  "still waiting for a running lab: {n}": "稼働中のラボを待機中：{n}"
  },
  "intro": {
   "t": "ひと足先に：SUSE Labs コンソール",

@@ -2174,7 +2174,10 @@ SIM_LANG("zh", {
   "And if something is slow, we want to see why.": "如果有什么变慢了，我们想知道原因。",
   "And there are still a few old CentOS machines.": "还有几台旧的 CentOS 机器。",
   "Ten people take part, and it has to be over after two hours.": "有十个人参加，两小时后必须结束。",
-  "Another sample sentence": "换一个示例句子"
+  "Another sample sentence": "换一个示例句子",
+  "{n} of {n} connected": "已连接 {n} / {n}",
+  "Switched on: {n}": "已开启：{n}",
+  "still waiting for a running lab: {n}": "仍在等待运行中的实验室：{n}"
  },
  "intro": {
   "t": "展望：SUSE Labs 控制台",

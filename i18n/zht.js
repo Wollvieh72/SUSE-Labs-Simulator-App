@@ -2174,7 +2174,10 @@ SIM_LANG("zht", {
   "And if something is slow, we want to see why.": "如果有什麼變慢了，我們想知道原因。",
   "And there are still a few old CentOS machines.": "還有幾台舊的 CentOS 機器。",
   "Ten people take part, and it has to be over after two hours.": "有十個人參加，兩小時後必須結束。",
-  "Another sample sentence": "換一個範例句子"
+  "Another sample sentence": "換一個範例句子",
+  "{n} of {n} connected": "已連接 {n} / {n}",
+  "Switched on: {n}": "已開啟：{n}",
+  "still waiting for a running lab: {n}": "仍在等待執行中的實驗室：{n}"
  },
  "intro": {
   "t": "搶先看：SUSE Labs 主控台",
