@@ -100,6 +100,8 @@ td{padding:10px;border-bottom:1px solid var(--soft);vertical-align:middle}
 @media(max-width:600px){.mc,.mc tbody{display:block}.mc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mc tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--soft)}.mc tbody tr:last-child{border-bottom:0}.mc td{display:block;padding:0;border:0!important;min-width:0}
 .mc td:first-child{grid-area:1/1/2/3;font-weight:600}.mc td:last-child{grid-area:1/3}.mc td:nth-child(2){grid-area:2/1;color:var(--mute);font-size:13px}.mc td:nth-child(3){grid-area:2/2/3/4;color:var(--mute);font-size:13px}.mj .lnk{min-height:32px}.mj td:nth-child(3)::before,.mi td:nth-child(3)::before{content:'· ';margin-inline-start:-4px}
 .mv td:nth-child(2){grid-area:1/3;font-size:13px}.mv td:nth-child(3){grid-area:2/1/3/4;color:var(--ink);font-size:14px}}
+.aic label>span{flex:1;min-width:0}.radio.aic label,.radio.aic label:has(input:checked),.aic .radio label,.aic .radio label:has(input:checked){padding-block:9px}.aiy .uok{flex:none;margin-inline-end:4px}#envc pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.aic small,.aig small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.aioff{color:var(--mute)}.aig{padding:9px 0;border-top:1px solid var(--soft)}.aiy{flex-wrap:nowrap;align-items:flex-start;padding:5px 0}
+.ivai{display:grid;gap:6px;padding:10px 12px;border-radius:10px;background:var(--soft)}.ivtx{display:grid;gap:8px}.ivtx textarea.in{font:15px/1.45 inherit;font-family:inherit}.ivrd{display:grid;gap:6px;padding:12px;border-radius:10px;border-inline-start:4px solid var(--acc);background:var(--soft);font-size:14px;overflow-wrap:anywhere}.ivrd .btn{justify-self:start}.ivrl{display:grid;gap:4px}.envw{display:grid;gap:8px}#envc h3{margin-top:6px}
 .opt{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
 .opt button{min-height:64px;text-align:start;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
 .opt button strong{display:block;font-size:14px}.opt button span{font-size:12px;color:var(--mute)}
@@ -472,7 +474,7 @@ body.playful #pmenu,body.playful #lmenu{border-radius:18px;border-width:2px}body
 .chwrap>.hwc{order:1;display:flex;flex-direction:column;gap:10px;min-width:0}.chwrap>.chcol{order:2}@media(min-width:1100px){.chwrap>.hwc{grid-column:1;grid-row:2}.chwrap>.chcol{grid-column:2;grid-row:1/span 2}}
 
 /* ---------- assistant chat dock: side panel or floating window ---------- */
-.chatb{position:relative;opacity:.55}.chatb.ready{opacity:1}.chatb.ready::after{content:'';position:absolute;top:5px;inset-inline-end:5px;width:7px;height:7px;border-radius:50%;background:#30BA78}.chatb[aria-pressed=true]{background:var(--btn);color:#fff;border-color:var(--btn)}
+.noai .chatb{display:none}.chatb{position:relative;opacity:.55}.chatb.ready{opacity:1}.chatb.ready::after{content:'';position:absolute;top:5px;inset-inline-end:5px;width:7px;height:7px;border-radius:50%;background:#30BA78}.chatb[aria-pressed=true]{background:var(--btn);color:#fff;border-color:var(--btn)}
 .dock{position:fixed;z-index:80;display:flex;flex-direction:column;gap:10px;background:var(--card);color:var(--ink);padding:14px}
 .dock[hidden]{display:none}
 .dock.dk-side{top:0;inset-inline-end:0;bottom:0;width:min(380px,45vw);border-inline-start:1px solid var(--line);box-shadow:-8px 0 24px rgba(8,20,17,.08)}
@@ -724,11 +726,39 @@ const TYPES=[['m8id.xlarge',4,16,.27],['m8id.2xlarge',8,32,.55],['m8id.4xlarge',
 /* samples: the same host sizes on the other clouds, and the computer behind "Local KVM" */
 const HOSTT={GCP:[['n2-standard-4',.25],['n2-standard-8',.5],['n2-standard-16',1],['n2-standard-32',2],['n2-standard-48',3],['n2-standard-64',4]],Azure:[['Standard_D4s_v5',.23],['Standard_D8s_v5',.46],['Standard_D16s_v5',.92],['Standard_D32s_v5',1.84],['Standard_D48s_v5',2.76],['Standard_D64s_v5',3.68]]};
 const VMDISK=60;
-const MODES=[['app','SUSE Labs app',''],['local','Same machine','http://127.0.0.1:8690/ · Linux or macOS native, WSL 2'],['tunnel','SSH tunnel by hand (any VM)','ssh -L 8690:127.0.0.1:8690 you@<vm> then http://localhost:8690/'],['vbox','VirtualBox with NAT','VBoxManage controlvm <vm> natpf1 "ssh,tcp,127.0.0.1,2222,,22"\nssh -p 2222 -L 8690:127.0.0.1:8690 you@127.0.0.1 then http://localhost:8690/'],['container','Container','suse-labs install all --container then http://localhost:8690/']];
+/* where the console runs, and how a browser on another computer gets there. Ready commands; only VirtualBox has been tried for real. */
+const ENVAT=[['here','On this computer','Linux, installed directly'],['wsl','In WSL on this computer','Linux inside Windows'],['vm','In a virtual machine','on this computer or on a server'],['other','On another computer','a server or a PC in your network'],['container','As a container','with Docker or Podman'],['k8s','In Kubernetes','with the Helm chart']];
+const HVS={vbox:['VirtualBox','With NAT the VM has no address of its own. Forward a port once:','VBoxManage controlvm NAME natpf1 "ssh,tcp,127.0.0.1,2222,,22"',1],
+ vmware:['VMware Workstation or Fusion','The VM has an address that your computer reaches, also with NAT. Look it up in the VM:','ip -brief address'],
+ hyperv:['Hyper-V','With the default switch the address can change after a restart. Look it up on Windows, in PowerShell as administrator:','(Get-VMNetworkAdapter -VMName NAME).IPAddresses'],
+ proxmox:['Proxmox','The overview of the VM shows its address if the guest agent is installed. Or on the Proxmox server:','qm guest cmd ID network-get-interfaces'],
+ libvirt:['KVM (libvirt)','Look up the address on the KVM host:','virsh domifaddr NAME'],
+ harvester:['SUSE Virtualization (Harvester)','The list of VMs shows the address. The VM needs a VM network that your computer reaches, not only the management network.',''],
+ parallels:['Parallels','Look up the address on the Mac:','prlctl list -f'],
+ more:['Another one','Look up the address in the VM:','ip -brief address']};
+/* in the real console the first guess comes from what the installer has found; a choice stays */
+const ENV=()=>{if(S.env)return S.env;if(!LIVE)return S.env={at:'vm',hv:'vbox'};const h=sysRows()?.hw||{},v={oracle:'vbox',vmware:'vmware',microsoft:'hyperv',kvm:'libvirt',qemu:'libvirt',parallels:'parallels'}[h.virtual],w={container:'container',kubernetes:'k8s'}[S.setup?.way];return {at:w||(h.code==='wsl'?'wsl':h.virtual?'vm':'other'),hv:v||'more'}};
+const envSet=x=>{S.env={...ENV(),...x}};
+const HVI=k=>HWVI[k]?LG(HWVI[k],1):ICOV;
+function envCard(){const E=ENV(),p=LIVE?location.port||'8690':'8690',vm=E.at==='vm',h=HVS[E.hv],pre=x=>`<pre class="mono cmd" translate="no">${esc(x)}</pre>`,nat=vm&&E.hv==='vbox';
+  const tun=`ssh ${nat?'-p 2222 ':''}-L ${p}:localhost:${p} user@${nat?'127.0.0.1':'ADDRESS'}`,open=`http://localhost:${p}/`;
+  const way={here:'<p class="note" style="margin:0">Nothing to set up. Open this in the browser:</p>'+pre(open),wsl:'<p class="note" style="margin:0">Nothing to set up: Windows reaches WSL by itself. Open this in the browser of Windows:</p>'+pre(open),
+   container:pre('suse-labs install all --container')+'<p class="note" style="margin:0">Then open this in the browser:</p>'+pre(open),k8s:'<p class="note" style="margin:0">The commands are in the notes of the Helm chart: helm get notes, with the name of your release.</p>'}[E.at]
+   ||`<p class="note" style="margin:0">${vm?h[1]:'You need the address of that computer and a login through SSH.'}</p>${vm&&h[2]?pre(h[2]):''}<p class="note" style="margin:0">Open a tunnel and leave it open:</p>${pre(tun)}<p class="note" style="margin:0">Then open this in the browser:</p>${pre(open)}`;
+  return `<section class="card" id="envc">${art('network')}<h2>How the browser reaches this console</h2><h3>Where does the console run?</h3><div class="radio aic" role="radiogroup" aria-label="Where does the console run?">${ENVAT.map(x=>`<label><input type="radio" name="envat" value="${x[0]}" data-c="envAt"${E.at===x[0]?' checked':''}><span><b>${x[1]}</b>${/^(con|k8)/.test(x[0])&&!LIVE?' '+tag('container'):''}<small>${x[2]}</small></span></label>`).join('')}</div>
+   ${vm?`<h3 id="hvl">Which hypervisor?</h3>${pickBtn('envHv','hvl')}`:''}
+   <h3>With the SUSE Labs app${LIVE?'':' '+tag('desktop')}</h3><p class="note" style="margin:0">Click the icon. The app finds the console by itself, starts it if needed and opens it in a window of its own. For Windows, macOS and Linux.</p>
+   <h3>Without the app</h3><div class="envw">${way}</div>
+   ${vm||E.at==='other'?`<div class="row sp"><span class="note">This way with a real console</span>${nat?'<span class="tag ok">tried out</span>':'<span class="tag ne">not tried yet</span>'}</div>`:''}
+   ${LIVE?'':'<span class="note">Login with a one-time link; the port stays on loopback. Access from other devices is not planned for now.</span>'}`}
+/* labs on the own hardware: they may run elsewhere than the console */
+const LOCW=[['ok','possible','Linux computer','Directly. The simplest way.'],['ok','possible','Server with Proxmox, KVM or Harvester','In a VM, if nested virtualization is switched on.'],['wa','possible','Windows','In WSL 2, or in a VM of Hyper-V or VMware that passes virtualization on.'],['ba','not possible','VM in VirtualBox','It offers no reliable nested virtualization.'],['ba','not possible','Mac','macOS has no KVM, and the labs need an x86 processor.']];
+const locCard=()=>`<section class="card"><h2>Labs on your own hardware <span class="soon">planned</span></h2><p class="note" style="margin:0">Console and labs may sit in different places: the console reaches KVM over SSH. For example, the console runs in VirtualBox and the labs run in WSL 2 next to it.</p>
+  ${LOCW.map(x=>`<div class="row sp aig"><span style="flex:1 1 200px"><b>${x[2]}</b><small>${x[3]}</small></span><span class="tag ${x[0]}">${x[1]}</span></div>`).join('')}<p class="note" style="margin:0">None of this has been tried yet. The hardware check shows what fits on your computer.</p></section>`;
 
 const hot=self.claude?.hot;
 let S;
-const fresh=()=>({clock:0,speed:60,month:61.8,login:372,sso:null,provider:'AWS',loc:'eu-central-1',tab:'images',jobView:null,seq:3,mode:'app',budget:{amt:100,warn:80},orph:null,
+const fresh=()=>({clock:0,speed:60,month:61.8,login:372,sso:null,provider:'AWS',loc:'eu-central-1',tab:'images',jobView:null,seq:3,budget:{amt:100,warn:80},orph:null,
   labs:{rancher:{img:{manager:'OK',ops:'OK',production:'OK'},sb:null,cred:{'AppCo token':1,'SCC registration code':1,'SUSE Observability licence':1,'Docker Hub token':0},scen:[]},
         harvester:{img:{host:'OK'},sb:{st:'running',left:221,perm:false,ttl:6,loc:'eu-central-1'},cred:{},scen:[]},
         mlm:{img:{host:'STALE'},sb:null,cred:{},scen:[]}},
@@ -928,7 +958,7 @@ function side(){const r=route();const cur=n=>r===n?' aria-current="page"':'';
   ${S.recipes.length?`<div class="lbl">My recipes</div>`+S.recipes.map((rc,i)=>`<a href="#composer" data-a="loadRecipe" data-i="${i}">${esc(rc.name)}</a>`).join(''):''}
   <div class="lbl">Operate</div>
   <a href="#fleet"${cur('fleet')}>Fleet${tag('fleet')}${S.fleet.st?'<span class="dot" style="background:#4ADE9A"></span>':''}</a>
-  <a href="#assistant"${cur('assistant')}>Assistant${tag('assistant')}</a>
+  <a href="#assistant"${cur('assistant')}>Assistant${aiOn()?tag('assistant'):'<span class="soon">off</span>'}</a>
   <a href="#jobs"${cur('jobs')}>Jobs${running_?`<span class="pill">${running_}</span>`:''}</a>
   <a href="#system"${cur('system')}>System</a>
   <a href="#status"${cur('status')}>Status & roadmap</a>
@@ -1145,7 +1175,7 @@ function suStep(i){const U=S.su;
    `${suLine(!suBad().length,'Connection',U.net?.checks?'problem found':'not checked',1)}`+U.labs.map(id=>{const m=suMiss(id),im=suImg(id);return `<div class="lgi"><b translate="no">${esc(LABS[id].name)}</b>${suLine(suThere(id),'Scripts of the lab','missing')}${suThere(id)?'':suHow(id)}${suLine(loggedIn(),'Login','missing',2)}${suLine(!m.length,'Credentials',`${m.length} missing`,3)}
     <div class="row sp sul"><span>${im?'<i class="uok" aria-hidden="true">✓</i> ':''}Images</span><span class="tag ${im?'ok':'ne'}">${im?'ok':'not built yet'}</span></div>
     ${suOk(id)?`<div class="row"><button class="btn pri" data-a="suLabGo" data-id="${id}" data-t="${im?'sandbox':'images'}">${im?'Go to the start':'Go to the image build'}</button></div>`:''}</div>`}).join('')+
-   '<p class="note" style="margin:0">The assistant has a setup of its own. The labs do not need it. <a href="#assistant">Set up the assistant</a></p>']}
+   (aiOn()?'<p class="note" style="margin:0">The assistant has a setup of its own. The labs do not need it. <a href="#assistant">Set up the assistant</a></p>':'<p class="note" style="margin:0">There is also an assistant with AI. It is switched off, and the labs do not need it. <a href="#assistant">What would it do?</a></p>')]}
 function vSetup(){const U=suGet(),i=U.i,last=i===SUS.length-1,[h,t,b]=suStep(i),n=i+1;
   return header('First setup')+(LIVE?'':planned('setup'))+`<div class="suw"><section class="card"><div class="sup" aria-hidden="true"><i style="width:${n/SUS.length*100}%"></i></div>
    <ol class="sus">${SUS.map((s,k)=>`<li><button data-a="suGo" data-i="${k}"${k===i?' aria-current="step"':''}>${s}</button></li>`).join('')}</ol>
@@ -1454,11 +1484,38 @@ const IVQ={
  ver:['Does it have to be a certain version?','Version',a=>[['auto','Let the interview decide'],...IVB[a.product].map(b=>[b.id,`<span translate="no">${b.v}</span>`,b.st==='tested'?'tested':'candidate, not tested yet'])]],
  where:['Where should it run?','Where',a=>[['aws',pv('AWS',1)+' <span translate="no">AWS</span>',ivPlan(a,'aws')],['gcp',pv('GCP',1)+' <span translate="no">Google Cloud</span>',ivPlan(a,'gcp')],['azure',pv('Azure',1)+' <span translate="no">Microsoft Azure</span>',ivPlan(a,'azure')],['kvm',pv('KVM',1)+' Local KVM',ivPlan(a,'kvm')]]],
  player:['Do you want to use the lab player?','Lab player',()=>[['no','Without lab player'],['yes','With the existing track'],['new','As the basis for a new track']]]};
-const iv=()=>S.iv||(S.iv={on:1,i:0,a:{}});
-const ivNeed=a=>IVN[a.product]?.find(n=>n[0]===a.need);
+const iv=()=>{const I=S.iv||(S.iv={on:1,i:0,a:{}});I.say=I.say||{};return I};
+/* one topic, or several at once: then a version only fits if it covers all of them, and the least mature one counts */
+function ivNeed(a){const l=(IVN[a.product]||[]).filter(n=>[].concat(a.need||[]).includes(n[0]));if(l.length<2)return l[0];
+  const m={};for(const b of IVB[a.product]){const x=l.map(n=>n[2][b.id]);if(x.every(Boolean))m[b.id]=x.includes('exp')?'exp':x.includes('ga')?'ga':'std'}
+  return [l.map(n=>n[0]).join('+'),l.map(n=>n[1]),m,l.map(n=>n[3]).filter(Boolean),l.some(n=>n[4])?1:0]}
+/* Free text (only here in the simulator for now): this preview knows sample sentences and some key words. In the real console the
+   model translates what somebody writes into the topics of the catalogue. It never picks the image: that is ivResult(). */
+const IVX={goal:['A customer wants to see it before they decide.',['poc']],product:['It is about virtual machines.',['harvester']],
+ need:{harvester:['A network like the one from VMware, and a VM that moves while it is running.',['nsx','live']],rancher:['We want to find out which pod disturbs the others.',['obs']],mlm:['There are 40 servers to patch, and some old CentOS machines.',['patch','lib']]},
+ mat:['It only has to work for a demo.',['exp']],ver:['The same version as at the customer.','ask'],where:['On my own computer, without a cloud.',['kvm']],player:['The guests work through it on their own.',['yes']],
+ more:{harvester:['And snapshots would be nice, if there is time.',['snap']],rancher:['And zero trust would be nice, if there is time.',['zero']],mlm:['And content from dev to prod would be nice, if there is time.',['clm']]}};
+const ivx=k=>{const x=IVX[k];return Array.isArray(x)?x:x[iv().a.product]};
+const IVW={goal:[['poc',/\bpoc\b|proof of concept|customer|kunde/i],['compare',/compar|vergleich|\bvs\b/i],['bug',/\bbug|reproduc|fehler|problem/i],['train',/training|schulung|workshop/i],['track',/\btrack\b/i],['feature',/feature|funktion/i]],
+ product:[['harvester',/harvester|virtuali[sz]|\bvms?\b|vmware|kubevirt/i],['rancher',/rancher|kubernetes|\bk8s\b|cluster/i],['mlm',/\bs?mlm\b|multi-linux|suse manager|uyuni|patch/i]],
+ need:[['guest',/guest cluster|gastcluster/i],['nsx',/\bnsx\b/i],['net',/overlay|\bvpc\b/i],['nat',/\bnat\b/i],['live',/live.?migra|vmotion/i],['snap',/snapshot|restore/i],['down',/downstream/i],['zero',/zero.?trust|neuvector|suse security/i],['obs',/observab|noisy/i],['patch',/patch|\bcve/i],['lib',/liberat|\brhel\b|centos/i],['clm',/lifecycle|dev.{1,9}prod/i]],
+ mat:[['ga',/\bga\b|producti/i],['exp',/experiment|\bdemo\b/i]],ver:[['1.8',/\b1\.8\b/],['1.9',/\b1\.9\b/]],where:[['aws',/\baws\b|amazon/i],['gcp',/\bgcp\b|google/i],['azure',/azure/i],['kvm',/\bkvm\b|laptop|lokal|\blocal/i]],player:[['no',/without|ohne/i],['new',/\bnew\b|neue/i],['yes',/player/i]]};
+/* what it understood: ids of answers, 'ask' for a question back, or nothing */
+function ivRead(k,t){const x=ivx(k),q=k==='more'?'need':k,all=IVQ[q][2](iv().a).map(o=>o[0]);let ids=[tr(x[0]),x[0]].includes(t.trim())?x[1]:IVW[q].filter(w=>w[1].test(t)).map(w=>w[0]);
+  if(ids==='ask')return 'ask';ids=ids.filter(i=>all.includes(i)&&!(k==='more'&&[].concat(iv().a.need||[]).includes(i)));return q==='need'?ids:ids.slice(0,1)}
+const ivText=k=>{const I=iv(),t=I.say[k]||'',lv=aiLevel(),can=lv==='small'||lv==='large',R=I.read?.k===k?I.read:null,q=k==='more'?'need':k;
+  const nm=i=>`<b>${IVQ[q][2](I.a).find(o=>o[0]===i)[1]}</b>`;
+  return `<div class="ivtx"><label class="k" for="ivsay">${k==='more'?'Everything that did not fit anywhere':'Or in your own words'}</label><textarea class="in" id="ivsay" rows="2" data-c="ivNote" maxlength="600" aria-describedby="ivsayh">${esc(t)}</textarea>
+   ${can?'<div class="row"><button class="btn sm" data-a="ivEx">Try a sample sentence</button><button class="btn sm" data-a="ivAsk">Understand this</button></div>':''}
+   <span class="k" id="ivsayh">${can?'This preview only knows the sample sentences and some key words.':'Kept as a note, next to your recipe.'}</span>
+   ${lv==='small'&&t.length>160?'<div class="banner wa">That is a lot at once for a small model. Better split it, or use the buttons.</div>':''}
+   ${!R?'':R.ids==='ask'?'<div class="ivrd"><b>A question back</b><span>Which version does the customer use? Pick it above. If you do not know, let the interview decide.</span></div>'
+     :R.ids.length?`<div class="ivrd"><span>Understood as:</span><div class="ivrl">${R.ids.map(nm).join('')}</div><div class="row"><button class="btn sm pri" data-a="ivYes">That is right</button><button class="btn sm" data-a="ivNo">No, I pick myself</button></div></div>`
+     :'<div class="ivrd"><b>The catalogue knows nothing about this</b><span>So nothing is recommended for it. Your text stays as a note. You can start fresh without an image and try it out.</span></div>'}</div>`};
+const ivNotes=()=>ivSteps().map(k=>[k==='more'?'Anything else':IVQ[k][1],(iv().say[k]||'').trim()]).filter(x=>x[1]);
 /* only ask what is still open: one product with a profile, no maturity without experimental parts, one version, new track */
 function ivSteps(){const a=iv().a,q=['goal'];if(a.goal==='compare'){const p=Object.keys(IVN).filter(k=>IVN[k].some(n=>n[4]));if(p.length===1)a.product=p[0];else q.push('product')}else q.push('product');
-  q.push('need');const n=ivNeed(a);if(!n||Object.values(n[2]).includes('exp'))q.push('mat');if(!a.product||IVB[a.product].length>1)q.push('ver');q.push('where');if(a.goal!=='track')q.push('player');return q}
+  q.push('need');const n=ivNeed(a);if(!n||Object.values(n[2]).includes('exp'))q.push('mat');if(!a.product||IVB[a.product].length>1)q.push('ver');q.push('where');if(a.goal!=='track')q.push('player');if(!LIVE)q.push('more');return q}
 /* images per lab and region (sample data; snapshot storage at a sample $0.05 per GB and month) */
 const AMI_GB=.05,AMIS0={harvester:[['ami-0c41e9a7d2f1b8350','1.8','host','Harvester 1.8.2','2026-12-14',62,'current',1],['ami-07d2b6e1f9a3c4410','1.8','host','Harvester 1.8.1','2026-10-02',60,'replaced'],['ami-0f83a1c5e7b2d9614','1.7','host','Harvester 1.7.3','2026-08-21',57,'retiring']],
  rancher:[['ami-0a9d3c7e1b5f2846d','2.15','manager','Rancher Prime 2.15.3','2026-12-11',18,'current'],['ami-0e5b7f2a9c1d3864b','2.15','ops','Rancher Prime 2.15.3','2026-12-11',41,'current'],['ami-03c8e1d6a4b9f2705','2.15','production','Rancher Prime 2.15.3','2026-12-11',27,'current'],['ami-0b6f4a2c8e3d1957a','2.14','production','Rancher Prime 2.14.5','2026-09-10',26,'kept',0,'PoC for customer X until March 2027']],
@@ -1501,22 +1558,23 @@ function ivResult(){if(LIVE)return LIVE.interview(iv());const a=iv().a,p=a.produ
 function ivCard(){const I=iv(),Q=ivSteps();
   if(!I.on)return `<section class="card ivbar"><div><h2>Interview${lifeTag()}</h2><span class="note">Finds out whether the images of existing labs can still be used or whether one or more new ones have to be built.</span></div><button class="btn" data-a="ivOpen">Start the interview</button></section>`;
   const top=x=>`<div class="row sp"><h2>Interview${lifeTag()}</h2><span class="stepn">${x}</span></div>`;
-  if(I.i<Q.length){const [t,,f]=IVQ[Q[I.i]];return `<section class="card" id="ivcard" aria-label="Interview">${top(`Question ${I.i+1} of ${Q.length}`)}${I.i?'':'<p class="note" style="margin:0">Finds out whether the images of existing labs can still be used or whether one or more new ones have to be built.</p><p class="note" style="margin:0">A few questions about the purpose. You do not need to know any version numbers.</p>'}
-   <div class="prog"><i style="width:${I.i/Q.length*100}%"></i></div><h3 style="font-size:17px">${t}</h3>
-   <div class="opt iv">${f(I.a).map(o=>`<button aria-pressed="${I.a[Q[I.i]]===o[0]}" data-a="ivSet" data-k="${Q[I.i]}" data-v="${o[0]}"><strong>${o[1]}</strong>${o[2]?`<span>${o[2]}</span>`:''}</button>`).join('')}</div>
+  if(I.i<Q.length){const k=Q[I.i],more=k==='more',[t,,f]=more?['Anything else?','',()=>[]]:IVQ[k],mul=k==='need'&&!LIVE,sel=[].concat(I.a[k]??[]);return `<section class="card" id="ivcard" aria-label="Interview">${top(`Question ${I.i+1} of ${Q.length}`)}${I.i?'':'<p class="note" style="margin:0">Finds out whether the images of existing labs can still be used or whether one or more new ones have to be built.</p><p class="note" style="margin:0">A few questions about the purpose. You do not need to know any version numbers.</p>'}
+   <div class="prog"><i style="width:${I.i/Q.length*100}%"></i></div>${LIVE?'':aiLine(!I.i)}<h3 style="font-size:17px">${t}</h3>${mul?'<p class="note" style="margin:0">You can pick several.</p>':''}
+   <div class="opt iv"${more?' hidden':''}>${f(I.a).map(o=>`<button aria-pressed="${sel.includes(o[0])}" data-a="ivSet" data-k="${k}" data-v="${o[0]}"><strong>${o[1]}</strong>${o[2]?`<span>${o[2]}</span>`:''}</button>`).join('')}</div>${LIVE?'':ivText(k)}
+   ${mul||more?`<div class="row"><button class="btn pri" data-a="ivNext"${mul&&!sel.length?' disabled':''}>${more?'To the result':'Next'}</button></div>`:''}
    <div class="row sp">${I.i?'<button class="btn sm" data-a="ivBack">Back</button>':'<span></span>'}<button class="lnk" data-a="ivSkip">Skip the interview</button></div></section>`}
   const a=I.a,r=ivResult();if(!r)return `<section class="card" id="ivcard" aria-label="Interview">${top('Result')}<p class="note" style="margin:0">Checking…</p></section>`;
   const no=v=>`<span translate="no">${v}</span>`,mt={ga:no('GA'),exp:'<span>experimental</span>',std:no('GA')},busy=!LIVE&&r.b&&ivBuilding(r.p,r.b.id),player=a.goal==='track'?'new':a.player;
   const pl=player==='no'?'not used':player==='new'?'new track, starts empty':!r.b?'none':IVTRACK[r.p][r.b.id]===1?'the track works with this version':IVTRACK[r.p][r.b.id];
-  const first=r.b&&r.b.id===IVB[r.p][0].id,labels=Q.map(k=>[IVQ[k][1],IVQ[k][2](a).find(o=>o[0]===a[k])?.[1]||'']);
+  const first=r.b&&r.b.id===IVB[r.p][0].id,labels=Q.filter(k=>k!=='more').map(k=>[IVQ[k][1],IVQ[k][2](a).filter(o=>[].concat(a[k]).includes(o[0])).map(o=>`<span>${o[1]}</span>`).join('<br>')]),notes=LIVE?[]:ivNotes(),open=[].concat(r.n[3]||[]);
   return `<section class="card" id="ivcard" aria-label="Interview">${top('Result')}<div class="ivres ${r.k}"><b>${r.t}</b><span>${r.s}</span></div>
    <div class="kv">${r.aws?`<span>Your image</span><span>${r.have.length?no(r.have.map(b=>b.v+(b.c?' · '+b.c:'')).join('<br>')):'none'}</span>`:''}${r.b?`<span>Needed</span><span>${no(r.b.v+(r.b.c?' · '+r.b.c:''))}</span><span>Maturity</span>${mt[r.n[2][r.b.id]]}`:''}
-    ${r.k==='wa'&&r.aws&&!busy&&!LIVE?`<span>New images</span><span>1 image · host · about ${BUILD.def.reduce((x,y)=>x+y[1],0)} min</span><span>Cost</span>${cst('AWS','about '+money(lab(r.p).rate*.9))}`:''}<span>Lab player</span><span>${pl}</span>${r.n[3]?`<span>Open points</span><span>${r.n[3]}</span>`:''}</div>
+    ${r.k==='wa'&&r.aws&&!busy&&!LIVE?`<span>New images</span><span>1 image · host · about ${BUILD.def.reduce((x,y)=>x+y[1],0)} min</span><span>Cost</span>${cst('AWS','about '+money(lab(r.p).rate*.9))}`:''}<span>Lab player</span><span>${pl}</span>${open.length?`<span>Open points</span><span>${open.map(x=>`<span>${x}</span>`).join('<br>')}</span>`:''}</div>
    ${r.n[4]?'<p class="note" style="margin:0">The comparison is a basis for discussion, not proof of equivalence.</p>':''}
    ${r.b&&!r.aws?'<div class="banner ne">This provider is still planned.</div>':''}${busy?'<div class="banner wa">The image is being built. You can follow it under Jobs.</div>':''}
    <div class="row">${r.k==='ok'?`<button class="btn pri" data-a="ivUse">${LIVE?'Open the lab':'Set up this lab'}</button>`:''}${r.k==='wa'&&r.aws&&!busy&&(!LIVE||r.build)?`<button class="btn pri" data-a="ivBuild"${loggedIn()&&!activeJob(r.p,'build')?'':' disabled'}>Build the new image</button>${(LIVE?r.fresh:r.p==='harvester')?'<button class="btn" data-a="ivUse">Start fresh without an image</button>':''}`:''}
     <button class="btn" data-a="ivBack">Back</button><button class="btn" data-a="ivOpen">Start over</button></div>
-   <details><summary class="note" style="cursor:pointer;min-height:32px">Your answers</summary><div class="kv">${labels.map(l=>`<span>${l[0]}</span><span>${l[1]}</span>`).join('')}</div></details></section>`}
+   <details><summary class="note" style="cursor:pointer;min-height:32px">Your answers</summary><div class="kv">${labels.map(l=>`<span>${l[0]}</span><span>${l[1]}</span>`).join('')}</div></details>${notes.length?`<div class="ivrd"><b>Your notes</b>${notes.map(x=>`<span><span>${x[0]}</span>: <span translate="no">${esc(x[1])}</span></span>`).join('')}</div>`:''}</section>`}
 
 /* ---------- lifecycle (plan 4): lab release, upstream sources, product support, chapter status ----------
    Stands as of 22 Dec 2026, looked up in the lab repositories, upstream and the SUSE lifecycle page; the actions are simulated. */
@@ -1569,6 +1627,24 @@ git diff --stat a6315d0 tmm/main -- tracks/ modules/ challenges.yml</pre>`:''}${
    <p class="note" style="margin:0">${C.chNote}</p></section>`}
 function lcOverview(){const ids=Object.keys(LC).filter(i=>!LIVE||S.lc?.[i]);return !ids.length?'': `<section class="card" aria-label="Lifecycle"><div class="row sp"><h2>Lifecycle${lifeTag()}</h2></div>${ids.map(id=>{const [u,m,q]=lcCount(id);return `<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--soft)"><span class="row" style="gap:10px;flex-wrap:nowrap">${ico(lab(id))}<span>${esc(lab(id).name)}</span></span><div class="row">${u?`<span class="tag wa">${u} update${u>1?'s':''}</span>`:''}${m?`<span class="tag ba">${m} support warning${m>1?'s':''}</span>`:''}${q?'<span class="tag ne">not checked</span>':''}${!u&&!m&&!q?'<span class="tag ok">up to date</span>':''}<a class="btn sm" style="display:grid;place-items:center;text-decoration:none" href="#lab-${id}" data-a="tab" data-t="life">Open</a></div></div>`}).join('')}</section>`}
 
+/* ---------- with or without AI ----------
+   Off until somebody switches it on: no chat button, no steps in the tour, no question to any model. The labs never need it. */
+let AIW=null;const aiOn=()=>(AIW??=store.get('suse-labs-sim-ai')||'off')==='own';
+const AIOFF=[['Asking about your labs in your own words','The same facts are on the pages.'],['Free text in the interview is understood','You pick the answers with buttons. What you write stays as a note.',1],['Looking into the running products by asking','Their own web interfaces show it.',1]];
+const AISAME=['Starting, extending and removing labs','Images, jobs and workshops','Costs, budget and warnings','The recommendation of the interview: it comes from the catalogue, not from an AI'];
+function aiCard(){const on=aiOn(),o=(v,t,x,off)=>`<label${off?' class="aioff"':''}><input type="radio" name="ai" value="${v}" data-c="ai"${v===(on?'own':'off')?' checked':''}${off?' disabled':''}><span><b>${t}</b>${off?' <span class="soon">planned</span>':''}<small>${x}</small></span></label>`;
+  return `<section class="card aic"><h2>With or without AI?</h2><div class="radio" role="radiogroup" aria-label="With or without AI?">${o('off','Without AI','Everything you need for your labs works.')}${o('own','With a model of your own','It runs on your computer or in your network, with Ollama or Strata. No question leaves it.')}${o('cloud','With a cloud model','Your questions then go to the provider you choose.',1)}</div>
+   <p class="note" style="margin:0">You can change this at any time. Without AI the console asks no model and shows no chat.</p></section>`}
+const aiNo=()=>`<div class="two"><section class="card"><h2>What you go without</h2>${AIOFF.filter(x=>!LIVE||!x[2]).map(x=>`<div class="aig"><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</section>
+  <section class="card"><h2>What stays the same</h2>${AISAME.map(x=>`<div class="row aiy"><i class="uok" aria-hidden="true">✓</i><span>${x}</span></div>`).join('')}</section></div>`;
+/* what to expect from free text. A rough guess by the size of the model, and it says so */
+function aiLevel(){if(!aiOn())return 'off';if(!aiReady())return 'wait';const C=CS();return mInfo(C.eng,C.model)[1]<=8?'small':'large'}
+const AILV={off:['ne','without AI','Pick the answers with the buttons. What you write is kept as a note.','Switch the assistant on'],wait:['wa','not set up yet','Pick the answers with the buttons. What you write is kept as a note.','Set up the assistant'],
+ small:['wa','small model','Short, simple sentences work. If your reason is long or complex, use the buttons as well.','Choose another model'],large:['ok','large model','It can also take a longer description apart. Check what it has understood.','Choose another model']};
+function aiLine(full){const k=aiLevel(),L=AILV[k],mcp=(k==='small'||k==='large')&&Object.keys(MCPS).some(x=>x!=='con'&&!mWhy(x));
+  return `<div class="ivai"><div class="row"><b>Your own words</b><span class="tag ${L[0]}">${L[1]}</span>${mcp?'<span class="tag ok">with MCP</span>':''}</div>${full?`<p class="note" style="margin:0">${L[2]}</p>${k==='small'||k==='large'?`<p class="note" style="margin:0">${mcp?'Through MCP it can also look into your running products.':'It cannot look into your running products: that needs MCP and a running lab.'} <span>This is a rough guess by the size of the model.</span></p>`:''}
+   <p class="note" style="margin:0">The recommendation always comes from the catalogue. It is just as reliable without AI.</p><a class="note" href="#assistant">${L[3]}</a>`:''}</div>`}
+
 /* ---------- assistant (plan 5): chat with a local model that answers through MCP tools ----------
    The answers are scripted samples in every language; the status answer is built from the simulation state. */
 const CS=()=>S.chat||(S.chat={msgs:[],eng:'ollama',where:'host',model:'gpt-oss:20b',seq:0,at:null,busy:false});
@@ -1585,6 +1661,8 @@ const HWV={vbox:{fit:12,t:'VirtualBox · no GPU passthrough',m:'virtual machine 
   rec:{eng:'ollama',where:'vm',model:'qwen3:4b'},why:VMWHY,no:'Strata in the lab VM: VirtualBox passes no graphics card through here.'},
  vmware:{fit:12,t:'VMware Workstation · no GPU passthrough',m:'virtual machine · VMware Workstation',cpu:'AMD Ryzen 7 PRO 8840HS · 8 vCPUs',gpu:'VMware SVGA 3D · virtual, no compute',mem:'16 GB RAM',k:{cpu:8,mem:16,own:[2,4],disk:200,how:'nested virtualization'},strata:false,gpuOk:false,score:0,
   rec:{eng:'ollama',where:'vm',model:'qwen3:4b'},why:VMWHY,no:'Strata in the lab VM: VMware Workstation passes no graphics card through.'},
+ hyperv:{fit:12,t:'Hyper-V · no GPU passthrough',m:'virtual machine · Hyper-V',cpu:'AMD Ryzen 7 PRO 8840HS · 8 vCPUs',gpu:'Hyper-V video · virtual, no compute',mem:'16 GB RAM',k:{cpu:8,mem:16,own:[2,4],disk:200,how:'nested virtualization'},strata:false,gpuOk:false,score:0,
+  rec:{eng:'ollama',where:'vm',model:'qwen3:4b'},why:VMWHY,no:'Strata in the lab VM: Hyper-V passes no graphics card through here.'},
  proxmox:{fit:24,t:'Proxmox · GPU passthrough',m:'virtual machine · Proxmox (KVM)',cpu:'AMD Ryzen 9 7950X · 16 vCPUs',gpu:'GeForce RTX 4090 · passed through, 24 GB',mem:'64 GB RAM',k:{cpu:16,mem:64,own:[2,6],disk:500,how:'nested virtualization'},strata:true,gpuOk:true,score:3,
   rec:{eng:'ollama',where:'vm',model:'gpt-oss:20b'},why:PTWHY},
  libvirt:{fit:24,t:'libvirt/KVM · GPU passthrough',m:'virtual machine · KVM (libvirt)',cpu:'AMD Ryzen 9 7950X · 16 vCPUs',gpu:'Radeon RX 7900 XTX · passed through, 24 GB',mem:'64 GB RAM',k:{cpu:16,mem:64,own:[2,6],disk:500,how:'nested virtualization'},strata:true,gpuOk:true,score:3,
@@ -1611,7 +1689,7 @@ function hwKvm(){const seen=kSeen();if(!seen.length)return '';const ok=!KH().blo
   return `<div class="hwrec"><h3>Labs on local KVM <span class="soon">planned</span></h3>${seen.map(x=>{const k=HW()[x].k,f=kFree(k);return `<div class="kv"><span>${x==='vm'?'Computer of the console':'Host'}</span><span>${k.no?'<b>not possible</b>':`<b>possible</b> · <span>${k.how}</span> · <span>${`${f.cpu} threads and ${f.mem} GiB for labs`}</span>`}</span></div>${k.no||k.note?`<p class="k" style="margin:0">${k.no||k.note}</p>`:''}`}).join('')}
    ${ok?`<div class="hwfit">${Object.entries(NEEDS).filter(e=>e[1]).map(([id,n])=>{const v=V[fitHost(n)];return `<div class="row sp"><span translate="no">${esc((LABS[id]||PLAB[id]).name)}</span><span class="tag ${v[0]}">${v[1]}</span></div>`}).join('')}</div>`:''}</div>`}
 function hwCard(kvm){const C=CS(),H=HW(),busy=activeJob('system','hwchk'),r=hwRec(),src=hwBest(),applied=r&&C.eng===r.eng&&C.where===r.where&&C.model===r.model,nos=[H.vm?.no,H.host?.no].filter(Boolean);
-  return `<section class="card hwc"><h2>Hardware</h2><p class="note" style="margin-top:0">${kvm?'Checks CPU, memory, disk space and virtualization of the computer of the console and, if that is a VM, of its host. The result says which labs can run on local KVM; the assistant uses it too.':'Checks CPU, graphics and memory where the model would run, and recommends engine and location.'}</p>${matchMedia('(pointer:coarse)').matches?'<p class="note warnline" style="margin:0">On a phone or tablet the host check cannot run: it needs a terminal on the host. The console keeps the last result, so check once at the computer.</p>':''}
+  return `<section class="card hwc"><h2>Hardware</h2><p class="note" style="margin-top:0">${kvm?(aiOn()?'Checks CPU, memory, disk space and virtualization of the computer of the console and, if that is a VM, of its host. The result says which labs can run on local KVM; the assistant uses it too.':'Checks CPU, memory, disk space and virtualization of the computer of the console and, if that is a VM, of its host. The result says which labs can run on local KVM.'):'Checks CPU, graphics and memory where the model would run, and recommends engine and location.'}</p>${matchMedia('(pointer:coarse)').matches?'<p class="note warnline" style="margin:0">On a phone or tablet the host check cannot run: it needs a terminal on the host. The console keeps the last result, so check once at the computer.</p>':''}
    ${!H.open&&!H.vm&&!H.host?'<button class="btn" data-a="hwOpen">Check hardware</button>':`<div class="row hwbtns"><button class="btn" data-a="hwVm"${busy?' disabled':''}>Check the computer of the console</button><button class="btn" data-a="hwHost"${H.wait?' disabled':''}>Check the host</button></div>
     <span class="k" id="hwvsmpl">Simulation: sample VM</span>${pickBtn('hwVm','hwvsmpl')}`}
    ${busy?'<p><b>Checking the computer of the console…</b></p>':''}
@@ -1724,9 +1802,9 @@ function mcpCard(){const m=MC(),w=m.way,ks=Object.keys(MCPS),n=ks.filter(k=>!mWh
      <div class="scb"><div class="kv"><span>Status</span><span>${p[3]}</span>${p[4]?`<span>Tools, for example</span><span class="mono" translate="no">${p[4]}</span>`:''}<span>Server</span><span${/ /.test(p[6])&&k!=='rodeo'?'':' class="mono" translate="no"'}>${p[6]}</span></div>${p[5]?`<p class="note">${p[5]}</p>`:''}</div></details>
      <div class="mst">${LIVE?`<span class="tag ${fix?'ok':'ne'}">${fix?'connected':'planned'}</span>`:`<span class="tag ${y?'ne':'ok'}">${y||'connected'}</span>${y&&y!=='switched off'?mGo(k):''}${fix||w==='liz'?'':`<button class="btn sm" data-a="mOn" data-k="${k}" aria-pressed="${!!m.on[k]}" aria-label="${m.on[k]?'Switch off':'Switch on'}: ${p[0]}">${m.on[k]?'Switch off':'Switch on'}</button>`}`}</div></div>`}).join('')}</div>
    <p class="note" style="margin:0">Proposals such as starting a lab only run after you confirm them. Secrets and credentials never reach the model.</p></section>`}
-function vAssist(){const C=CS(),busy=C.busy,chk=activeJob('system','chatchk'),ok=t=>`<span class="tag ok">${t}</span>`;
+function vAssist(){if(!aiOn())return header('Assistant')+aiCard()+aiNo();const C=CS(),busy=C.busy,chk=activeJob('system','chatchk'),ok=t=>`<span class="tag ok">${t}</span>`;
   const chatCard=DOCK().on?`<section class="card" aria-label="Chat"><h2>Chat</h2><p class="note" style="margin:0">The chat is open in the chat window.</p><div class="row"><button class="btn" data-a="dock">Show the chat here</button></div></section>`:null;
-  return header('Assistant')+(LIVE?'':planned('chat'))+`<div class="two chwrap">${chatCard||`<section class="card" aria-label="Chat"><div class="row sp"><h2>Chat</h2><div class="row"><span class="mono k" translate="no">${C.model?esc(C.model)+' · ':''}${C.eng==='strata'?'Strata':'Ollama'}${LIVE?'':' · '+(cNoGpu(C)?'no GPU':cVmCpu(C)?'CPU':'GPU')}</span><button class="btn sm" data-a="chatClear"${C.msgs.length?'':' disabled'}>Clear chat</button></div></div>
+  return header('Assistant')+(LIVE?'':planned('chat'))+aiCard()+`<div class="two chwrap">${chatCard||`<section class="card" aria-label="Chat"><div class="row sp"><h2>Chat</h2><div class="row"><span class="mono k" translate="no">${C.model?esc(C.model)+' · ':''}${C.eng==='strata'?'Strata':'Ollama'}${LIVE?'':' · '+(cNoGpu(C)?'no GPU':cVmCpu(C)?'CPU':'GPU')}</span><button class="btn sm" data-a="chatClear"${C.msgs.length?'':' disabled'}>Clear chat</button></div></div>
    <div class="chlog" id="chatlog" aria-live="polite">${C.msgs.length?C.msgs.map(cMsg).join(''):'<p class="note" style="margin:0">Ask about your labs. The assistant looks things up with its tools first and names its sources.</p>'}</div>
    ${LIVE?'':`<p class="note" style="margin:0"><span>Can look into:</span> <span>${Object.keys(MCPS).filter(k=>!mWhy(k)).map(k=>k==='con'?'<span>This console</span>':nx(MCPS[k][0])).join(', ')}</span> · <button class="lnk" data-a="mShow">Change</button></p>`}
    <div class="cqs">${CQ.map(q=>`<button class="cq" data-a="chatAsk" data-k="${q[0]}" data-cbusy${busy?' disabled':''}>${q[1]}</button>`).join('')}</div>
@@ -1768,7 +1846,8 @@ const PICKS={
   opts:()=>[{v:'side',i:DKI.side,t:'Side panel',off:dkNarrow()?'needs a wider screen':''},{v:'float',i:DKI.float,t:'Floating window'},{v:'full',i:DKI.full,t:'Full screen'}]},
  mCat:{l:'Suggested models',cur:()=>'',set:v=>{CS().pin=v;mAsk(v)},opts:()=>{const C=CS(),m=mMem(C.eng,C.where);return Object.keys(MCAT[C.eng]).filter(n=>!mInst(C).includes(n)).map(n=>{const [g,need,tools]=mInfo(C.eng,n);return {v:n,i:LG(C.eng==='strata'?'llm-strata.svg':'llm-ollama.svg'),t:`<span translate="no">${esc(n)}</span> · ${g} GB · needs ${need} GB`,tag:m!=null&&need>m?`too large for ${m} GB`:tools===0?'no tool calling':''}})}},
  chatModel:{l:'Model',cur:()=>CS().model,set:v=>{CS().model=v},opts:()=>{const C=CS(),m=mMem(C.eng,C.where);return mInst(C).map(n=>{const [g,need,tools]=mInfo(C.eng,n);return {v:n,i:LG(C.eng==='strata'?'llm-strata.svg':'llm-ollama.svg'),t:`<span translate="no">${esc(n)}</span> · ${g} GB`,off:m!=null&&need>m?`too large for ${m} GB`:tools===0?'no tool calling':''}})}},
- hwVm:{l:'Simulation: sample VM',cur:()=>HW().vsample||'vbox',set:v=>{HW().vsample=v},opts:()=>Object.entries(HWV).map(([k,v])=>({v:k,i:LG(HWVI[k],1),t:v.t}))},
+ envHv:{l:'Which hypervisor?',cur:()=>ENV().hv,set:v=>{envSet({hv:v})},opts:()=>Object.entries(HVS).map(([k,v])=>({v:k,i:HVI(k),t:v[0]}))},
+ hwVm:{l:'Simulation: sample VM',cur:()=>HW().vsample||'vbox',set:v=>{HW().vsample=v},opts:()=>Object.entries(HWV).map(([k,v])=>({v:k,i:HVI(k),t:v.t}))},
  hwHost:{l:'Simulation: sample host',cur:()=>HW().sample||'780m',set:v=>{HW().sample=v},opts:()=>Object.entries(HWS).map(([k,v])=>({v:k,i:LG(HWSI[k],1),t:v.t}))},
  provider:{l:'Provider',cur:()=>'aws',set:()=>{},
   opts:()=>[{v:'aws',i:pv('AWS',1),t:'AWS'},{v:'gcp',i:pv('GCP',1),t:'Google Cloud',off:pOff('GCP')},{v:'azure',i:pv('Azure',1),t:'Microsoft Azure',off:pOff('Azure')},{v:'kvm',i:pv('KVM',1),t:'Local KVM (libvirt)',off:pOff('KVM')}]}};
@@ -1889,6 +1968,7 @@ function vComposer(){const c=S.comp,f=fam(c.b),r=calc();
    ${c.life==='perm'&&r.where==='AWS'?`<label class="row" style="font-size:14px"><input type="checkbox" id="pause" data-c="pause"${c.pause?' checked':''} style="width:20px;height:20px"> may be paused at night (VM disks on EBS)</label>`:''}
    ${missing.map(m=>`<div class="banner ba">${m} missing. Add it under Credentials.</div>`).join('')}
    <details><summary class="note" style="cursor:pointer;min-height:32px">VM list</summary>${r.vm.map(v=>`<div class="row sp note"><span>${esc(v[0])}</span><span>${v[1]} vCPU · ${v[2]} GiB</span></div>`).join('')}</details>
+   ${c.notes?.length?`<div class="ivrd"><b>Notes from the interview</b>${c.notes.map(x=>`<span><span>${x[0]}</span>: <span translate="no">${esc(x[1])}</span></span>`).join('')}<button class="btn sm" data-a="noteDel">Delete</button></div>`:''}
    <label class="note" for="rname">Recipe name</label><input class="in" id="rname" data-c="name" value="${esc(c.name)}" placeholder="${esc(compTitle())}">
    <div class="row"><button class="btn" style="flex:1" data-a="saveRecipe">Save recipe</button><button class="btn pri" style="flex:1" data-a="startCustom"${clOn(r.where)&&r.fit?'':' disabled'}>Start lab</button></div></aside></div>`}
 
@@ -1995,7 +2075,7 @@ function sysRows(){if(LIVE)return S.sys||{wait:1,tools:[],repos:[],open:[]};
   return {found,at:found?clockStr(S.updAt):'',open:updOpen(),
     tools:[{k:'sys',ic:'dep-git',n:'System packages',sub:'git 2.51, OpenSSH 10.0, curl 8.14, OpenSSL 3.5',st:'sys'},...DEPS.map(d=>({k:d[0],n:d[1],ic:d[2],v:done(d[0])?d[4]:d[3],sub:d[7]?.[done(d[0])?1:0],nx:nx(d[0],d[6]||d[4]),note:nx(d[0],d[5]||''),st:st(d[0])}))],
     repos:REPOS.map(d=>({k:d[0],n:d[1],v:d[4]&&done(d[0])?d[4]:d[2],size:d[3],nx:d[4]?nx(d[0],d[4]):'',st:d[4]?st(d[0]):'ok'}))}}
-function vSystem(){const m=MODES.find(x=>x[0]===S.mode),R=sysRows(),chk=activeJob('system','check'),up=activeJob('system','update'),found=R.found,open=R.open,busy=labBusy(),run=chk||up;
+function vSystem(){const R=sysRows(),chk=activeJob('system','check'),up=activeJob('system','update'),found=R.found,open=R.open,busy=labBusy(),run=chk||up;
   const state=r=>({ok:'<span class="tag ok">ok</span>',sys:'<span class="tag ok">ok</span>',run:'<span class="tag wa">Running</span>',wait:'<span class="tag wa">waiting</span>',miss:'<span class="tag ba">missing</span>',own:'<span class="tag ne">your own</span>',chg:'<span class="tag ne">changed</span>',unk:'<span class="tag ne">unknown</span>'}[r.st]||
     `<button class="btn sm" data-a="updOne" data-k="${r.k}"${run||busy?' disabled':''} title="Update" aria-label="Update"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Update</span></button>`);
   const note=r=>r.st==='sys'?'<div class="note unote">These come with your operating system and are updated with it.</div>':r.note?`<div class="note unote">${r.note}</div>`:'',cmd=r=>r.cmd?`<div class="usub mono" translate="no">${esc(r.cmd)}</div>`:'';
@@ -2010,20 +2090,19 @@ function vSystem(){const m=MODES.find(x=>x[0]===S.mode),R=sysRows(),chk=activeJo
   <span class="note">An update also installs what the new versions need in addition. If the console did not start with them, it goes back to the old ones.</span>`;
   return header('System')+`<div class="two wide"><section class="card"><h2>Dependencies</h2>${table}
   <span class="note">${found&&!LIVE?`Newest tool versions as of ${UPD_AS}. The real console looks them up live; here nothing is installed.<br>`:''}<span>Git logo by Jason Long, CC BY 3.0. All logos are trademarks of their owners.</span></span>
-  ${LIVE?'</section>':`<h3 class="aidh">For the assistant <span class="soon">planned</span></h3><div class="scroll deps"><table><thead><tr><th>Tool</th><th>Version</th><th>State</th></tr></thead><tbody>
+  ${LIVE||!aiOn()?'</section>':`<h3 class="aidh">For the assistant <span class="soon">planned</span></h3><div class="scroll deps"><table><thead><tr><th>Tool</th><th>Version</th><th>State</th></tr></thead><tbody>
   ${AIDEPS().map(d=>`<tr><td><span class="dep"><i><img src="assets/${d[0]}.svg" alt=""></i><span>${d[1]}<span class="usub aiw">${d[3]}</span></span></span></td><td><span class="mono">${d[2]}</span></td><td>${{ok:'<span class="tag ok">ok</span>',reach:'<span class="tag ok">reachable</span>',idle:'<span class="tag ne">not in use</span>',opt:'<span class="tag ne">optional</span>',nogpu:'<span class="tag wa">no graphics card</span>'}[d[4]]}</td></tr>`).join('')}</tbody></table></div>
   <span class="note">Ollama and Strata run on the computer of the console or on another one. The console only checks that they answer and which version they report; you update them where they run.</span></section>`}
   ${R.repos.length?`<section class="card"><h2>Repositories</h2><div class="scroll deps"><table><thead><tr><th>Repository</th><th>Ref</th><th>Size</th>${found||LIVE?'<th>State</th>':''}</tr></thead><tbody>
   ${R.repos.map(r=>`<tr><td>${esc(r.n)}</td><td><span class="mono">${esc(r.v)}</span>${next(r)}${note(r)}</td><td>${r.size}</td>${found||LIVE?`<td>${state(r)}</td>`:''}</tr>`).join('')}</tbody></table></div>${LIVE?'':'<span class="note">Shallow clones; tracks will move to a cache.</span>'}</section>`:''}
-  ${LIVE?`<section class="card"><h2>Protection</h2><div class="kv"><span>Listens on</span><span>127.0.0.1 only</span><span>Sign-in</span><span>one-time link with a token, printed when the console starts</span><span>Other websites</span><span>cannot send requests: origin check and CSRF token</span><span>Session</span><span>ends after 12 hours or when you log out</span></div></section>`:`<section class="card">${art('network')}<h2>How the browser reaches this console</h2><div class="radio">${MODES.map(x=>`<label><input type="radio" name="mode" value="${x[0]}" data-c="mode"${S.mode===x[0]?' checked':''}> ${x[1]}${x[0]==='container'?tag('container'):x[0]==='app'?tag('desktop'):''}</label>`).join('')}</div>
-  ${S.mode==='container'?planned('container'):''}${m[2]?`<pre class="mono" style="margin:0;padding:12px;border-radius:8px;background:var(--soft);white-space:pre-wrap;font-size:12.5px">${esc(m[2])}</pre>`:'<p style="margin:0">Click the icon. A loading screen appears, the app finds the console by itself, starts it if needed and opens it in a window of its own, without an address bar. For Windows, macOS and Linux.</p>'}<span class="note">Login with a one-time link; the port stays on loopback. Access from other devices is not planned for now.</span>
+  ${LIVE?`${envCard()}</section><section class="card"><h2>Protection</h2><div class="kv"><span>Listens on</span><span>127.0.0.1 only</span><span>Sign-in</span><span>one-time link with a token, printed when the console starts</span><span>Other websites</span><span>cannot send requests: origin check and CSRF token</span><span>Session</span><span>ends after 12 hours or when you log out</span></div></section>`:`${envCard()}
 <h3>Protection</h3><div class="kv"><span>Listens on</span><span>127.0.0.1 only</span><span>Sign-in</span><span>one-time link with a token, printed when the console starts</span><span>Other websites</span><span>cannot send requests: origin check and CSRF token</span><span>Session</span><span>ends after 12 hours or when you log out</span></div></section>`}
   ${suCard()}
   ${LIVE?'':hardCard()}
   ${cntCard(1)}
-  ${LIVE?LIVE.hwCard(1):hwCard(1)}
+  ${LIVE?LIVE.hwCard(1):hwCard(1)+locCard()}
   ${cleanCard()}
-  <section class="card">${art('system')}<h2>This installation</h2><div class="kv">${LIVE?'':`<span>Mode</span><span>${esc(MODES.find(m=>m[0]===S.mode)[1])}</span>`}<span>Version</span><span class="mono">${LIVE?esc(R.ver||'–'):'suse-labs 0.9.0'}</span><span>Labs</span><span>${allLabs().length}</span><span>Operator</span><span>one person per installation</span></div></section>
+  <section class="card">${art('system')}<h2>This installation</h2><div class="kv">${LIVE?'':`<span>Runs</span><span>${ENVAT.find(x=>x[0]===ENV().at)[1]}</span>${ENV().at==='vm'?`<span>Hypervisor</span><span>${HVS[ENV().hv][0]}</span>`:''}`}<span>Version</span><span class="mono">${LIVE?esc(R.ver||'–'):'suse-labs 0.9.0'}</span><span>Labs</span><span>${allLabs().length}</span><span>Operator</span><span>one person per installation</span></div></section>
   ${budCard()}</div>`}
 
 const HARD=[['w','Built on SUSE Linux Base Container Images. Almost all programs in it are packages that SUSE maintains.'],['w','Every new image is checked for known security gaps. One of severity high or critical stops it.'],
@@ -2164,7 +2243,7 @@ let down=false;
 /* '#session' is the old name of the page for logins */
 const route=()=>{const r=location.hash.slice(1)||'overview';return r==='session'?'logins':r};
 if(LIVE)document.querySelectorAll('.simonly').forEach(e=>e.remove()); // the real console shows no samples
-function render(){const r=route();if(S.su&&r!=='setup')suLeave();EGG_ON(LANG);document.body.classList.toggle('ch-dark',!!EGG()&&isDark());document.body.classList.toggle('playful',P());document.body.classList.toggle('technical',X());side();
+function render(){const r=route();if(S.su&&r!=='setup')suLeave();EGG_ON(LANG);document.body.classList.toggle('ch-dark',!!EGG()&&isDark());document.body.classList.toggle('playful',P());document.body.classList.toggle('technical',X());document.body.classList.toggle('noai',!aiOn());side();
   let v;if(r==='logins')v=vLogins();else if(r==='setup')v=vSetup();else if(r==='composer')v=vComposer();else if(r==='fleet')v=vFleet();else if(r==='jobs')v=vJobs();else if(r==='system')v=vSystem();else if(r==='status')v=vStatus();else if(r==='assistant')v=vAssist();else if(r==='scenarios')v=vScen();else if(r==='builder')v=vBuilder();else if(r.startsWith('builder-'))v=tbT(r.slice(8))?vTrack(tbT(r.slice(8))):vBuilder();else if(r.startsWith('plan-'))v=vPlan(r.slice(5));else if(r.startsWith('lab-'))v=vLab(r.slice(4));else v=vOverview();
   const ox=document.querySelector('.tabs')?.scrollLeft||0,tk=r+S.tab,keep=viewKeep(),at=render.tk===tk&&scrollY>0?spot():null,V=$('view');if(LIVE)v=LIVE.page(r,v);if(at)V.style.minHeight=V.offsetHeight+'px';pvStay();drawing=true;try{V.innerHTML=v}finally{drawing=false}trTree(V);mcRoles();artPlace();EGG()?.place();viewBack(keep,render.tk===tk);const tb=document.querySelector('.tabs'),sel=tb?.querySelector('[aria-selected=true]');if(tb&&sel){if(tb.scrollWidth>tb.clientWidth)tb.scrollLeft=render.tk===tk?ox:isRTL()?-Math.max(0,tb.clientWidth-(sel.offsetLeft-tb.offsetLeft)-sel.offsetWidth-16):Math.max(0,sel.offsetLeft-tb.offsetLeft-16);const more=()=>{const x=Math.abs(tb.scrollLeft)>4,y=Math.abs(tb.scrollLeft)+tb.clientWidth<tb.scrollWidth-4;tb.classList.toggle('ml',isRTL()?y:x);tb.classList.toggle('mr',isRTL()?x:y)};more();tb.addEventListener('scroll',more,{passive:true})}render.tk=tk;pvPlace();if(at){trTree(V);V.style.minHeight='';toSpot(at)}modal();modeSync();dockRender();cAfter()}
 function mcRoles(){for(const t of document.querySelectorAll('#view .mc')){t.setAttribute('role','table');for(const [s,x] of [['thead,tbody','rowgroup'],['tr','row'],['th','columnheader'],['td','cell']])t.querySelectorAll(s).forEach(e=>e.setAttribute('role',x))}}
@@ -2281,9 +2360,11 @@ const A={
   exit:()=>{farewell();return false},
   sgrp:()=>{store.set('suse-labs-sim-planned',store.get('suse-labs-sim-planned')==='0'?'1':'0');side();document.querySelector('.sgb')?.focus({preventScroll:true});return false},
   openJob:d=>{S.jobView=+d.id;if(location.hash!=='#jobs'){PV.log=true;location.hash='jobs';return false}setTimeout(logShow,0)},
-  ivOpen:()=>{S.iv={on:1,i:0,a:{}}},ivSkip:()=>{iv().on=0},ivBack:()=>{const I=iv();I.i=Math.max(0,Math.min(I.i,ivSteps().length)-1)},
-  ivSet:d=>{const I=iv();if(I.a[d.k]!==d.v){I.a[d.k]=d.v;const o=Object.keys(IVQ);for(const k of o.slice(o.indexOf(d.k)+1))delete I.a[k]}I.i++},
-  ivUse:()=>{const r=ivResult();preset(IVKIT[r.p]);if(r.b)S.comp.ver=r.b.v;toast('Your answers are now set in the kit below');render();$('kit')?.scrollIntoView({behavior:'smooth',block:'start'});return false},
+  ivOpen:()=>{S.iv={on:1,i:0,a:{}}},ivSkip:()=>{iv().on=0},ivNext:()=>{iv().i++},ivEx:()=>{const I=iv(),k=ivSteps()[I.i];I.say[k]=tr(ivx(k)[0]);I.read=null;const e=$('ivsay');if(e)e.value=I.say[k]},
+  ivAsk:()=>{const I=iv(),k=ivSteps()[I.i],t=(I.say[k]||'').trim();if(t)I.read={k,ids:ivRead(k,t)};else $('ivsay')?.focus()},ivNo:()=>{iv().read=null},
+  ivYes:()=>{const I=iv(),{k,ids}=I.read;I.read=null;if(k==='more'){I.a.need=[...[].concat(I.a.need||[]),...ids];const Q=ivSteps(),n=Q.findIndex(q=>q!=='more'&&I.a[q]==null);I.i=n<0?Q.length:n}else{if(k==='need')I.a.need=[];for(const v of ids)A.ivSet({k,v});if(k==='need')I.i++}},ivBack:()=>{const I=iv();I.i=Math.max(0,Math.min(I.i,ivSteps().length)-1)},
+  ivSet:d=>{const I=iv(),mul=d.k==='need'&&!LIVE;I.read=null;if(mul){const l=[].concat(I.a.need||[]),i=l.indexOf(d.v);i<0?l.push(d.v):l.splice(i,1);d={k:d.k,v:l.length?l:undefined}}if(I.a[d.k]!==d.v){I.a[d.k]=d.v;const o=Object.keys(IVQ);for(const k of o.slice(o.indexOf(d.k)+1))delete I.a[k]}if(!mul)I.i++},
+  ivUse:()=>{const r=ivResult();preset(IVKIT[r.p]);if(r.b)S.comp.ver=r.b.v;if(!LIVE)S.comp.notes=ivNotes();toast('Your answers are now set in the kit below');render();$('kit')?.scrollIntoView({behavior:'smooth',block:'start'});return false},
   ivBuild:()=>{const r=ivResult();if(!r.b)return;if(r.b.id===IVB[r.p][0].id){S.tab='images';location.hash='lab-'+r.p;return false}
     job(r.p,'build','Build image · host',BUILD.def,{role:'host',bundle:r.b.id});toast('Build started: '+lab(r.p).name+' host')},
   bundle:d=>{preset(d.v);S.comp.ver=''},
@@ -2330,6 +2411,7 @@ const A={
   amiClean:d=>{const n=amis(d.id).filter(a=>a.st==='replaced'||a.st==='retiring').length;ask({title:'Clean up images?',text:'Deletes the replaced and retiring images of this lab in this region, together with their snapshots. Kept images stay.',word:'delete',ok:n===1?'Delete image':'Delete '+n+' images',danger:1,act:'doAmiClean',id:d.id})},
   doAmiClean:M=>{const l=amis(M.id),gone=l.filter(a=>a.st==='replaced'||a.st==='retiring');S.amis[M.id+'|'+S.loc]=l.filter(a=>!gone.includes(a));const m=money(gone.reduce((x,a)=>x+a.gb*AMI_GB,0));toast(gone.length===1?'Image deleted, '+m+' per month saved':gone.length+' images deleted, '+m+' per month saved')},
   set:d=>{S.comp[d.k]=d.v},
+  noteDel:()=>{S.comp.notes=null},
   saveRecipe:()=>{const c=S.comp;const name=c.name.trim()||compTitle();S.recipes.push({name,comp:JSON.parse(JSON.stringify(c))});toast('Recipe saved: '+name)},
   loadRecipe:d=>{const rc=S.recipes[d.i];if(rc)S.comp=JSON.parse(JSON.stringify(rc.comp))},
   startCustom:()=>{const c=S.comp,r=calc();const n=S.custom.length+1;const id='custom'+n;const name=(c.name.trim()||compTitle());
@@ -2372,7 +2454,8 @@ const tbNow=()=>tbT(route().slice(8)),tbCur=()=>{const t=tbNow();return t&&[t,t.
 const clrSet=k=>v=>{(S.clr||(S.clr={}))[k]=v},C={trkLab:v=>{const t=tbNow();if(t&&t.lab!==v){t.lab=v;t.res=null;tbTouch(t)}},trkMode:v=>{const t=tbNow();if(t&&t.k!==v){t.k=v;t.res=null;tbTouch(t)}},tbwLab:v=>{const f=TB().f;f.lab=v;f.idea='';f.ch=0},tbwIdea:v=>{TB().f.idea=v},tbwCh:v=>{TB().f.ch=+v},tbwUrl:v=>{TB().f.url=v.trim()},tbwName:v=>{TB().f.name=v},tbName:v=>{const t=tbNow();if(t&&v.trim())t.name=v.trim()},tbLab:v=>{const t=tbNow();if(t&&v&&t.lab!==v){t.lab=v;t.play=null;tbTouch(t)}},
   tbTi:tbSet('t'),tbMi:v=>tbSet('min')(Math.max(1,Math.min(240,Math.round(+v)||10))),tbB:tbSet('b'),tbK:tbSet('k'),tbLib:v=>{const t=tbNow();if(!t||!v)return;const [k,a,n]=v.split('|');if(k==='o')t.ch.push({t:tbOrig(a)[+n],min:15,b:'',k:'',up:lab(a).name});else{const s=SCEN.find(s=>s[0]===a);t.ch.push(tbCh(t.lab,tr(a),tr(s[7])))}TB().c[t.id]=t.ch.length-1;tbTouch(t);toast('Chapter added')},
   suLab:v=>{const l=S.su.labs,i=l.indexOf(v);i<0?l.push(v):l.splice(i,1);LIVE?.setup({labs:l})},tbPs:v=>{const [l,t]=v.split('|');TB().sel[l]=t?[t,0]:null},tbPc:v=>{const [l,i]=v.split('|');TB().sel[l]=[TB().sel[l][0],+i]},where:v=>{S.comp.where=v},deadh:v=>{S.deadh=+v},failn:v=>{S.failNext=v},clrGCP:clrSet('GCP'),clrAzure:clrSet('Azure'),clWay:v=>{S.clv.way=v},tkSel:v=>{const [k,i]=v.split('|'),s=S.tk.sel;s[k]=s[k]===i?null:i},vkeep:v=>{if(v==='enc'){S.clf='enc';S.clv={};return}if(S.clf==='enc')S.clf=null;S.vkeep=v;toast('Setting saved')},look:v=>{S.look=v;store.set('suse-labs-sim-look',v)},budAmt:v=>{bud().amt=Math.max(10,Math.round(+v)||100);toast('Budget alarm saved')},sbVer:v=>{S.sbv=v},budWarn:v=>{bud().warn=+v;toast('Budget alarm saved')},speed:v=>S.speed=+v,provider:v=>S.provider=v,loc:v=>switchLoc(v),ttl:v=>S.ttl=+v,life:v=>S.comp.life=v,clife:v=>S.comp.life=v,agents:v=>S.comp.agents=+v,n:v=>S.comp.n=+v,size:v=>S.comp.size=+v,res:v=>S.comp.res=v,
-  fname:v=>S.fleet.name=v.trim(),flab:v=>S.fleet.lab=v,seats:v=>S.fleet.seats=+v,fttl:v=>S.fleet.ttl=+v,fat:v=>S.fleet.at=v||flTomorrow(),ftitle:v=>S.fleet.title=v,mode:v=>S.mode=v};
+  fname:v=>S.fleet.name=v.trim(),flab:v=>S.fleet.lab=v,seats:v=>S.fleet.seats=+v,fttl:v=>S.fleet.ttl=+v,fat:v=>S.fleet.at=v||flTomorrow(),ftitle:v=>S.fleet.title=v,envAt:v=>{envSet({at:v})},ai:v=>{aiSet(v)},ivNote:v=>{const I=iv(),k=ivSteps()[I.i];if(!k||(I.say[k]||'')===v)return;I.say[k]=v;I.read=null}};
+function aiSet(v){AIW=v;store.set('suse-labs-sim-ai',v);if(v!=='own'){DOCK().on=false;if(S.chat?.busy)LIVE?S.chat.abort?.abort():A.chatStop?.()}dockRender(true);if(LIVE)LIVE.ai();else if(v==='own'&&CS().at==null&&!activeJob('system','chatchk'))A.chatChk()}
 /* the menu of the phone closes with every choice, also with the page that is open already (then the address does not change), and it is closed when somebody comes back to the app */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)$('app').classList.remove('open')});
 document.addEventListener('click',e=>{if(e.target.closest('#side a')||!e.target.closest('#side')&&!e.target.closest('[data-a=menu]'))$('app').classList.remove('open');const el=e.target.closest('[data-a]');if(!el)return;const fn=A[el.dataset.a];if(!fn)return;GT.x=e.clientX||innerWidth/2;GT.y=e.clientY||innerHeight/2;if(el.dataset.a==='gate'&&(e.ctrlKey||e.metaKey||e.shiftKey))return;
@@ -2524,11 +2607,11 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2027-01-02a',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2027-01-02b',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
-const aiReady=()=>CS().at!=null;
+const aiReady=()=>aiOn()&&CS().at!=null;
 const chatBtn=()=>{const r=aiReady(),on=DOCK().on;return `<button class="infob chatb${r?' ready':''}" data-a="dock" aria-pressed="${on}" aria-label="${r?'Assistant chat':'Assistant (not set up yet)'}" title="${r?'Assistant chat':'Assistant (not set up yet)'}">${CHATI}</button>`};
 function dockSync(){const r=aiReady(),on=DOCK().on;document.querySelectorAll('.chatb').forEach(b=>{b.classList.toggle('ready',r);b.setAttribute('aria-pressed',on);const t=r?'Assistant chat':'Assistant (not set up yet)';if(b.getAttribute('aria-label')!==t){b.setAttribute('aria-label',t);b.title=t}})}
 const DKS=d=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${d}</svg>`,DKI={side:'<span class="pv dkpv">'+DKS('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/>')+'</span>',float:'<span class="pv dkpv">'+DKS('<rect x="3" y="4" width="18" height="16" rx="2"/><rect x="11" y="11" width="8" height="7" rx="1"/>')+'</span>',full:'<span class="pv dkpv">'+DKS('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9V7h2M17 9V7h-2M7 15v2h2M17 15v2h-2"/>')+'</span>'};
@@ -2573,11 +2656,11 @@ function closeIntro(){$('intro')?.remove();store.set('suse-labs-sim-intro','1')}
 /* ---------- guided tour ---------- */
 const FTS={fleet:'fleet',assistant:'assistant',logins:'logins',setup:'setup',composer:'composer',system:'budget','plan-edge':'edge',builder:'builder'};
 const ftOf=()=>TSTEPS[TR.i][6]||FTS[TSTEPS[TR.i][0]];
-const TSTEPS=[['overview',null,'.grid.tot','wave'],['setup',null,'.suw>.card','laptop',1],['system',null,'.card:has([name=mode])','amazed',1,,'desktop'],['logins',null,'.two>.card','thinking'],['logins',null,'.card:has(.tkb)','thumbs',1],['lab-rancher','images','.two>.card','coffee'],['lab-rancher','sandbox','.two>.card','laptop'],['lab-harvester','access','.pvcard','amazed'],['lab-harvester','sandbox','.dead','thinking'],['jobs',null,'.log','coffee'],
+const TSTEPS=[['overview',null,'.grid.tot','wave'],['setup',null,'.suw>.card','laptop',1],['system',null,'#envc','amazed',1,,'desktop'],['logins',null,'.two>.card','thinking'],['logins',null,'.card:has(.tkb)','thumbs',1],['lab-rancher','images','.two>.card','coffee'],['lab-rancher','sandbox','.two>.card','laptop'],['lab-harvester','access','.pvcard','amazed'],['lab-harvester','sandbox','.dead','thinking'],['jobs',null,'.log','coffee'],
   ['fleet',null,'.two>.card','jump',1,'plan'],['fleet',null,'.card:has(.flt)','laptop',1,'seats'],['fleet',null,'.card:has(#invt)','amazed',1,'links'],
   ['system',null,'.card:has(.updbox)','thumbs'],['system',null,'.card.cnt','amazed',1,,'content'],['system',null,'.card:has(.bkv)','thinking',1],['plan-edge',null,'.spec','laptop',1],['composer',null,'.opt.bun','thinking',1],['builder',null,'.tbdoc','amazed',1],['assistant',null,'.chwrap>.card','amazed',1],['assistant',null,'@.chatb','jump',1],['status',null,'.rmx','thumbs']];
 const TOUR=SIM_PICK('tour');
-const TR={on:false,i:0,t:null};
+const TR={on:false,i:0,t:null},tHide=i=>TSTEPS[i]?.[0]==='assistant'&&!aiOn(),tSeen=()=>TSTEPS.map((_,i)=>i).filter(i=>!tHide(i)); // without AI the tour does not show it
 /* the tour brings a workshop of its own to these steps; the user's one comes back unchanged */
 function tourFleet(k){if(!k){if(TR.fl){S.fleet=TR.fl;TR.fl=null}return}
   TR.fl=TR.fl||S.fleet;const L='https://203-0-113-',N=['Ana','Ben','Chloé'],F={...fresh().fleet,demo:1};S.fleet=F;if(k==='plan')return;
@@ -2588,12 +2671,12 @@ function tourStart(){if($('intro'))closeIntro();if(PV.max)pvToggle(false);S.moda
 /* without an entry in the history: nobody wants to go back through the tour step by step */
 function goQuiet(h){if(location.hash==='#'+h)return;history.replaceState(history.state,'','#'+h);dispatchEvent(new Event('hashchange'))}
 function tourGo(i){if(!TR.on||i<0)return;if(i>=TSTEPS.length){tourEnd();goQuiet('overview');return}
-  TR.i=i;const [h,tab,,,,fl]=TSTEPS[i];tourFleet(fl);if(tab)S.tab=tab;goQuiet(h);render();clearTimeout(TR.t);TR.t=setTimeout(()=>{render();tourPaint(1)},90)}
+  const d=i<TR.i?-1:1;while(tHide(i))i+=d;TR.i=i;const [h,tab,,,,fl]=TSTEPS[i];tourFleet(fl);if(tab)S.tab=tab;goQuiet(h);render();clearTimeout(TR.t);TR.t=setTimeout(()=>{render();tourPaint(1)},90)}
 function tourEnd(){TR.on=false;tourFleet();S.tab='images';clearTimeout(TR.t);$('tour')?.remove();document.body.classList.remove('touring');render()}
-function tourPaint(focus){const o=$('tour');if(!o||!TR.on)return;const T=TOUR[LANG]||TOUR.en,[,,sel,pose,soon_]=TSTEPS[TR.i],[h,t]=T.s[TR.i],last=TR.i===TSTEPS.length-1;
+function tourPaint(focus){const o=$('tour');if(!o||!TR.on)return;const T=TOUR[LANG]||TOUR.en,[,,sel,pose,soon_]=TSTEPS[TR.i],[h,t]=T.s[TR.i],last=TR.i===TSTEPS.length-1,seen=tSeen(),at=seen.indexOf(TR.i)+1;
   if(!o.firstChild)o.innerHTML='<div class="spot"></div><div class="tc" role="dialog" aria-modal="true" aria-labelledby="tourh" aria-describedby="tourp"></div>';
   const sp=o.querySelector('.spot'),c=o.querySelector('.tc');
-  c.innerHTML=`<div class="tp"><i style="width:${(TR.i+1)/TSTEPS.length*100}%"></i></div><div class="th">${P()?`<img src="assets/geeko-${pose}.png" alt="">`:''}<div><div class="tn">${T.n.replace('{a}',TR.i+1).replace('{b}',TSTEPS.length)}${soon_&&fst(ftOf())!=='planned'?tag(ftOf()).replace(/>([^<]+)</,(_,x)=>`>${tr(x)}<`):soon_?`<span class="soon">${T.soon}</span>`:''}</div><h2 id="tourh">${h}</h2></div></div><p id="tourp">${t}</p>
+  c.innerHTML=`<div class="tp"><i style="width:${at/seen.length*100}%"></i></div><div class="th">${P()?`<img src="assets/geeko-${pose}.png" alt="">`:''}<div><div class="tn">${T.n.replace('{a}',at).replace('{b}',seen.length)}${soon_&&fst(ftOf())!=='planned'?tag(ftOf()).replace(/>([^<]+)</,(_,x)=>`>${tr(x)}<`):soon_?`<span class="soon">${T.soon}</span>`:''}</div><h2 id="tourh">${h}</h2></div></div><p id="tourp">${t}</p>
    <div class="tb">${last?'':`<button class="x" data-a="tourEnd">${T.skip}</button>`}${TR.i?`<button class="btn"${last?' style="margin-inline-start:auto"':''} data-a="tourBack">${T.back}</button>`:''}<button class="btn pri" data-a="tourNext">${last?T.done:T.next}</button></div>`;
   const el=sel[0]==='@'?[...document.querySelectorAll(sel.slice(1))].find(e=>e.offsetParent):document.querySelector('#view '+sel);const W=document.documentElement.clientWidth,H=innerHeight,small=W<=600,top=(W<=860?document.querySelector('.top').offsetHeight:0)+(small?12:24);
   if(el){const r0=el.getBoundingClientRect();window.scrollTo(0,Math.max(0,r0.top+scrollY-top))}
@@ -2761,7 +2844,7 @@ function start(data){swInit();const fr=!(data&&data.labs);S=fr?fresh():data;{con
   hot?.snapshot(()=>({...S,modal:null}));
   setInterval(()=>{if(TR.on)return;LIVE?LIVE.tick():tick();const a=document.activeElement;const typing=a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a.type!=='radio'&&a.type!=='checkbox';
     if(!down&&!typing&&!S.modal&&!PV.anim&&!moving())render();else if(!(a&&($('side').contains(a)||a.tagName==='SELECT')))side()},1000)}
-if(LIVE)LIVE.start({A,C,SUB,sbOther,LABS,VAULT,VK,CLF,PROV,TIPS,OPTED,fresh,start,render,toast,ask,esc,tr,clockStr,dur,store,compTitle,IVB,IVN,IVTRACK,IVNEW,ivNeed,CLV,CWHY,CPR,LC,cleanCard,budCard,pwCard,pwEnd,tkOpen,FST,header,planned,CS,PICKS,MCAT,CQ,CH,mKey,mBlock,mAsk,hwKvm,mInst,pickBtn,cPaint,dockRender,cClear});else hot?.ready?hot.ready(start):start(hot?.data??{});
+if(LIVE)LIVE.start({aiOn,A,C,SUB,sbOther,LABS,VAULT,VK,CLF,PROV,TIPS,OPTED,fresh,start,render,toast,ask,esc,tr,clockStr,dur,store,compTitle,IVB,IVN,IVTRACK,IVNEW,ivNeed,CLV,CWHY,CPR,LC,cleanCard,budCard,pwCard,pwEnd,tkOpen,FST,header,planned,CS,PICKS,MCAT,CQ,CH,mKey,mBlock,mAsk,hwKvm,mInst,pickBtn,cPaint,dockRender,cClear});else hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
 </body>

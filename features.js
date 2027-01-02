@@ -2,7 +2,7 @@
    Changed with tools/release.py, not by hand; the process is in docs/releasing.md.
    status: planned | construction | new | done   since: the Hub version in which the feature was finished */
 SIM_HUB({
- "version": "0.2.18",
+ "version": "0.2.19",
  "date": "2027-01-02",
  "features": {
   "edge": {"name": "Edge Rodeo", "status": "planned"},
