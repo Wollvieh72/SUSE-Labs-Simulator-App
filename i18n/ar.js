@@ -2178,7 +2178,10 @@ SIM_LANG("ar", {
   "Another sample sentence": "جملة نموذجية أخرى",
   "{n} of {n} connected": "المتصل: {n} من {n}",
   "Switched on: {n}": "المُشغَّل: {n}",
-  "still waiting for a running lab: {n}": "ما زال ينتظر مختبرًا عاملًا: {n}"
+  "still waiting for a running lab: {n}": "ما زال ينتظر مختبرًا عاملًا: {n}",
+  "What’s new": "ما الجديد",
+  "improved": "مُحسَّن",
+  "fixed": "تم إصلاحه"
  },
  "intro": {
   "t": "نظرة إلى المستقبل: وحدة تحكم SUSE Labs",

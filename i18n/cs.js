@@ -2172,7 +2172,10 @@ SIM_LANG("cs", {
   "Another sample sentence": "Jiná ukázková věta",
   "{n} of {n} connected": "připojeno {n} z {n}",
   "Switched on: {n}": "Zapnuto: {n}",
-  "still waiting for a running lab: {n}": "ještě čeká na běžící lab: {n}"
+  "still waiting for a running lab: {n}": "ještě čeká na běžící lab: {n}",
+  "What’s new": "Co je nového",
+  "improved": "vylepšeno",
+  "fixed": "opraveno"
  },
  "intro": {
   "t": "Pohled dopředu: konzole SUSE Labs",

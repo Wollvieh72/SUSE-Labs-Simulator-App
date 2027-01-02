@@ -2177,7 +2177,10 @@ SIM_LANG("zht", {
   "Another sample sentence": "換一個範例句子",
   "{n} of {n} connected": "已連接 {n} / {n}",
   "Switched on: {n}": "已開啟：{n}",
-  "still waiting for a running lab: {n}": "仍在等待執行中的實驗室：{n}"
+  "still waiting for a running lab: {n}": "仍在等待執行中的實驗室：{n}",
+  "What’s new": "新功能",
+  "improved": "已改進",
+  "fixed": "已修復"
  },
  "intro": {
   "t": "搶先看：SUSE Labs 主控台",

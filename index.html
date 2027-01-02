@@ -153,7 +153,8 @@ main{position:relative}@media(min-width:861px){main{padding-top:60px}}.trstrip{p
 #pmenu{position:fixed;z-index:95;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow-y:auto;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.3)}
 #pmenu button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;font-size:14.5px;text-align:start;cursor:pointer}#pmenu button>span:not(.pv):not(.tag){flex:1}#pmenu button:hover:not(:disabled),#pmenu button:focus-visible{background:var(--soft)}#pmenu button[aria-checked=true]{background:var(--accs);color:var(--acc);font-weight:600}#pmenu button:disabled{cursor:default;color:var(--mute)}#pmenu button:disabled .pv{opacity:.6}
 .technical #pmenu,.technical #pmenu button{border-radius:0}
-#about{position:fixed;inset:0;z-index:91;background:rgba(8,20,17,.62);display:grid;place-items:center;padding:16px}#about .ihead .infob{display:none}
+#news .ibody h3{display:flex;align-items:baseline;gap:8px;margin:18px 0 0}#news .ibody h3 small{font-weight:400;color:var(--mute);font-size:13px}#news ul{list-style:none;margin:6px 0 0;padding:0}#news li{display:grid;gap:4px;justify-items:start;padding:9px 0;border-top:1px solid var(--soft)}#news li .soon,#news li .tag{margin:0}.ndot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#30BA78;margin-inline-start:7px;vertical-align:1px}
+#about,#news{position:fixed;inset:0;z-index:91;background:rgba(8,20,17,.62);display:grid;place-items:center;padding:16px}#about .ihead .infob{display:none}
 #about .kv{margin:4px 0 2px}#about .abl{margin:4px 0 0;padding-inline-start:18px}#about .abl li{margin:4px 0}#about .abs{font-size:13px;color:var(--mute)}#about a{color:var(--acc)}
 .top .modeb{flex:none}
 .top .langw{margin-inline-start:10px}@media(max-width:500px){.top .langw>svg{display:none}.top .langw{margin-inline-start:0}.top .lbtn .fu{display:none}.top .lbtn .sh{display:inline}}
@@ -629,8 +630,9 @@ body.dockside .top{gap:4px;padding:10px}body.dockside .top .langw>svg,body.docks
 :root[dir=rtl] body.playful .cmsg.u{border-radius:18px 18px 18px 4px}:root[dir=rtl] body.playful .cmsg.a{border-radius:18px 4px 18px 18px}
 @media(max-width:860px){:root[dir=rtl] .app:not(.open) nav.side{transform:translateX(100%)}}
 </style>
-<script>let HUB=null;let ROAD=null;function SIM_HUB(d){HUB=d}function SIM_ROAD(d){ROAD=d}</script>
+<script>let HUB=null;let ROAD=null;let NEWS=[];function SIM_NEWS(d){NEWS=d}function SIM_HUB(d){HUB=d}function SIM_ROAD(d){ROAD=d}</script>
 <script src="features.js"></script>
+<script src="assets/news.js"></script>
 <script src="assets/eggs.js"></script>
 <script src="assets/swiss.js"></script>
 <script src="assets/austria.js"></script>
@@ -962,7 +964,7 @@ function side(){const r=route();const cur=n=>r===n?' aria-current="page"':'';
   <a href="#jobs"${cur('jobs')}>Jobs${running_?`<span class="pill">${running_}</span>`:''}</a>
   <a href="#system"${cur('system')}>System</a>
   <a href="#status"${cur('status')}>Status & roadmap</a>
-  <div class="foot"><label for="look">Look</label><select id="look" data-c="look"${EGG()?' disabled':''}>${EGG()?`<option translate="no">${EGG().made}</option>`:[['serious','Serious'],['playful','Playful'],['technical','Technical']].map(x=>`<option value="${x[0]}"${S.look===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select>${LIVE?LIVE.foot():`<div style="height:10px"></div><label for="speed">Simulation speed</label><select id="speed" data-c="speed"><option value="1"${S.speed==1?' selected':''}>Real time</option><option value="60"${S.speed==60?' selected':''}>1 s = 1 min</option><option value="300"${S.speed==300?' selected':''}>1 s = 5 min</option></select><div style="height:10px"></div><label for="failn">Next lab start</label><select id="failn" data-c="failn">${[['','works'],['quota','fails: quota'],['stop','is interrupted']].map(x=>`<option value="${x[0]}"${(S.failNext||'')===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><div style="margin-top:8px">Sample data, nothing real is started.</div><div style="margin-top:4px">API and security concept are prepared.</div><a href="#" class="about" data-a="intro">About this simulation</a><a href="#" class="about" data-a="tour">Guided tour</a><a href="#" class="about" data-a="reset">Reset simulation</a><a href="#" class="about" data-a="exit">Exit app</a>${INST.ev||INST.ios?'<a href="#" class="about" data-a="install">Install as app</a>':INST.ext?`<a class="about" href="${APPURL}" target="_blank" rel="noopener">Install as app<span aria-hidden="true"> ↗</span></a>`:''}`}</div>`;
+  <div class="foot"><label for="look">Look</label><select id="look" data-c="look"${EGG()?' disabled':''}>${EGG()?`<option translate="no">${EGG().made}</option>`:[['serious','Serious'],['playful','Playful'],['technical','Technical']].map(x=>`<option value="${x[0]}"${S.look===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select>${LIVE?LIVE.foot():`<div style="height:10px"></div><label for="speed">Simulation speed</label><select id="speed" data-c="speed"><option value="1"${S.speed==1?' selected':''}>Real time</option><option value="60"${S.speed==60?' selected':''}>1 s = 1 min</option><option value="300"${S.speed==300?' selected':''}>1 s = 5 min</option></select><div style="height:10px"></div><label for="failn">Next lab start</label><select id="failn" data-c="failn">${[['','works'],['quota','fails: quota'],['stop','is interrupted']].map(x=>`<option value="${x[0]}"${(S.failNext||'')===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><div style="margin-top:8px">Sample data, nothing real is started.</div><div style="margin-top:4px">API and security concept are prepared.</div><a href="#" class="about" data-a="news"><span>What’s new</span>${newsDot()}</a><a href="#" class="about" data-a="intro">About this simulation</a><a href="#" class="about" data-a="tour">Guided tour</a><a href="#" class="about" data-a="reset">Reset simulation</a><a href="#" class="about" data-a="exit">Exit app</a>${INST.ev||INST.ios?'<a href="#" class="about" data-a="install">Install as app</a>':INST.ext?`<a class="about" href="${APPURL}" target="_blank" rel="noopener">Install as app<span aria-hidden="true"> ↗</span></a>`:''}`}</div>`;
   /* the page is drawn every second, the menu only when something in it has changed: it keeps its place, and the focus stays where it is */
   const e=$('side');if(side.h===h&&side.l===LANG)return;side.h=h;side.l=LANG;const y=e.scrollTop,f=e.contains(document.activeElement)?[...e.querySelectorAll(FOC)].indexOf(document.activeElement):-1;
   e.innerHTML=h;trTree(e);e.scrollTop=y;if(f>=0)e.querySelectorAll(FOC)[f]?.focus({preventScroll:true})}
@@ -2306,7 +2308,7 @@ const A={
   buddy:()=>{buddyTip();return false},
   intro:()=>{showIntro();return false},
   pick:d=>{if(PK.on===d.k)pickClose();else pickOpen(d.k);return false},pickSet:d=>{PICKS[d.k].set(d.v);pickClose(1)},
-  about:()=>{showAbout();return false},aboutReal:()=>{showAbout();$('real')?.scrollIntoView();return false},aboutClose:()=>{closeAbout();return false},aboutStatus:()=>{closeAbout();location.hash='status';return false},aboutIntro:()=>{closeAbout();showIntro();return false},
+  about:()=>{showAbout();return false},news:()=>{closeAbout();showNews(NEWS);return false},newsClose:()=>{closeNews();return false},newsLoad:()=>{const f=NW?.[1];closeNews();f?.();return false},aboutReal:()=>{showAbout();$('real')?.scrollIntoView();return false},aboutClose:()=>{closeAbout();return false},aboutStatus:()=>{closeAbout();location.hash='status';return false},aboutIntro:()=>{closeAbout();showIntro();return false},
   introClose:()=>{closeIntro();return false},
   pvMax:()=>{pvToggle(!PV.max)},
   pvTab:d=>{PV.hold=true;pvView(d.v)},
@@ -2482,7 +2484,7 @@ document.addEventListener('change',e=>{const el=e.target;const k=el.dataset.c;if
 function pwEnd(){clearTimeout(pwEnd.t);pwEnd.t=setTimeout(()=>{S.pw=null;render()},120000)}
 const late=()=>{if(down)setTimeout(late,20);else render()};
 document.addEventListener('input',e=>{if(e.target.id==='mconfirm')$('mok').disabled=e.target.value.trim().toLowerCase()!==S.modal?.word.toLowerCase();if(e.target.id==='seats')$('seatsv').textContent=e.target.value;if(e.target.id==='rname')S.comp.name=e.target.value});
-document.addEventListener('keydown',e=>{if(PK.on&&$('pmenu')){pickKey(e);return}if(e.key==='Enter'&&e.target.id==='chatin'&&!e.isComposing){e.preventDefault();A.chatSend();render();return}if(LM.on){langKey(e);return}if(TR.on){tourKey(e);return}if(e.key==='Escape'&&$('about')){closeAbout()}else if(e.key==='Escape'&&$('intro')){closeIntro()}else if(e.key==='Escape'&&S.modal){S.modal=null;$('modal').innerHTML=''}else if(e.key==='Escape'&&PV.max){pvToggle(false);render()}});
+document.addEventListener('keydown',e=>{if(PK.on&&$('pmenu')){pickKey(e);return}if(e.key==='Enter'&&e.target.id==='chatin'&&!e.isComposing){e.preventDefault();A.chatSend();render();return}if(LM.on){langKey(e);return}if(TR.on){tourKey(e);return}if(e.key==='Escape'&&$('news')){closeNews()}else if(e.key==='Escape'&&$('about')){closeAbout()}else if(e.key==='Escape'&&$('intro')){closeIntro()}else if(e.key==='Escape'&&S.modal){S.modal=null;$('modal').innerHTML=''}else if(e.key==='Escape'&&PV.max){pvToggle(false);render()}});
 document.addEventListener('pointerdown',()=>down=true,true);for(const x of ['pointerup','pointercancel'])document.addEventListener(x,()=>setTimeout(()=>down=false,60),true);
 addEventListener('hashchange',()=>{if(!S)return;S.ctl=false;$('app').classList.remove('open');const r=location.hash.slice(1);if(r.startsWith('lab-')&&S._last!==r)S.tab=S.tab||'images';S._last=r;window.scrollTo(0,0);render();if(PV.log){PV.log=false;logShow()}});
 /* a job was picked: bring its log into view when it is below the list (phone, narrow window) */
@@ -2609,7 +2611,7 @@ document.addEventListener('click',e=>{if(LM.on&&!e.target.closest('#lmenu,.lbtn'
 for(const x of ['resize','scroll'])addEventListener(x,()=>langClose());
 const GLOBE='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.6 5.7 3.6 9s-1.1 6.3-3.6 9c-2.5-2.7-3.6-5.7-3.6-9S9.5 5.7 12 3z"/></svg>';
 function setLang(v){if(!LANGS.some(l=>l[0]===v))return;LANG=v;store.set('suse-labs-sim-lang',v);setDir();
-  const t=document.querySelector('.top .lbtn');if(t)t.outerHTML=langBtn();trTree(document.body);if($('intro'))showIntro();if($('about'))showAbout();if(TR.on)tourPaint()}
+  const t=document.querySelector('.top .lbtn');if(t)t.outerHTML=langBtn();trTree(document.body);if($('intro'))showIntro();if($('about'))showAbout();if(NW)showNews(...NW);if(TR.on)tourPaint()}
 function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_=!o;if(!o){o=document.createElement('div');o.id='intro';document.body.append(o)}
   o.innerHTML=`<div class="ibox" role="dialog" aria-modal="true" aria-labelledby="introt" translate="no">
    <div class="ihead"><img src="assets/suse-logo-neg.svg" alt="SUSE"><div class="ihr"><span class="langw">${GLOBE}${langBtn()}</span>${modeBtn()}</div></div>
@@ -2618,7 +2620,7 @@ function showIntro(){const T=INTRO[LANG]||INTRO.en;let o=$('intro');const fresh_
   if(fresh_)o.querySelector('[data-a=tour]').focus()}
 
 /* ---------- about: version, basic information, legal and privacy notes ---------- */
-const SIMBUILD='2027-01-02d',APPVER=null; // APPVER: the console's version number once it is released
+const SIMBUILD='2027-01-02e',APPVER=null; // APPVER: the console's version number once it is released
 const ABOUT=SIM_PICK('about');
 const CHATI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 const DOCK=()=>S.dock||(S.dock={on:false,mode:['float','full'].includes(store.get('suse-labs-sim-dock'))?store.get('suse-labs-sim-dock'):'side'});
@@ -2653,13 +2655,25 @@ function showAbout(){const T=ABOUT[LANG]||ABOUT.en;let o=$('about');const first=
    <div class="ihead"><img src="assets/suse-logo-neg.svg" alt="SUSE"><div class="ihr"><span class="langw">${GLOBE}${langBtn()}</span>${modeBtn()}</div></div>
    <div class="ibody"><h2 id="aboutt">${T.t}</h2>
     <div class="kv"><span>${T.ver}</span><span>${APPVER?`<span class="mono">${APPVER}</span>`:HUB?`<span class="mono">${HUB.version}</span> · ${HUB.date}`:T.verv}</span><span>${T.build}</span><span class="mono">${SIMBUILD}</span></div>
-    <p class="abs">${T.vern}</p>
+    <p class="abs">${T.vern}</p>${LIVE||!NEWS.length?'':`<p><a href="#" data-a="news">${esc(tr('What’s new'))}</a></p>`}
     <h3>${T.repos}</h3><div class="kv">${REPOS.map(r=>`<span class="mono">${r[1]}</span><span class="mono">${rv(r)}</span>`).join('')}</div>
     <h3>${T.what_h}</h3><p>${T.what}</p>${LIVE?'':`<h3 id="real">${T.real_h}</h3><dl class="real">${T.real.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl><p><a href="#status" data-a="aboutStatus">${tr('Status & roadmap').replace('&','&amp;')}</a><br><span class="abs">${['real','sim','planned'].map(k=>`${esc(tr(RLV[k][1]))}: <b>${ROADN(k)}</b>`).join(' · ')}</span></p>`}<h3>${T.prep_h}</h3><p>${T.prep}</p><p class="abs">${T.prepn} <a href="${DOCS}" target="_blank" rel="noopener">${T.prepl} ↗</a></p><h3>${T.based_h}</h3><p>${T.based}</p>
     <h3>${T.legal_h}</h3><ul class="abl abs">${T.legal.filter((x,i)=>!LIVE||i!==1).map(x=>`<li>${x}</li>`).join('')}<li>${T.legal_lf} <a href="assets/THIRD-PARTY.txt" target="_blank" rel="noopener">${T.legal_src} ↗</a></li></ul>
     <h3>${T.priv_h}</h3><p class="abs">${T.priv}</p><h3>${T.fb_h}</h3><p>${T.fb}</p><p><a class="btn" href="${FEEDBACK}" target="_blank" rel="noopener">${T.fbl} ↗</a></p><p class="abs">${T.fbn}</p></div>
    <div class="ifoot"><small></small><div class="ibtn"><button class="btn" data-a="aboutIntro">${T.intro}</button><button class="btn pri" data-a="aboutClose">${T.close}</button></div></div></div>`;
   if(first)o.querySelector('[data-a=aboutClose]').focus()}
+/* What's new: 'd' comes from the waiting version (then only what this page does not have yet, with the button to load it), otherwise from this one */
+const NKIND={new:'<span class="soon new">new</span>',better:'<span class="tag ok">improved</span>',fix:'<span class="tag ne">fixed</span>',construction:'<span class="soon wip">under construction</span>',planned:'<span class="soon">planned</span>'};
+const newsSeen=()=>LIVE||!NEWS.length||store.get('suse-labs-sim-news')===NEWS[0].v;
+const newsDot=()=>newsSeen()?'':'<i class="ndot"></i>';
+const newsOver=d=>d.filter(x=>verCmp(x.v,HUB.version)>0);
+let NW=null;
+function showNews(d,load){NW=[d,load];let o=$('news');const first=!o;if(first){o=document.createElement('div');o.id='news';document.body.append(o)}
+  o.innerHTML=`<div class="ibox" role="dialog" aria-modal="true" aria-labelledby="newst"><div class="ihead"><img src="assets/suse-logo-neg.svg" alt="SUSE"></div>
+   <div class="ibody"><h2 id="newst">What’s new</h2>${d.map(x=>`<h3><span translate="no">${esc(x.v)}</span><small class="mono">${esc(x.d)}</small></h3><ul>${x.i.map(([k,t])=>`<li>${NKIND[k]||''}<span translate="no">${esc(t[LANG]||t.en)}</span></li>`).join('')}</ul>`).join('')}</div>
+   <div class="ifoot"><small></small><div class="ibtn"><button class="btn${load?'':' pri'}" data-a="newsClose">${load?'Later':'Close'}</button>${load?'<button class="btn pri" data-a="newsLoad">Load now</button>':''}</div></div></div>`;
+  trTree(o);if(!load){store.set('suse-labs-sim-news',NEWS[0].v);side()}if(first)o.querySelector('.ibtn .pri').focus()}
+function closeNews(){$('news')?.remove();NW=null}
 function closeAbout(){$('about')?.remove()}
 
 function closeIntro(){$('intro')?.remove();store.set('suse-labs-sim-intro','1')}
@@ -2709,12 +2723,12 @@ const INST={ev:null,ios:false,ext:false},APPURL='https://wollvieh72.github.io/SU
 /* new version of the installed app: looked for at the start and whenever the app comes back to the front; it loads in the background, then a bar offers it */
 function updInit(){const sw=navigator.serviceWorker;let taken=false,last=Date.now(),R;
   /* which build a worker holds. Link and icon share one worker: another window may have taken the new version, or a newer one has replaced it */
-  const ask=w=>new Promise(ok=>{const c=new MessageChannel();c.port1.onmessage=e=>ok(e.data);setTimeout(ok,2500);try{w.postMessage('build',[c.port2])}catch(e){ok()}});
-  const bar=()=>{$('upd')?.remove();const o=document.createElement('div');o.id='upd';o.setAttribute('role','status');o.setAttribute('translate','no');
-    o.innerHTML=`<span>${esc(tr('A new version is available.'))}</span><button class="btn pri">${esc(tr('Load now'))}</button><button class="btn">${esc(tr('Later'))}</button>`;
+  const ask=(w,what='build')=>new Promise(ok=>{const c=new MessageChannel();c.port1.onmessage=e=>ok(e.data);setTimeout(ok,2500);try{w.postMessage(what,[c.port2])}catch(e){ok()}});
+  const bar=news=>{$('upd')?.remove();const o=document.createElement('div');o.id='upd';o.setAttribute('role','status');o.setAttribute('translate','no');
+    o.innerHTML=`<span>${esc(tr('A new version is available.'))}</span>${news.length?`<button class="btn nw">${esc(tr('What’s new'))}</button>`:''}<button class="btn pri">${esc(tr('Load now'))}</button><button class="btn lt">${esc(tr('Later'))}</button>`;
     /* the worker that waits now, not the one of then; if none waits any more, the page only has to be loaded again. The button never ends in nothing */
-    const [go,no]=o.querySelectorAll('button');go.onclick=()=>{taken=true;go.disabled=true;if(!R.waiting)return location.reload();R.waiting.postMessage('take');setTimeout(()=>location.reload(),4000)};no.onclick=()=>o.remove();document.body.append(o)};
-  const seen=async()=>{const w=R.waiting||sw.controller;if(!w||!sw.controller)return;const b=await ask(w);if(b&&b>SIMBUILD)bar();else if(!taken)$('upd')?.remove()};
+    const go=o.querySelector('.pri'),no=o.querySelector('.lt'),nw=o.querySelector('.nw');if(nw)nw.onclick=()=>showNews(news,()=>go.click());go.onclick=()=>{taken=true;go.disabled=true;if(!R.waiting)return location.reload();R.waiting.postMessage('take');setTimeout(()=>location.reload(),4000)};no.onclick=()=>o.remove();document.body.append(o)};
+  const seen=async()=>{const w=R.waiting||sw.controller;if(!w||!sw.controller)return;const b=await ask(w);if(b&&b>SIMBUILD){let n=[];try{const t=await ask(w,'news');n=newsOver(JSON.parse(t.slice(t.indexOf('SIM_NEWS(')+9,t.lastIndexOf(')'))))}catch(e){}bar(n)}else if(!taken)$('upd')?.remove()};
   sw.addEventListener('controllerchange',()=>{if(taken)location.reload();else if(R)seen()});
   sw.register('sw.js',{updateViaCache:'none'}).then(r=>{R=r;
     const watch=w=>w?.addEventListener('statechange',()=>{if(w.state==='installed')seen()});
@@ -2851,7 +2865,7 @@ function byeFirst(){const d=isApp()?byeStart():0;if(!d)return '';const h=locatio
 function byeInit(){const q=new URLSearchParams(location.search),b=q.get('bye');if(['serious','playful','technical'].includes(b))farewell(b,q.get('v'));
   if(!isApp())return;document.addEventListener('click',()=>byeArm(),{once:true,capture:true});HN=history.state?.n||0;addEventListener('popstate',e=>{byeCount();if(e.state?.bye)farewell()})}
 function start(data){swInit();const fr=!(data&&data.labs);S=fr?fresh():data;{const sl=store.get('suse-labs-sim-look');if(fr&&['serious','playful','technical'].includes(sl))S.look=sl}S.look=S.look||'serious';S.modal=null;setDir();
-  document.querySelector('.top').insertAdjacentHTML('beforeend',`<span class="langw">${GLOBE}${langBtn()}</span>${modeBtn()}${chatBtn()}${aboutBtn()}`);render();trTree(document.body);buddyInit();splash();byeInit();if(!store.get('suse-labs-sim-intro'))showIntro();
+  document.querySelector('.top').insertAdjacentHTML('beforeend',`<span class="langw">${GLOBE}${langBtn()}</span>${modeBtn()}${chatBtn()}${aboutBtn()}`);render();trTree(document.body);buddyInit();splash();byeInit();if(!store.get('suse-labs-sim-intro')){if(NEWS[0])store.set('suse-labs-sim-news',NEWS[0].v);side();showIntro()};
   hot?.snapshot(()=>({...S,modal:null}));
   setInterval(()=>{if(TR.on)return;LIVE?LIVE.tick():tick();const a=document.activeElement;const typing=a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a.type!=='radio'&&a.type!=='checkbox';
     if(!down&&!typing&&!S.modal&&!PV.anim&&!moving())render();else if(!(a&&($('side').contains(a)||a.tagName==='SELECT')))side()},1000)}

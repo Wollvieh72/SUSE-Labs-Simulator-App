@@ -2177,7 +2177,10 @@ SIM_LANG("zh", {
   "Another sample sentence": "换一个示例句子",
   "{n} of {n} connected": "已连接 {n} / {n}",
   "Switched on: {n}": "已开启：{n}",
-  "still waiting for a running lab: {n}": "仍在等待运行中的实验室：{n}"
+  "still waiting for a running lab: {n}": "仍在等待运行中的实验室：{n}",
+  "What’s new": "新功能",
+  "improved": "已改进",
+  "fixed": "已修复"
  },
  "intro": {
   "t": "展望：SUSE Labs 控制台",

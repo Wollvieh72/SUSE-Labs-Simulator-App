@@ -2177,7 +2177,10 @@ SIM_LANG("hi", {
   "Another sample sentence": "एक और नमूना वाक्य",
   "{n} of {n} connected": "{n} / {n} जुड़े हैं",
   "Switched on: {n}": "चालू: {n}",
-  "still waiting for a running lab: {n}": "अभी चलते लैब का इंतज़ार: {n}"
+  "still waiting for a running lab: {n}": "अभी चलते लैब का इंतज़ार: {n}",
+  "What’s new": "नया क्या है",
+  "improved": "बेहतर",
+  "fixed": "ठीक किया"
  },
  "intro": {
   "t": "आगे की एक झलक: SUSE Labs कंसोल",

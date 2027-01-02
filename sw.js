@@ -1,7 +1,7 @@
 // Service worker of the SUSE Labs console simulator: keeps all files for offline use.
 // VERSION, BUILD and FILES are written by tools/build-sw.py; do not edit them by hand.
-const VERSION = '964044974449';
-const BUILD = '2027-01-02d';
+const VERSION = '9e825a12ac9c';
+const BUILD = '2027-01-02e';
 const FILES = [
  "./",
  "index.html",
@@ -99,6 +99,7 @@ const FILES = [
  "assets/mascot-branch-awake.svg",
  "assets/mascot-rest-asleep.svg",
  "assets/mascot-rest-awake.svg",
+ "assets/news.js",
  "assets/os-centos.svg",
  "assets/os-suse.svg",
  "assets/os-ubuntu.svg",
@@ -180,6 +181,8 @@ self.addEventListener('install', e => {
 self.addEventListener('message', e => {
   if (e.data === 'take') self.skipWaiting();
   if (e.data === 'build') e.ports[0].postMessage(BUILD);
+  // what this version brings, for the page of the version before
+  if (e.data === 'news') e.waitUntil(mine('assets/news.js').then(r => r && r.text()).then(t => e.ports[0].postMessage(t || ''), () => e.ports[0].postMessage('')));
 });
 
 self.addEventListener('activate', e => {

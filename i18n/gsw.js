@@ -2177,7 +2177,10 @@ SIM_LANG("gsw", {
   "Another sample sentence": "Andere Biischpilsatz",
   "{n} of {n} connected": "{n} vo {n} verbunde",
   "Switched on: {n}": "Iigschalte: {n}",
-  "still waiting for a running lab: {n}": "warted no uf es laufends Lab: {n}"
+  "still waiting for a running lab: {n}": "warted no uf es laufends Lab: {n}",
+  "What’s new": "Was isch neu?",
+  "improved": "verbesseret",
+  "fixed": "gflickt"
  },
  "intro": {
   "t": "En Blick füre: d SUSE-Labs-Konsole",

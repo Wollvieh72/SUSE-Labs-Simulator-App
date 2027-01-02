@@ -2177,7 +2177,10 @@ SIM_LANG("it", {
   "Another sample sentence": "Un'altra frase di esempio",
   "{n} of {n} connected": "{n} di {n} connessi",
   "Switched on: {n}": "Attivati: {n}",
-  "still waiting for a running lab: {n}": "in attesa di un lab attivo: {n}"
+  "still waiting for a running lab: {n}": "in attesa di un lab attivo: {n}",
+  "What’s new": "Novità",
+  "improved": "migliorato",
+  "fixed": "corretto"
  },
  "intro": {
   "t": "Uno sguardo in avanti: la console SUSE Labs",

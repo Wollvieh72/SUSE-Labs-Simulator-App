@@ -2177,7 +2177,10 @@ SIM_LANG("ja", {
   "Another sample sentence": "別の例文",
   "{n} of {n} connected": "{n} / {n} 接続済み",
   "Switched on: {n}": "オン：{n}",
-  "still waiting for a running lab: {n}": "稼働中のラボを待機中：{n}"
+  "still waiting for a running lab: {n}": "稼働中のラボを待機中：{n}",
+  "What’s new": "新着情報",
+  "improved": "改善",
+  "fixed": "修正"
  },
  "intro": {
   "t": "ひと足先に：SUSE Labs コンソール",

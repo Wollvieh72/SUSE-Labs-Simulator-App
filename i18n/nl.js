@@ -2177,7 +2177,10 @@ SIM_LANG("nl", {
   "Another sample sentence": "Andere voorbeeldzin",
   "{n} of {n} connected": "{n} van {n} verbonden",
   "Switched on: {n}": "Ingeschakeld: {n}",
-  "still waiting for a running lab: {n}": "wachten nog op een draaiend lab: {n}"
+  "still waiting for a running lab: {n}": "wachten nog op een draaiend lab: {n}",
+  "What’s new": "Wat is er nieuw?",
+  "improved": "verbeterd",
+  "fixed": "opgelost"
  },
  "intro": {
   "t": "Een vooruitblik: de SUSE Labs-console",

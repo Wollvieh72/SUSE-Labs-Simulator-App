@@ -2177,7 +2177,10 @@ SIM_LANG("at", {
   "Another sample sentence": "Anderer Beispielsatz",
   "{n} of {n} connected": "{n} von {n} verbunden",
   "Switched on: {n}": "Eingschalten: {n}",
-  "still waiting for a running lab: {n}": "warten no auf a Lab, des rennt: {n}"
+  "still waiting for a running lab: {n}": "warten no auf a Lab, des rennt: {n}",
+  "What’s new": "Was gibt’s Neues?",
+  "improved": "besser gmacht",
+  "fixed": "grichtet"
  },
  "intro": {
   "t": "A Blick nach vorn: die SUSE-Labs-Konsole",
